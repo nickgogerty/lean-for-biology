@@ -1,0 +1,32 @@
+{
+  "id": "lyme-rpos-bosr",
+  "title": "Borrelia burgdorferi RpoS-BosR regulatory loop",
+  "status": "proposed starter model; not derived from a curated SBML entry",
+  "source": {
+    "citation": "Raghunandanan S, Priya R, Lin F, Alanazi F, Zoss A, Warren E, Stewart P, Yang XF. Positive feedback regulation between RpoS and BosR in the Lyme disease pathogen. mBio, January 2025.",
+    "doi": "10.1128/mbio.02766-24",
+    "note": "The loop is proposed by the authors and, in their own words, not yet directly tested in vivo."
+  },
+  "species": ["rrp2_rpoN", "rpoS_mRNA", "rpoS_protein", "bosR", "ospA", "ospC"],
+  "edges": [
+    {"from": "rrp2_rpoN",   "to": "rpoS_mRNA",    "sign": 1,  "basis": "sigma-N dependent transcription of rpoS; Rrp2 required", "confidence": "established"},
+    {"from": "bosR",        "to": "rpoS_mRNA",    "sign": 1,  "basis": "BosR binds the rpoS 5' UTR and stabilises the transcript", "confidence": "reported 2025"},
+    {"from": "rpoS_mRNA",   "to": "rpoS_protein", "sign": 1,  "basis": "translation", "confidence": "established"},
+    {"from": "rpoS_protein","to": "bosR",         "sign": 1,  "basis": "RpoS slows BosR protein turnover; bosR mRNA unchanged", "confidence": "reported 2025; MECHANISM UNKNOWN"},
+    {"from": "rpoS_protein","to": "ospC",         "sign": 1,  "basis": "RpoS activates ospC", "confidence": "established"},
+    {"from": "rpoS_protein","to": "ospA",         "sign": -1, "basis": "ospA repression", "confidence": "CONTESTED: attributed to BosR in some reports"}
+  ],
+  "questions": [
+    "Does a positive cycle exist, so that bistability is not excluded for any positive parameter assignment?",
+    "Is the rpoS_protein -> bosR edge necessary for that cycle? If so, the unexplained stabilisation mechanism is load-bearing for the switch.",
+    "Is the ospA/ospC output branch monotone under the contested attribution?"
+  ],
+  "abstraction_boundary": [
+    "no spatial structure",
+    "ppGpp, Rrp1, PlzA, BadR and BmtA inputs omitted",
+    "transcriptional regulation of bosR itself omitted",
+    "host immune pressure omitted",
+    "population heterogeneity omitted",
+    "claims concern this model only, never the organism"
+  ]
+}

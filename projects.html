@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Value and first projects</title>
+<meta name="claude:search" content="What a structural-certificate tool for biology would be worth to each stakeholder group, with the arithmetic shown, followed by ten scoped starter projects. The first is the Lyme disease RpoS–BosR antigenic switch; others cover p53, NF-kB, the lac operon, synthetic circuits, MAPK, circadian clocks, a conservation audit across BioModels, the Rb–E2F restriction point and tick-host transmission. Lab-poster styling with value bars and project cards.">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e8ecf6);
+--blue:light-dark(#0b1f4b,#0b1f4b);--panel:light-dark(#ffffff,#0d1733);
+--rule:light-dark(#c9d2e4,#2a3760);--mag:light-dark(#e0115f,#ff4d87);
+--mute:light-dark(#4b5a7d,#9aa7c4);--soft:light-dark(#f2f5fa,#101c3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.56 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Red Hat Display","Red Hat Text",system-ui,sans-serif}
+h1{font-size:clamp(33px,5.2vw,50px);line-height:1.05;font-weight:900;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.8vw,31px);line-height:1.1;font-weight:700;margin:0 0 8px}
+h3{font-size:18px;font-weight:700;margin:28px 0 6px}
+p{margin:0 0 14px;max-width:67ch}
+a{color:var(--mag)}
+.band{padding-block:clamp(26px,3.5vw,54px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--blue);color:#fff}
+.dark p,.dark .lede,.dark li{color:#dbe3f4}
+.dark h1,.dark h2,.dark h3{color:#fff}
+.lede{font-size:clamp(18px,2.1vw,21px);line-height:1.42;max-width:59ch;color:var(--mute)}
+.kicker{font-size:13px;font-weight:700;color:var(--mag);margin:0 0 10px}
+.dark .kicker{color:#ff7aa6}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:42px}}
+pre{overflow-x:auto;background:var(--soft);padding:13px 15px;font-size:12.5px;line-height:1.5;border-left:3px solid var(--mag)}
+.dark pre{background:#16224a}
+code{overflow-wrap:anywhere;font-size:14px}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:16px}
+.nav{display:flex;gap:17px;font-size:13.5px;font-weight:700;padding-bottom:4px}
+.nav a{flex:none;color:#dbe3f4;text-decoration:none;border-bottom:2px solid transparent;padding-bottom:3px}
+.nav a:hover{border-color:var(--mag)}
+svg{max-width:100%;height:auto;display:block}
+figure{margin:20px 0}
+.fig{font-size:13px;color:var(--mute);margin:8px 0 0;max-width:62ch}
+.dark .fig{color:#b9c4de}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:"Red Hat Display";font-size:12.5px;color:var(--mute);font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:1px;background:var(--rule);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:26px 0}
+.stat div{background:var(--bg);padding:16px 14px}
+.dark .stat{background:#2a3760;border-color:#2a3760}
+.dark .stat div{background:var(--blue)}
+.stat b{font-family:"Red Hat Display";font-size:clamp(25px,3.2vw,34px);font-weight:900;display:block;line-height:1;color:var(--mag)}
+.stat span{font-size:13px;color:var(--mute);display:block;margin-top:7px}
+.dark .stat span{color:#b9c4de}
+.bar{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 6.2em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.bar i{font-style:normal;color:var(--mute)}
+.bar s{text-decoration:none;display:block;background:var(--soft);height:12px}
+.dark .bar s{background:#16224a}
+.bar u{display:block;height:12px;background:var(--mag);text-decoration:none}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px}
+.key{font-size:12px;color:var(--mute);margin-top:8px}
+.proj{border-top:3px solid var(--ink);padding-top:13px;margin-top:34px}
+.dark .proj{border-color:#dbe3f4}
+.proj.one{border-color:var(--mag)}
+.pn{font-family:"Red Hat Display";font-size:12px;font-weight:700;color:var(--mag);margin:0 0 3px}
+.proj h3{font-size:20px;margin:0 0 4px}
+.sub{font-size:13px;color:var(--mute);margin:0 0 13px;font-family:"Red Hat Display";font-weight:700}
+.pg{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:800px){.pg{grid-template-columns:1fr 1fr;gap:30px}}
+.pg h4{font-size:12px;color:var(--mute);margin:0 0 4px;font-weight:700;font-family:"Red Hat Display"}
+.pg p{font-size:15px;margin:0 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.meta span{font-size:11.5px;font-weight:700;font-family:"Red Hat Display";border:1px solid var(--rule);padding:3px 8px;color:var(--mute)}
+.meta span.a{border-color:var(--mag);color:var(--mag)}
+.note{font-size:13px;color:var(--mute);max-width:70ch}
+.dark .note{color:#b9c4de}
+ul{max-width:68ch}li{margin-bottom:6px}
+.verdict{background:var(--soft);border-left:3px solid var(--mag);padding:13px 16px;margin:18px 0;font-size:15.5px;max-width:70ch}
+.dark .verdict{background:#16224a}
+.verdict b{font-family:"Red Hat Display"}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.stack td.n{text-align:start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band dark">
+<div class="wrap">
+<div class="scroll"><nav class="nav">
+<a href="index.html">Home</a><a href="briefing.html">Briefing</a><a href="guide.html">Plain guide</a><a href="atlas.html">Atlas of 25</a><a href="projects.html">Projects</a><a href="cost.html">Cost</a><a href="#value">Value</a><a href="#projects">Ten projects</a><a href="#lyme">Lyme</a>
+</nav></div>
+<div class="hero" style="margin-top:26px">
+<div>
+<p class="kicker">Value and first projects · 16 December 2026</p>
+<h1>Project one is a Lyme disease switch that nobody has proved is a switch.</h1>
+<p class="lede">What this would be worth, group by group, with the arithmetic shown rather than asserted — then ten starter projects, each with a network, a question to certify, a source, and the reason it matters. The first two are about <em>Borrelia burgdorferi</em> at two different scales.</p>
+</div>
+<figure style="margin:0">
+<svg viewBox="0 0 520 290" role="img" aria-label="The proposed Borrelia RpoS and BosR positive feedback loop. Environmental cues activate rpoS transcription through Rrp2 and RpoN. BosR stabilizes rpoS messenger RNA. RpoS stabilizes BosR protein by an unknown mechanism, closing a positive loop. RpoS activates ospC and represses ospA.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="#ff4d87"/></marker>
+<marker id="rp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><line x1="2" y1="0" x2="2" y2="10" stroke="#dbe3f4" stroke-width="2.6"/></marker>
+<marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="#dbe3f4"/></marker>
+</defs>
+<g font-family="Red Hat Display" font-size="12.5">
+<text x="0" y="14" fill="#9aa7c4" font-size="11.5" font-family="Red Hat Text">Temperature, cell density, host-like conditions</text>
+<line x1="60" y1="22" x2="60" y2="48" stroke="#dbe3f4" marker-end="url(#aw)"/>
+<rect x="4" y="52" width="112" height="30" fill="none" stroke="#dbe3f4"/><text x="60" y="72" fill="#fff" text-anchor="middle">Rrp2 · RpoN</text>
+<line x1="116" y1="67" x2="168" y2="67" stroke="#ff4d87" marker-end="url(#ar)"/>
+<text x="142" y="58" fill="#ff7aa6" font-size="11" text-anchor="middle">+</text>
+<rect x="172" y="52" width="104" height="30" fill="#ff4d87"/><text x="224" y="72" fill="#fff" text-anchor="middle">rpoS mRNA</text>
+<line x1="224" y1="82" x2="224" y2="118" stroke="#ff4d87" marker-end="url(#ar)"/>
+<rect x="172" y="122" width="104" height="30" fill="#ff4d87"/><text x="224" y="142" fill="#fff" text-anchor="middle">RpoS protein</text>
+<rect x="352" y="88" width="104" height="30" fill="none" stroke="#ff4d87"/><text x="404" y="108" fill="#fff" text-anchor="middle">BosR</text>
+<path d="M276 134 Q340 134 372 120" fill="none" stroke="#ff4d87" marker-end="url(#ar)"/>
+<text x="330" y="150" fill="#ff7aa6" font-size="11">+ stabilises protein</text>
+<text x="330" y="166" fill="#9aa7c4" font-size="10.5" font-family="Red Hat Text">mechanism unknown</text>
+<path d="M368 92 Q320 60 280 64" fill="none" stroke="#ff4d87" marker-end="url(#ar)"/>
+<text x="320" y="46" fill="#ff7aa6" font-size="11" text-anchor="middle">+ stabilises mRNA</text>
+<text x="300" y="196" fill="#ff4d87" font-size="13" font-weight="700">(+1) × (+1) = +1 · positive loop</text>
+<text x="300" y="214" fill="#dbe3f4" font-size="11.5" font-family="Red Hat Text">so bistability is not excluded</text>
+<line x1="200" y1="152" x2="150" y2="214" stroke="#ff4d87" marker-end="url(#ar)"/>
+<line x1="186" y1="152" x2="60" y2="214" stroke="#dbe3f4" marker-end="url(#rp)"/>
+<rect x="4" y="220" width="104" height="28" fill="none" stroke="#dbe3f4"/><text x="56" y="239" fill="#fff" text-anchor="middle">ospA · tick</text>
+<rect x="124" y="220" width="116" height="28" fill="none" stroke="#dbe3f4"/><text x="182" y="239" fill="#fff" text-anchor="middle">ospC · mammal</text>
+<text x="0" y="272" fill="#9aa7c4" font-size="11" font-family="Red Hat Text">Wiring as reported by Raghunandanan et al., mBio, Jan 2025.</text>
+<text x="0" y="286" fill="#9aa7c4" font-size="11" font-family="Red Hat Text">The loop is proposed, and not yet tested in vivo.</text>
+</g>
+</svg>
+<figcaption class="fig" style="color:#b9c4de">The pathogen's antigenic switch between its tick and mammalian programmes is widely described as a switch. Whether the published wiring can produce one at any parameter values has never been checked. That is a certificate, and it takes days.</figcaption>
+</figure>
+</div>
+<div class="stat">
+<div><b>10</b><span>Starter projects, two of them Lyme disease at different scales</span></div>
+<div><b>3</b><span>That are regression tests with known answers, for the teaching module</span></div>
+<div><b>1</b><span>That audits a whole database and will probably find errors</span></div>
+<div><b>0</b><span>Started. Everything here is a proposal</span></div>
+</div>
+</div>
+</header>
+
+<section class="band" id="value">
+<div class="wrap">
+<p class="kicker">Part one · Value, with the arithmetic shown</p>
+<h2>What it is worth, if the thesis holds — and the honest denominator</h2>
+<p>Every figure below is a <em>value at stake</em>, not a forecast. Each is built from an openly stated assumption and each would be worthless if the second kill gate fails, because nothing is created by proving true things that change no decision. Read them as the size of the prize that justifies a $150,000 pilot, not as a return.</p>
+
+<h3>The one number that carries the rest</h3>
+<div class="verdict"><b>A mechanism-elimination experiment costs a laboratory one to three months of bench time.</b> A structural certificate that rules out a mechanism class arrives in hours and holds for every parameter value. If one certificate in ten saves one such experiment, the pilot pays for itself in avoided bench months before any publication exists. If no certificate ever does, every other number on this page is zero. That asymmetry is the whole investment case.</div>
+
+<div class="scroll"><table class="stack">
+<thead><tr><th>Group</th><th>Value created</th><th>How it is counted</th><th class="n">At stake</th></tr></thead>
+<tbody>
+<tr><td><b>Bench laboratories</b></td><td>Bench months redirected away from mechanisms that structure already excludes</td><td>1–3 months per avoided elimination experiment; a mouse infection arm runs into tens of thousands of dollars</td><td class="n">1–3 months per hit</td></tr>
+<tr><td><b>Computational modellers</b></td><td>A claim that survives review, replacing a sweep a reviewer can question</td><td>One figure and one methods paragraph replaced per certified model; the claim strengthens from "we tried 10⁴ settings" to "for all settings"</td><td class="n">Per paper</td></tr>
+<tr><td><b>The literature</b></td><td>Structural errors found in published models before they propagate</td><td>Formalizing reaction-network results has already exposed gaps in published proofs. Project 8 measures the rate in biology for the first time</td><td class="n">Unknown — that is the point</td></tr>
+<tr><td><b>Funders</b></td><td>Cost per machine-checked model, falling as the pipeline automates</td><td>$15,000 per model in the pilot, ~$8,000 across the build, under $500 once automated</td><td class="n">30× fall</td></tr>
+<tr><td><b>Journals and reviewers</b></td><td>A structural claim a reviewer can re-check in a browser instead of trusting</td><td>Minutes per review, against hours of reading a parameter-sweep appendix</td><td class="n">Reviewer hours</td></tr>
+<tr><td><b>Standards bodies</b></td><td>A consistency layer over models they already host, using their own identifiers</td><td>1,096 curated and 1,666 non-curated BioModels entries become machine-auditable</td><td class="n">2,762 models</td></tr>
+<tr><td><b>The Lean community</b></td><td>A new domain with genuine open problems, and lemmas that flow upstream</td><td>The oscillator necessity direction alone is a publishable result</td><td class="n">Upstream reuse</td></tr>
+<tr><td><b>AI and ML labs</b></td><td>A formalization benchmark with verifiable rewards outside saturated competition mathematics</td><td>200 certified models become 200 graded tasks with machine-checkable answers</td><td class="n">200 tasks</td></tr>
+<tr><td><b>Students</b></td><td>A three-week route from no proof experience to a contributed certificate</td><td>Projects 4 and 5 have known answers, so a student can be graded against ground truth</td><td class="n">Per cohort</td></tr>
+<tr><td><b>Public health, long term</b></td><td>Faster elimination of wrong mechanistic hypotheses in pathogens with contested regulation</td><td>Entirely conditional on Phase 3. No claim is made here</td><td class="n">Not claimed</td></tr>
+</tbody>
+</table></div>
+<p class="note">Bench-cost ranges are order-of-magnitude figures for a typical molecular biology laboratory and are offered to frame the comparison, not as a costing of any specific experiment. Model counts are from BioModels as read on 16 December 2026. The last row is deliberately empty of numbers: a proposal that quantifies public-health benefit before it has certified a single model is selling something.</p>
+
+<h3>Where the value concentrates</h3>
+<div id="bv"></div>
+<p class="key">This brief's judgement of how much of the total value each route carries in the first two years. Argue with it.</p>
+<p>The concentration is uncomfortable and worth stating plainly: most of the realisable value in the first two years sits with the two groups who are currently least interested — bench laboratories and the editors of the literature. The groups most eager to help, the Lean community and the AI labs, supply capability rather than value. A project that optimises for its enthusiasts will produce a beautiful library that creates nothing.</p>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft)" id="projects">
+<div class="wrap">
+<p class="kicker">Part two · The first ten projects</p>
+<h2>Each one names a network, a question, a source, and what it would change</h2>
+<p>Chosen to span the certificate types and the plausible failure modes, and ordered so the early ones can be finished by one person in weeks. Three have known answers and exist to catch regressions and to teach. One audits a database rather than a model. Two concern <em>Borrelia burgdorferi</em>, at the molecular and the ecological scale, which is how a multi-scale claim gets tested without pretending the scales connect.</p>
+
+<article class="proj one" id="lyme">
+<p class="pn">Project 1 · flagship</p>
+<h3>Is the Lyme antigenic switch actually a switch?</h3>
+<p class="sub"><em>Borrelia burgdorferi</em> RpoS–BosR feedback · switch certificate · 3–4 weeks</p>
+<div class="pg">
+<div>
+<h4>The network</h4>
+<p>Rrp2 and RpoN activate <em>rpoS</em> transcription. BosR binds the <em>rpoS</em> 5′ UTR and stabilises the mRNA. RpoS in turn stabilises BosR protein, by a mechanism the authors could not identify. RpoS activates <em>ospC</em> and represses <em>ospA</em>, the surface proteins that distinguish the tick programme from the mammalian one.</p>
+<h4>The question to certify</h4>
+<p>Three claims, in order. First, that the published wiring contains a positive loop, so bistability is not excluded. Second, and harder, whether bistability <em>requires</em> that loop — if removing the RpoS→BosR edge eliminates it, then the unexplained stabilisation mechanism is load-bearing for the switch, not a detail. Third, whether the ospA/ospC branch is monotone, which is where the published reports conflict.</p>
+</div>
+<div>
+<h4>Source and data</h4>
+<p>Raghunandanan et al., <em>mBio</em>, January 2025, which reports the loop and states openly that the model is not yet tested in vivo. No curated SBML entry exists, so the project's first deliverable is the model file itself — six species, signed edges, published provenance per edge.</p>
+<h4>Why it matters</h4>
+<p>The switch between tick and mammalian programmes is the pathogen's central adaptation, and the literature describes it as a switch without anyone checking that the proposed wiring can produce one. If the certificate closes, a widely repeated claim gains a machine-checked foundation. If it cannot close, the output names the edge to measure — and the paper's own list of unknowns says that edge is the RpoS→BosR mechanism. Either outcome is publishable, which is exactly what a flagship project needs.</p>
+</div>
+</div>
+<div class="meta"><span class="a">Switch certificate</span><span class="a">Missing-edge output likely</span><span>No existing SBML</span><span>Pilot model 1 of 10</span><span>Contested in the literature</span></div>
+</article>
+
+<article class="proj">
+<p class="pn">Project 2</p>
+<h3>Does the Lyme enzootic cycle conserve what its authors assume?</h3>
+<p class="sub">Tick–host transmission models · conservation and monotonicity · 2 weeks</p>
+<div class="pg">
+<div>
+<h4>The network</h4>
+<p>Compartmental models of the <em>Ixodes</em> life cycle with reservoir hosts: larvae, nymphs, adults, susceptible and infected hosts, with seasonal forcing in most published versions.</p>
+<h4>The question to certify</h4>
+<p>That host and tick populations are exactly conserved where the model claims closure, that no compartment can go negative for any positive parameters, and that the basic reproduction number is monotone in the parameters its authors describe as drivers.</p>
+</div>
+<div>
+<h4>Source and data</h4>
+<p>The published tick-borne <em>R</em><sub>0</sub> literature, which includes global sensitivity analyses for <em>Ixodes scapularis</em>. Several variants exist with differing closure assumptions, which is what makes the comparison informative.</p>
+<h4>Why it matters</h4>
+<p>It pairs with Project 1 at a different scale and tests a different certificate type on a model class used in public-health advice. Negativity and non-conservation are the two errors most likely to be present and least likely to be noticed, because a simulation that stays positive for the parameters you tried looks fine.</p>
+</div>
+</div>
+<div class="meta"><span class="a">Conservation</span><span class="a">Monotonicity</span><span>Multi-scale pair with Project 1</span><span>Policy-adjacent</span></div>
+</article>
+
+<article class="proj">
+<p class="pn">Project 3</p>
+<h3>p53–Mdm2: which assumption is the oscillation resting on?</h3>
+<p class="sub">Curated BioModels entries · oscillation certificate · 2 weeks</p>
+<div class="pg">
+<div>
+<h4>The network and question</h4>
+<p>p53 induces Mdm2, Mdm2 degrades p53: a negative loop with delay. Certify that the loop is present, that total p53 is or is not conserved as each variant assumes, and which of the competing published models rest on a delay term rather than on structure.</p>
+</div>
+<div>
+<h4>Source and why it matters</h4>
+<p>Several curated SBML entries exist for p53–Mdm2 oscillation, including the Zatorsky-family models, so the input is free. It is the best-known oscillator in mammalian biology, and comparing what four published variants structurally guarantee is a result in itself — the sort a modeller recognises immediately.</p>
+</div>
+</div>
+<div class="meta"><span class="a">Oscillation</span><span>Curated SBML available</span><span>Four variants to compare</span></div>
+</article>
+
+<article class="proj">
+<p class="pn">Project 4</p>
+<h3>The lac operon, as the regression test</h3>
+<p class="sub">Textbook bistability · switch certificate · 1 week</p>
+<div class="pg">
+<div>
+<h4>The network and question</h4>
+<p>Allolactose induces LacY, which imports more lactose: the canonical positive loop. Certify bistability is not excluded, and that removing the transport edge excludes it.</p>
+</div>
+<div>
+<h4>Source and why it matters</h4>
+<p>Multiple curated models, and an answer that has been known for decades. That is the point: the tool must reproduce textbook results before anyone will believe it on <em>Borrelia</em>. It is also the first week of the teaching module.</p>
+</div>
+</div>
+<div class="meta"><span>Known answer</span><span>Regression test</span><span>Teaching, week one</span></div>
+</article>
+
+<article class="proj">
+<p class="pn">Project 5</p>
+<h3>Synthetic circuits with designed answers</h3>
+<p class="sub">Toggle switch and repressilator · switch and oscillation · 1 week</p>
+<div class="pg">
+<div>
+<h4>The network and question</h4>
+<p>The two-gene mutual-repression toggle and the three-gene ring oscillator, both designed so that the answer is known by construction. Certify the switch for the toggle and the negative loop for the repressilator, then confirm that each certificate fails on the other circuit.</p>
+</div>
+<div>
+<h4>Source and why it matters</h4>
+<p>Available in curated model repositories and in the synthetic-biology design tools the certificates would read. Negative controls matter more than positive ones: a tool that certifies everything certifies nothing, and this is the cheapest way to show it discriminates.</p>
+</div>
+</div>
+<div class="meta"><span>Known answer</span><span class="a">Negative controls</span><span>Reads LOICA-style designs</span></div>
+</article>
+
+<article class="proj">
+<p class="pn">Project 6</p>
+<h3>Where does MAPK bistability actually come from?</h3>
+<p class="sub">Cascade models with and without feedback · switch certificate · 3 weeks</p>
+<div class="pg">
+<div>
+<h4>The network and question</h4>
+<p>The three-tier phosphorylation cascade, in variants with and without the downstream feedback edge. Certify whether bistability survives when the feedback is removed, separating what the cascade's structure guarantees from what the feedback supplies.</p>
+</div>
+<div>
+<h4>Source and why it matters</h4>
+<p>The ultrasensitivity and feedback-bistability literature supplies several curated variants that disagree. The disagreement is substantive and much-cited, and a structural answer settles part of it without new experiments — the clearest demonstration of elimination doing real work.</p>
+</div>
+</div>
+<div class="meta"><span class="a">Contested result</span><span>Curated variants disagree</span><span>Highest publication value</span></div>
+</article>
+
+<article class="proj">
+<p class="pn">Project 7</p>
+<h3>NF-κB oscillation, and what IκB conserves</h3>
+<p class="sub">Immune signalling · oscillation and conservation · 2 weeks</p>
+<div class="pg">
+<div>
+<h4>The network and question</h4>
+<p>NF-κB induces IκB, which sequesters NF-κB: negative feedback across a nuclear membrane. Certify the loop, and certify total NF-κB conservation across compartments — a claim the models make and the equations do not always keep.</p>
+</div>
+<div>
+<h4>Source and why it matters</h4>
+<p>Heavily curated in BioModels with many descendants. Compartmental conservation errors are a realistic find here, and immunology is where a result would reach the widest biological audience.</p>
+</div>
+</div>
+<div class="meta"><span class="a">Oscillation</span><span class="a">Compartmental conservation</span><span>Wide audience</span></div>
+</article>
+
+<article class="proj">
+<p class="pn">Project 8</p>
+<h3>Audit every conservation law BioModels claims</h3>
+<p class="sub">Database sweep · conservation certificate at scale · 4 weeks</p>
+<div class="pg">
+<div>
+<h4>The network and question</h4>
+<p>Not one model but all of them. For each curated entry, compute the moiety invariants implied by the stoichiometric matrix and compare them with the invariants the model's own annotations assert. Report every mismatch.</p>
+</div>
+<div>
+<h4>Source and why it matters</h4>
+<p>1,096 curated and 1,666 non-curated entries, freely available. This is the single highest-yield project in the list, because it is the only one that produces a measured, field-level number: the rate at which published models assert invariants their own equations do not hold. Nobody knows that number. Whatever it is, it is citable, and it establishes the tool as an auditor rather than a curiosity.</p>
+</div>
+</div>
+<div class="meta"><span class="a">Produces a measured number</span><span class="a">Likely to find errors</span><span>Fully automatable</span><span>Best funder story</span></div>
+</article>
+
+<article class="proj">
+<p class="pn">Project 9</p>
+<h3>The restriction point: a switch the field assumes</h3>
+<p class="sub">Rb–E2F · switch certificate · 2 weeks</p>
+<div class="pg">
+<div>
+<h4>The network and question</h4>
+<p>E2F drives its own expression while Rb sequesters it: mutual antagonism plus autoactivation. Certify that bistability is not excluded, and identify which of the two positive loops is sufficient on its own.</p>
+</div>
+<div>
+<h4>Source and why it matters</h4>
+<p>Curated models exist for the mammalian restriction point. The irreversibility of the restriction point is a textbook claim resting on bistability, and distinguishing which loop carries it is a question experimentalists can act on by knocking out one edge rather than both.</p>
+</div>
+</div>
+<div class="meta"><span class="a">Switch</span><span>Names a single knockout</span><span>Cancer-biology audience</span></div>
+</article>
+
+<article class="proj">
+<p class="pn">Project 10</p>
+<h3>Circadian clocks: four models, one structural comparison</h3>
+<p class="sub">PER/TIM and mammalian variants · oscillation certificate · 3 weeks</p>
+<div class="pg">
+<div>
+<h4>The network and question</h4>
+<p>Delayed negative feedback between clock genes and their protein products. Certify the negative loop in each of four published variants, then report what each one guarantees structurally and what each one owes to its delay and its Hill coefficients.</p>
+</div>
+<div>
+<h4>Source and why it matters</h4>
+<p>One of the most heavily curated families in BioModels. The comparison is the deliverable: a table showing that models presented as equivalent make materially different structural commitments is the kind of finding that gets a tool adopted by the people who build those models.</p>
+</div>
+</div>
+<div class="meta"><span class="a">Oscillation</span><span>Four-way comparison</span><span>Modeller-facing</span></div>
+</article>
+
+<h3>How the ten divide</h3>
+<div id="bp"></div>
+<p class="key">Certificate type exercised by each project; several exercise more than one.</p>
+<p class="note">Model identifiers are given by name rather than by accession here, because an accession cited without being opened is a liability. The first task in each project is to resolve and pin the exact entry, record its version, and publish the resolution alongside the certificate.</p>
+</div>
+</section>
+
+<section class="band dark">
+<div class="wrap">
+<h2>What project one looks like on disk</h2>
+<p>A sketch of the intended shape, not working code: the library it imports does not exist yet. It is included so the proposal can be argued with concretely rather than in the abstract.</p>
+<pre>-- projects/lyme-rpos-bosr/Certificate.lean   (SKETCH — does not build)
+import BioCert.SignGraph
+import BioCert.Certificates.Switch
+
+/-- Wiring reported by Raghunandanan et al., mBio 2025.
+    Every edge carries its source; the RpoS → BosR edge is the one
+    whose mechanism the authors could not identify. -/
+def borreliaSwitch : SignGraph := .ofEdges
+  [ (.rrp2,  .rpoS_mRNA,  .pos)   -- σN-dependent transcription
+  , (.bosR,  .rpoS_mRNA,  .pos)   -- binds 5' UTR, stabilises mRNA
+  , (.rpoS_mRNA, .rpoS,   .pos)   -- translation
+  , (.rpoS,  .bosR,       .pos)   -- stabilises protein; MECHANISM UNKNOWN
+  , (.rpoS,  .ospC,       .pos)
+  , (.rpoS,  .ospA,       .neg) ] -- contested: BosR or RpoS?
+
+/-- A positive loop exists, so bistability is not excluded
+    for any positive parameter assignment. -/
+theorem switch_not_excluded :
+    borreliaSwitch.HasPositiveCycle := by decide
+
+/-- The sharper claim: the unexplained edge is load-bearing. -/
+theorem needs_rpoS_to_bosR :
+    ¬ (borreliaSwitch.erase .rpoS .bosR).HasPositiveCycle := by decide
+
+/-- What this does NOT say. Printed with every certificate. -/
+def boundary : AbstractionBoundary :=
+  { ignores := [ "spatial structure", "ppGpp and Rrp1 inputs",
+                 "transcriptional regulation of bosR itself",
+                 "host immune pressure", "population heterogeneity" ]
+  , claimsAbout := .modelOnly }</pre>
+<p class="note">The second theorem is the one worth noticing. If it holds, then the mechanism the paper's authors could not identify is not a loose end — it is the thing the entire switch depends on, and that is a sentence a laboratory can act on.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<p class="note">Companion pages: the <a href="briefing.html">main briefing</a> and the twelve-expert debate, the <a href="guide.html">plain-English guide</a>, the <a href="atlas.html">atlas of twenty-five views</a>, and the <a href="cost.html">costing and hosting plan</a>. Sources for the Lyme wiring and the model counts are listed in the repository's notes; cost and value figures are built from the assumptions shown beside them. Nothing described on this page has been built.</p>
+</div>
+</section>
+
+<script>
+{
+const bars=(id,rows,max)=>{const el=document.getElementById(id);if(!el)return;
+const m=max||Math.max(...rows.map(r=>r[1]));
+el.innerHTML=rows.map(r=>'<div class="bar"><i>'+r[0]+'</i><s><u style="width:'+Math.max(2,100*r[1]/m).toFixed(1)+'%"></u></s><em>'+r[2]+'</em></div>').join('')};
+
+bars('bv',[
+['Bench laboratories',100,'highest'],
+['The literature',86,'high'],
+['Computational modellers',72,'high'],
+['Standards bodies',54,'medium'],
+['Journals',44,'medium'],
+['AI and ML labs',38,'medium'],
+['Students',34,'medium'],
+['Lean community',30,'low'],
+['Industry',22,'low'],
+['Public health',12,'not claimed']],100);
+
+bars('bp',[
+['Switch',5,'1, 4, 5, 6, 9'],
+['Oscillation',4,'3, 5, 7, 10'],
+['Conservation',3,'2, 7, 8'],
+['Monotonicity',2,'2, 4'],
+['Known answer',2,'4, 5'],
+['Finds a number',1,'8']],5);
+}
+</script>
+
+</body>
+</html>

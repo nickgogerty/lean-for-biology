@@ -234,7 +234,40 @@ print(tot, pos, neg, both, none)   # 729 450 446 276 109
 
 ---
 
-## 6. Standing falsification tests
+## 6. Project 1 — Lyme disease sources
+
+- **Raghunandanan S, Priya R, Lin F, Alanazi F, Zoss A, Warren E, Stewart P, Yang XF.** *Positive feedback
+  regulation between RpoS and BosR in the Lyme disease pathogen.* **mBio**, January 2025.
+  [doi:10.1128/mbio.02766-24](https://doi.org/10.1128/mbio.02766-24) ·
+  [PMC11898620](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11898620/) · earlier
+  [preprint](https://www.biorxiv.org/content/10.1101/2024.09.14.613071.full.pdf).
+
+  Reported wiring: Rrp2 and RpoN activate *rpoS* transcription; BosR binds the *rpoS* 5′ UTR and stabilises
+  the transcript; RpoS stabilises BosR **protein** (bosR mRNA unchanged, slower turnover in a spectinomycin
+  chase), closing a positive loop; RpoS activates *ospC* and represses *ospA*. Environmental cues
+  (temperature, cell density, host-like dialysis-membrane chambers) raise *rpoS* transcription.
+
+  Uncertainties the authors state themselves, and which make this a good first certificate:
+  - The mechanism by which RpoS stabilises BosR is **unknown**; they suspect something indirect, possibly
+    proteolytic, and found no protease directly regulated by RpoN–RpoS.
+  - Whether BosR binds RNA targets other than the *rpoS* 5′ UTR.
+  - How environmental signals activate *rpoS* transcription — BosR is not the trigger, and Rrp2 and RpoN
+    levels are relatively stable.
+  - Conflicting reports on whether BosR or RpoS represses *ospA*.
+  - **The proposed loop model is not yet directly tested in vivo.**
+
+- Tick–host transmission and *R*₀ models for *Ixodes scapularis* (project 2) come from the published
+  tick-borne disease modelling literature, including global sensitivity analyses of *R*₀; the project's first
+  task is to resolve and pin the specific variants rather than cite them generically.
+
+- Curated SBML entries for projects 3–10 (p53–Mdm2, NF-κB, lac operon, synthetic circuits, MAPK, Rb–E2F,
+  circadian clocks) are in [BioModels](https://www.ebi.ac.uk/biomodels/). Accessions are deliberately not
+  listed here: each project's first task is to resolve the exact entry, record its version, and publish the
+  resolution beside the certificate. An accession cited without being opened is a liability.
+
+---
+
+## 7. Standing falsification tests
 
 None has passed. That is the accurate status of a proposal.
 
