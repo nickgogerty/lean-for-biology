@@ -1,0 +1,65 @@
+{
+  "id": "04-lac-operon",
+  "title": "lac operon bistability (regression test)",
+  "status": "skeleton; known answer, used as a regression test and teaching case",
+  "source": {
+    "citation": "Curated lac operon induction models in BioModels; the bistability result is decades old.",
+    "note": "Included because the tool must reproduce textbook results before anyone believes it on Borrelia."
+  },
+  "species": [
+    "lactose_ext",
+    "lactose_int",
+    "allolactose",
+    "LacI_active",
+    "LacY"
+  ],
+  "edges": [
+    {
+      "from": "lactose_ext",
+      "to": "lactose_int",
+      "sign": 1,
+      "basis": "LacY-mediated import",
+      "confidence": "established"
+    },
+    {
+      "from": "LacY",
+      "to": "lactose_int",
+      "sign": 1,
+      "basis": "transport capacity",
+      "confidence": "established"
+    },
+    {
+      "from": "lactose_int",
+      "to": "allolactose",
+      "sign": 1,
+      "basis": "beta-galactosidase side reaction",
+      "confidence": "established"
+    },
+    {
+      "from": "allolactose",
+      "to": "LacI_active",
+      "sign": -1,
+      "basis": "allolactose inactivates the repressor",
+      "confidence": "established"
+    },
+    {
+      "from": "LacI_active",
+      "to": "LacY",
+      "sign": -1,
+      "basis": "repression of lacY",
+      "confidence": "established"
+    }
+  ],
+  "questions": [
+    "Is a positive cycle present (import to allolactose to de-repression to more import)?",
+    "Does removing the LacY transport edge eliminate every positive cycle, as the textbook account requires?",
+    "Is the dose-response in external lactose monotone?"
+  ],
+  "abstraction_boundary": [
+    "no catabolite repression or cAMP-CRP input",
+    "no growth dilution",
+    "no cell-to-cell variability",
+    "beta-galactosidase and permease treated as co-regulated",
+    "claims concern this model only"
+  ]
+}

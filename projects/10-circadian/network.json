@@ -1,0 +1,50 @@
+{
+  "id": "10-circadian",
+  "title": "Circadian clocks: four models, one structural comparison",
+  "status": "skeleton; the four variants are not yet pinned (issue #2)",
+  "source": {
+    "citation": "Curated circadian clock models in BioModels, Drosophila PER/TIM and mammalian families.",
+    "note": "The deliverable is a comparison table, not a single certificate."
+  },
+  "species": [
+    "per_mRNA",
+    "PER_cyt",
+    "PER_nuc"
+  ],
+  "edges": [
+    {
+      "from": "per_mRNA",
+      "to": "PER_cyt",
+      "sign": 1,
+      "basis": "translation",
+      "confidence": "established"
+    },
+    {
+      "from": "PER_cyt",
+      "to": "PER_nuc",
+      "sign": 1,
+      "basis": "nuclear import after phosphorylation",
+      "confidence": "established"
+    },
+    {
+      "from": "PER_nuc",
+      "to": "per_mRNA",
+      "sign": -1,
+      "basis": "nuclear PER represses its own transcription",
+      "confidence": "established"
+    }
+  ],
+  "questions": [
+    "Is a negative cycle present in each of the four variants?",
+    "Which variants need an explicit delay, and which get their period from the import/export chain?",
+    "Do models presented as equivalent make materially different structural commitments?",
+    "Does any variant's oscillation claim survive removal of its delay term?"
+  ],
+  "abstraction_boundary": [
+    "no light input or entrainment",
+    "no temperature compensation",
+    "single cell, no coupling across cells",
+    "phosphorylation cascade collapsed into one import step",
+    "claims concern these models only"
+  ]
+}

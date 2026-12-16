@@ -1,0 +1,49 @@
+{
+  "id": "06-mapk-cascade",
+  "title": "MAPK cascade: where does bistability come from?",
+  "status": "skeleton; variants not yet pinned (issue #2)",
+  "source": {
+    "citation": "The MAPK ultrasensitivity and feedback-bistability literature, which supplies several curated variants that disagree about the source of bistability.",
+    "note": "The disagreement is substantive and much-cited. A structural answer settles part of it without new experiments."
+  },
+  "species": [
+    "Raf",
+    "MEK",
+    "ERK"
+  ],
+  "edges": [
+    {
+      "from": "Raf",
+      "to": "MEK",
+      "sign": 1,
+      "basis": "phosphorylation activates MEK",
+      "confidence": "established"
+    },
+    {
+      "from": "MEK",
+      "to": "ERK",
+      "sign": 1,
+      "basis": "phosphorylation activates ERK",
+      "confidence": "established"
+    },
+    {
+      "from": "ERK",
+      "to": "Raf",
+      "sign": 1,
+      "basis": "downstream feedback to Raf",
+      "confidence": "CONTESTED: sign and existence vary by variant; some report negative"
+    }
+  ],
+  "questions": [
+    "Does the cascade without feedback contain any positive cycle at all?",
+    "If bistability requires the feedback edge, which variants' claims depend on an edge whose sign is contested?",
+    "Under the negative-feedback attribution, is oscillation rather than bistability what is not excluded?"
+  ],
+  "abstraction_boundary": [
+    "distributive versus processive phosphorylation not distinguished",
+    "no scaffold proteins",
+    "no phosphatase saturation",
+    "no spatial gradients",
+    "claims concern these models only"
+  ]
+}

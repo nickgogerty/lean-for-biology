@@ -1,0 +1,31 @@
+{
+  "id": "08-biomodels-conservation-audit",
+  "title": "BioModels conservation-law audit",
+  "status": "not started; no entry has been audited",
+  "kind": "database sweep, not a single network",
+  "source": {
+    "repository": "https://www.ebi.ac.uk/biomodels/",
+    "counts_read_2026_12_16": {"curated": 1096, "non_curated": 1666, "auto_generated": 833},
+    "note": "Accessions and versions are resolved in issue #2. Entries are pinned by version; an audit of an unpinned entry is not reproducible."
+  },
+  "passes": [
+    {"pass": 1, "set": "curated", "n": 1096, "reported": "separately"},
+    {"pass": 2, "set": "non_curated", "n": 1666, "reported": "separately"}
+  ],
+  "categories": [
+    {"key": "asserted_and_implied", "meaning": "stated invariant follows from the stoichiometry"},
+    {"key": "implied_not_asserted", "meaning": "conservation law present but unremarked"},
+    {"key": "asserted_not_implied", "meaning": "model claims an invariant its equations do not keep", "is_the_deliverable": true}
+  ],
+  "human_adjudication_required": [
+    "extraction of invariants asserted in prose rather than in machine-readable form",
+    "distinguishing amount-conserved from concentration-conserved where compartment volumes differ",
+    "every mismatch, before publication"
+  ],
+  "abstraction_boundary": [
+    "audits the model as deposited, not the biology it represents",
+    "an entry that deviates from its own paper is reported as deposited",
+    "no judgement is made about whether an invariant should hold biologically",
+    "floating-point simulation behaviour is out of scope entirely"
+  ]
+}

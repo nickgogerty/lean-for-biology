@@ -1,0 +1,77 @@
+{
+  "id": "02-lyme-enzootic",
+  "title": "Lyme enzootic cycle: tick-host transmission",
+  "status": "skeleton; the exact published variants are not yet pinned (see issue #2)",
+  "source": {
+    "citation": "Published tick-borne transmission and R0 literature for Ixodes scapularis, including global sensitivity analyses of R0. Several variants exist with differing closure assumptions.",
+    "note": "Deliberately not cited by accession: resolving and pinning the exact variants is the project's first task."
+  },
+  "species": [
+    "larvae_S",
+    "larvae_I",
+    "nymph_S",
+    "nymph_I",
+    "adult_S",
+    "adult_I",
+    "host_S",
+    "host_I"
+  ],
+  "edges": [
+    {
+      "from": "host_I",
+      "to": "larvae_I",
+      "sign": 1,
+      "basis": "infected hosts infect feeding larvae",
+      "confidence": "standard across variants"
+    },
+    {
+      "from": "larvae_I",
+      "to": "nymph_I",
+      "sign": 1,
+      "basis": "transstadial passage, larva to nymph",
+      "confidence": "standard"
+    },
+    {
+      "from": "nymph_I",
+      "to": "host_I",
+      "sign": 1,
+      "basis": "infected nymphs infect hosts",
+      "confidence": "standard"
+    },
+    {
+      "from": "nymph_I",
+      "to": "adult_I",
+      "sign": 1,
+      "basis": "transstadial passage, nymph to adult",
+      "confidence": "standard"
+    },
+    {
+      "from": "adult_I",
+      "to": "larvae_I",
+      "sign": 0,
+      "basis": "transovarial transmission",
+      "confidence": "CONTESTED: assumed negligible in most variants, nonzero in some"
+    },
+    {
+      "from": "host_S",
+      "to": "host_I",
+      "sign": -1,
+      "basis": "depletion of susceptibles",
+      "confidence": "standard"
+    }
+  ],
+  "questions": [
+    "Are total tick and total host populations exactly conserved wherever the model claims closure?",
+    "Can any compartment become negative for any positive parameter assignment?",
+    "Is R0 monotone in the tick-host contact rate and in nymphal density, as the sensitivity analyses assume?",
+    "Does setting the transovarial edge to zero change any structural conclusion?"
+  ],
+  "abstraction_boundary": [
+    "seasonal forcing treated as a parameter, not a driver",
+    "no spatial structure or host movement",
+    "single pathogen genotype",
+    "no co-feeding transmission",
+    "no host immunity dynamics",
+    "claims concern this model only, never any real ecosystem"
+  ]
+}

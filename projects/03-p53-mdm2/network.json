@@ -1,0 +1,58 @@
+{
+  "id": "03-p53-mdm2",
+  "title": "p53-Mdm2 oscillation",
+  "status": "skeleton; curated SBML entries not yet pinned (issue #2)",
+  "source": {
+    "citation": "Curated p53-Mdm2 oscillation models in BioModels, including the Zatorsky-family variants.",
+    "note": "Four published variants differ in whether oscillation is carried by structure or by an explicit delay. Comparing them is the deliverable."
+  },
+  "species": [
+    "damage",
+    "p53",
+    "mdm2_mRNA",
+    "Mdm2"
+  ],
+  "edges": [
+    {
+      "from": "damage",
+      "to": "p53",
+      "sign": 1,
+      "basis": "DNA damage signal stabilises p53",
+      "confidence": "standard"
+    },
+    {
+      "from": "p53",
+      "to": "mdm2_mRNA",
+      "sign": 1,
+      "basis": "p53 transactivates mdm2",
+      "confidence": "established"
+    },
+    {
+      "from": "mdm2_mRNA",
+      "to": "Mdm2",
+      "sign": 1,
+      "basis": "translation",
+      "confidence": "established"
+    },
+    {
+      "from": "Mdm2",
+      "to": "p53",
+      "sign": -1,
+      "basis": "Mdm2 ubiquitinates p53 for degradation",
+      "confidence": "established"
+    }
+  ],
+  "questions": [
+    "Is a negative cycle present, so sustained oscillation is not excluded?",
+    "Is total p53 conserved, as some variants implicitly assume, or does degradation break it?",
+    "Which of the four variants rest on an explicit delay term rather than on network structure?",
+    "Does any variant's oscillation claim survive removal of its delay?"
+  ],
+  "abstraction_boundary": [
+    "single-cell, no population averaging",
+    "no spatial or nuclear-cytoplasmic separation",
+    "ATM/ATR upstream signalling collapsed into one damage input",
+    "no transcriptional bursting",
+    "claims concern this model only"
+  ]
+}

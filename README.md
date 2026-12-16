@@ -25,8 +25,10 @@ The HTML files are a microsite. `index.html` is the landing page and links to ev
 | [`projects.html`](projects.html) | **Value and the first ten projects.** What this is worth to each stakeholder group with the arithmetic shown, then ten scoped starter projects — the first a Lyme disease switch. |
 | [`atlas.html`](atlas.html) | **Atlas of twenty-five views.** Twenty-five non-overlapping figures covering why, where, what, who, how, and how it fails. |
 | [`cost.html`](cost.html) | **Cost and hosting.** Three phases, two kill gates, line-by-line budget, the eight services that must be online, and what every stakeholder gives and gets. |
+| [`ROADMAP.md`](ROADMAP.md) | **The first ninety days**, week by week, with the day-ninety gate. |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute, the three non-negotiable conventions, and issue #1 — the oscillator necessity direction. |
 | [`NOTES.md`](NOTES.md) | Research notes with every source, the debate record, and the reproducible enumeration. |
-| [`projects/lyme-rpos-bosr/`](projects/lyme-rpos-bosr) | Starter files for project 1: a signed interaction graph with per-edge provenance, and a Lean sketch that does **not** build. |
+| [`projects/`](projects) | Starter folders for all ten projects: a signed interaction graph with per-edge provenance and confidence, the questions to certify, an abstraction boundary, and a Lean sketch that does **not** build. |
 
 The pages are self-contained HTML. Open any of them in a browser, or serve the folder:
 
@@ -51,7 +53,7 @@ To publish them as a website, enable GitHub Pages on this repository (Settings �
 ## The first ten projects
 
 1. **The Lyme antigenic switch** — can the *Borrelia* RpoS–BosR loop produce a switch at all, and is the
-   one edge whose mechanism nobody has identified the edge it depends on? ([starter files](projects/lyme-rpos-bosr))
+   one edge whose mechanism nobody has identified the edge it depends on? ([starter files](projects/01-lyme-rpos-bosr))
 2. **The Lyme enzootic cycle** — does the tick–host model conserve what its authors assume?
 3. **p53–Mdm2** — which assumption is the oscillation resting on?
 4. **The lac operon** — the regression test with a known answer.
@@ -62,7 +64,13 @@ To publish them as a website, enable GitHub Pages on this repository (Settings �
 9. **Rb–E2F restriction point** — which of the two positive loops carries irreversibility?
 10. **Circadian clocks** — what four published models each structurally guarantee, side by side.
 
-Full briefs with sources, scoping and a code sketch are in [`projects.html`](projects.html).
+Full briefs with sources, scoping and a code sketch are in [`projects.html`](projects.html); starter folders and
+tracking issues are in [`projects/`](projects). **Start with project 8** — it is the most automatable and the only
+one whose deliverable is a measured number.
+
+Open issues: [#1](../../issues/1) is the oscillator necessity direction, the recruiting task. Issues
+[#2](../../issues/2), [#3](../../issues/3), [#6](../../issues/6) and [#7](../../issues/7) need no Lean at all —
+#7 wants a *Borrelia* biologist to check the flagship's signed graph against its source.
 
 ## What is deliberately out of scope for a first release
 

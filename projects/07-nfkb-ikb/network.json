@@ -1,0 +1,64 @@
+{
+  "id": "07-nfkb-ikb",
+  "title": "NF-kB / IkB oscillation and compartmental conservation",
+  "status": "skeleton; curated entries not yet pinned (issue #2)",
+  "source": {
+    "citation": "Curated NF-kB signalling models in BioModels and their many descendants.",
+    "note": "Compartmental conservation errors are a realistic find in this family."
+  },
+  "species": [
+    "NFkB_nuc",
+    "NFkB_cyt",
+    "ikb_mRNA",
+    "IkB"
+  ],
+  "edges": [
+    {
+      "from": "NFkB_nuc",
+      "to": "ikb_mRNA",
+      "sign": 1,
+      "basis": "nuclear NF-kB transactivates IkB",
+      "confidence": "established"
+    },
+    {
+      "from": "ikb_mRNA",
+      "to": "IkB",
+      "sign": 1,
+      "basis": "translation",
+      "confidence": "established"
+    },
+    {
+      "from": "IkB",
+      "to": "NFkB_nuc",
+      "sign": -1,
+      "basis": "IkB sequesters NF-kB and exports it",
+      "confidence": "established"
+    },
+    {
+      "from": "NFkB_cyt",
+      "to": "NFkB_nuc",
+      "sign": 1,
+      "basis": "nuclear import",
+      "confidence": "established"
+    },
+    {
+      "from": "NFkB_nuc",
+      "to": "NFkB_cyt",
+      "sign": -1,
+      "basis": "export; shuttling pair",
+      "confidence": "established"
+    }
+  ],
+  "questions": [
+    "Is a negative cycle present, so oscillation is not excluded?",
+    "Is total NF-kB conserved across the nuclear and cytoplasmic compartments, as the models assert?",
+    "Do the compartment volumes enter the conservation law correctly, or is the invariant stated in concentrations where it only holds in amounts?"
+  ],
+  "abstraction_boundary": [
+    "two compartments only",
+    "no IKK upstream dynamics",
+    "no A20 or other feedback arms",
+    "no receptor-level signalling",
+    "claims concern this model only"
+  ]
+}

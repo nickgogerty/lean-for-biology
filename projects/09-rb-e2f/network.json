@@ -1,0 +1,56 @@
+{
+  "id": "09-rb-e2f",
+  "title": "Rb-E2F restriction point: which positive loop?",
+  "status": "skeleton; curated entries not yet pinned (issue #2)",
+  "source": {
+    "citation": "Curated mammalian restriction-point models in BioModels.",
+    "note": "Irreversibility of the restriction point is a textbook claim resting on bistability."
+  },
+  "species": [
+    "E2F",
+    "Rb",
+    "CycE"
+  ],
+  "edges": [
+    {
+      "from": "E2F",
+      "to": "E2F",
+      "sign": 1,
+      "basis": "E2F autoactivation",
+      "confidence": "established"
+    },
+    {
+      "from": "Rb",
+      "to": "E2F",
+      "sign": -1,
+      "basis": "Rb sequesters E2F",
+      "confidence": "established"
+    },
+    {
+      "from": "E2F",
+      "to": "CycE",
+      "sign": 1,
+      "basis": "E2F drives cyclin E",
+      "confidence": "established"
+    },
+    {
+      "from": "CycE",
+      "to": "Rb",
+      "sign": -1,
+      "basis": "CycE/Cdk2 phosphorylates and inactivates Rb",
+      "confidence": "established"
+    }
+  ],
+  "questions": [
+    "Is bistability excluded? (It should not be: there are two positive cycles.)",
+    "Is either positive cycle sufficient on its own, so that one knockout rather than two would test the claim?",
+    "Does the autoactivation loop alone carry the switch, or only the mutual-antagonism loop?"
+  ],
+  "abstraction_boundary": [
+    "no cyclin D or mitogen input dynamics",
+    "no Cdk inhibitors (p21, p27)",
+    "no DNA-damage checkpoint",
+    "single cell, no proliferation heterogeneity",
+    "claims concern this model only"
+  ]
+}
