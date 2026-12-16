@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works, plainly</title>
+<meta name="claude:search" content="A plain-English guide to the BioCert project: what a proof assistant is, what a structural certificate proves about a biological network, and what happens in each phase of the build. It then costs the same project built mostly by AI agents, side by side with the human-team estimate, and names the four jobs no agent can take. Reads as a lab poster with a worked toggle-switch example, cost bars and a glossary.">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e8ecf6);
+--blue:light-dark(#0b1f4b,#0b1f4b);--panel:light-dark(#ffffff,#0d1733);
+--rule:light-dark(#c9d2e4,#2a3760);--mag:light-dark(#e0115f,#ff4d87);
+--mute:light-dark(#4b5a7d,#9aa7c4);--soft:light-dark(#f2f5fa,#101c3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Red Hat Display","Red Hat Text",system-ui,sans-serif}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:900;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.9vw,31px);line-height:1.1;font-weight:700;margin:0 0 8px}
+h3{font-size:18px;font-weight:700;margin:30px 0 6px}
+p{margin:0 0 14px;max-width:66ch}
+a{color:var(--mag)}
+.band{padding-block:clamp(26px,3.6vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--blue);color:#fff}
+.dark p,.dark .lede,.dark li{color:#dbe3f4}
+.dark h2,.dark h1,.dark h3{color:#fff}
+.lede{font-size:clamp(18px,2.1vw,21px);line-height:1.42;max-width:58ch;color:var(--mute)}
+.kicker{font-size:13px;font-weight:700;color:var(--mag);margin:0 0 10px}
+.dark .kicker{color:#ff7aa6}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px}}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:14px;background:var(--soft);padding:1px 4px}
+.dark code{background:#16224a}
+html{scroll-padding-top:16px}
+.nav{display:flex;gap:18px;font-size:13.5px;font-weight:700;padding-bottom:4px}
+.nav a{flex:none;color:#dbe3f4;text-decoration:none;border-bottom:2px solid transparent;padding-bottom:3px}
+.nav a:hover{border-color:var(--mag)}
+.fig{font-size:13px;color:var(--mute);margin:8px 0 0;max-width:66ch}
+figure{margin:22px 0}
+svg{max-width:100%;height:auto;display:block}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:"Red Hat Display";font-size:12.5px;color:var(--mute);font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-bottom:3px double var(--rule);font-family:"Red Hat Display"}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:1px;background:var(--rule);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:26px 0}
+.stat div{background:var(--bg);padding:16px 14px}
+.dark .stat{background:#2a3760;border-color:#2a3760}
+.dark .stat div{background:var(--blue)}
+.stat b{font-family:"Red Hat Display";font-size:clamp(25px,3.3vw,35px);font-weight:900;display:block;line-height:1;color:var(--mag)}
+.stat span{font-size:13px;color:var(--mute);display:block;margin-top:7px}
+.dark .stat span{color:#b9c4de}
+.steps{list-style:none;counter-reset:n;padding:0;margin:24px 0}
+.steps li{counter-increment:n;border-top:1px solid var(--rule);padding:15px 0 15px 52px;position:relative;max-width:74ch}
+.steps li::before{content:counter(n);position:absolute;left:0;top:14px;font-family:"Red Hat Display";font-weight:900;font-size:22px;color:var(--mag)}
+.steps b{font-family:"Red Hat Display";display:block;font-size:16px}
+.phase{border-top:3px solid var(--blue);padding-top:14px;margin:34px 0 0}
+.dark .phase{border-color:var(--mag)}
+.phase h3{margin:0 0 4px;font-size:21px}
+.phase .meta{font-family:"Red Hat Display";font-size:13px;color:var(--mag);font-weight:700;margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:780px){.grid2{grid-template-columns:1fr 1fr;gap:28px}}
+.grid2 h4{font-size:13px;color:var(--mute);margin:0 0 5px;font-weight:700}
+.grid2 ul{margin:0;padding-left:18px;font-size:15px}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:18px;margin:22px 0}
+.p{background:var(--panel);border:1px solid var(--rule);padding:16px 17px}
+.p h4{font-size:15px;margin:0 0 7px;font-weight:700}
+.p p{font-size:14.5px;margin:0;color:var(--mute)}
+.bars{margin:20px 0}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.4em;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.bar i{font-style:normal;color:var(--mute)}
+.bar u{display:block;height:13px;background:var(--mag);text-decoration:none}
+.bar s{text-decoration:none;display:block;background:var(--soft);height:13px}
+.dark .bar s{background:#16224a}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px}
+.verdict{background:var(--soft);border-left:3px solid var(--mag);padding:13px 16px;margin:18px 0;font-size:15.5px;max-width:70ch}
+.dark .verdict{background:#16224a}
+.verdict b{font-family:"Red Hat Display"}
+dl.gl{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:18px 0;font-size:15px}
+@media(min-width:760px){dl.gl{grid-template-columns:1fr 1fr;column-gap:34px}}
+dl.gl div{border-top:1px solid var(--rule);padding:11px 0}
+dl.gl dt{font-family:"Red Hat Display";font-weight:700;font-size:15px}
+dl.gl dd{margin:2px 0 0;color:var(--mute);font-size:14.5px}
+.note{font-size:13px;color:var(--mute);max-width:70ch}
+.dark .note{color:#b9c4de}
+ul{max-width:68ch}li{margin-bottom:6px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.stack td.n{text-align:start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band dark">
+<div class="wrap">
+<div class="scroll"><nav class="nav">
+<a href="index.html">← Briefing</a><a href="#what">What it does</a><a href="#how">How it works</a><a href="#phases">The phases</a><a href="#aicost">If AI builds it</a><a href="#floor">What AI can't do</a><a href="#glossary">Glossary</a><a href="atlas.html">Atlas of 25</a><a href="cost.html">Human-team cost</a>
+</nav></div>
+<div class="hero" style="margin-top:26px">
+<div>
+<p class="kicker">Plain-English guide · 16 December 2026</p>
+<h1>A machine that says: no setting of the dials can make this happen.</h1>
+<p class="lede">No background needed. This page explains what the project does, what happens in each phase, and what it costs if agents write almost all of it. Short answer on the money: about $570,000 and one year, against $1.62M and two years with a human team — and roughly two thirds of the cheaper number is still people.</p>
+</div>
+<figure style="margin:0">
+<svg viewBox="0 0 520 262" role="img" aria-label="Two small gene networks. The first, with two genes repressing each other, forms a positive loop and can act as a switch. The second, a single gene repressing itself, forms a negative loop and cannot be a switch at any setting of its parameters.">
+<defs><marker id="rp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><line x1="2" y1="0" x2="2" y2="10" stroke="#ff4d87" stroke-width="2.6"/></marker></defs>
+<g font-family="Red Hat Display">
+<text x="0" y="16" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">Two genes, each switching the other off</text>
+<circle cx="60" cy="86" r="26" fill="#0d1733" stroke="#dbe3f4"/><text x="60" y="92" fill="#fff" font-size="15" text-anchor="middle">A</text>
+<circle cx="188" cy="86" r="26" fill="#0d1733" stroke="#dbe3f4"/><text x="188" y="92" fill="#fff" font-size="15" text-anchor="middle">B</text>
+<path d="M82 72 Q124 48 166 72" fill="none" stroke="#ff4d87" stroke-width="2" marker-end="url(#rp)"/>
+<path d="M166 100 Q124 124 82 100" fill="none" stroke="#ff4d87" stroke-width="2" marker-end="url(#rp)"/>
+<text x="124" y="150" fill="#ff7aa6" font-size="13" text-anchor="middle" font-weight="700">two "off" signs multiply to +</text>
+<text x="124" y="172" fill="#dbe3f4" font-size="12.5" text-anchor="middle" font-family="Red Hat Text">a positive loop</text>
+<text x="124" y="206" fill="#fff" font-size="14" text-anchor="middle" font-weight="700">CAN be a switch</text>
+<text x="124" y="228" fill="#9aa7c4" font-size="11.5" text-anchor="middle" font-family="Red Hat Text">worth testing in the lab</text>
+
+<line x1="276" y1="40" x2="276" y2="236" stroke="#2a3760"/>
+
+<text x="310" y="16" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">One gene switching itself off</text>
+<circle cx="400" cy="86" r="26" fill="#0d1733" stroke="#dbe3f4"/><text x="400" y="92" fill="#fff" font-size="15" text-anchor="middle">A</text>
+<path d="M420 66 Q462 42 452 86 Q446 116 420 106" fill="none" stroke="#ff4d87" stroke-width="2" marker-end="url(#rp)"/>
+<text x="400" y="150" fill="#ff7aa6" font-size="13" text-anchor="middle" font-weight="700">one "off" sign stays −</text>
+<text x="400" y="172" fill="#dbe3f4" font-size="12.5" text-anchor="middle" font-family="Red Hat Text">a negative loop</text>
+<text x="400" y="206" fill="#fff" font-size="14" text-anchor="middle" font-weight="700">CANNOT be a switch</text>
+<text x="400" y="228" fill="#9aa7c4" font-size="11.5" text-anchor="middle" font-family="Red Hat Text">proved for every parameter</text>
+</g>
+</svg>
+<figcaption class="fig" style="color:#b9c4de">The whole idea in one picture. Which loops a network contains decides what it can possibly do — whatever the reaction speeds turn out to be. That is the kind of claim a computer can check once and for all.</figcaption>
+</figure>
+</div>
+<div class="stat">
+<div><b>$570k</b><span>AI-heavy build, 12 months, if the plan holds</span></div>
+<div><b>$890k</b><span>AI-heavy build, 24 months, if judgement is the bottleneck</span></div>
+<div><b>$1.62M</b><span>Human team, 24 months, for comparison</span></div>
+<div><b>62%</b><span>Of the cheapest version that is still irreplaceable human work</span></div>
+</div>
+</div>
+</header>
+
+<section class="band" id="what">
+<div class="wrap">
+<p class="kicker">Start here</p>
+<h2>The problem, in everyday terms</h2>
+<p>A biologist studying a cell writes down a model: these molecules, affecting each other in these ways, at these speeds. The speeds — biologists call them parameters — are mostly unknown. So the usual move is to guess thousands of combinations, run the model on a computer for each one, and show a figure: "look, it behaves like the real cell."</p>
+<p>The trouble is what that figure cannot say. It cannot say <em>no</em> combination behaves some other way. There are infinitely many combinations and you tried ten thousand. A reviewer can always ask whether the interesting behaviour hides in the part you did not try.</p>
+<p>This project builds a tool that answers the question the simulations cannot. It looks only at the <strong>shape</strong> of the network — who affects whom, and whether each effect is a push or a pull — and proves things that follow from the shape alone, for every possible setting of every speed, at once. A computer checks the proof, so nobody has to take anyone's word for it.</p>
+<div class="verdict"><b>What you get is not a prediction. It is an elimination.</b> "This wiring cannot produce a switch, no matter the rates." That rules out a whole family of explanations, which is the one thing a thousand simulations can never do — and it is often the most useful sentence in a paper.</div>
+
+<h3>What the computer is actually checking</h3>
+<p>The tool is written in <strong>Lean</strong>, a programming language that doubles as a proof checker. You write a mathematical statement and an argument for it; Lean refuses to accept the argument unless every step follows. There is no "mostly right" in Lean. This matters because the whole value of the output rests on it being impossible to fudge.</p>
+<p>Lean comes with <strong>Mathlib</strong>, a shared library of over 200,000 mathematical results that other people have already proved and checked. Our project does not re-prove calculus. It stands on Mathlib, adds the biology-specific definitions, and proves the handful of statements that connect network shape to network behaviour.</p>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft)" id="how">
+<div class="wrap">
+<p class="kicker">How it works</p>
+<h2>Five steps, from a file to a sentence a lab can act on</h2>
+<ol class="steps">
+<li><b>You hand it a model you already have.</b> Biologists share models in a standard file format called SBML. The tool reads that file. You never write Lean, never install anything, and never learn a new notation. You paste a file into a web page.</li>
+<li><b>It works out the signs.</b> For every pair of molecules it asks one question: does more of this one mean more, or less, of that one? That gives a diagram of arrows, each marked plus or minus. This step uses exact arithmetic rather than decimal approximations, so there is no rounding to argue about later.</li>
+<li><b>It hunts for loops.</b> Follow the arrows round in a circle and multiply the signs. An even number of minuses makes a positive loop; an odd number makes a negative one. Positive loops are what let a system sit in two different stable states — a switch. Negative loops are what let it cycle — a clock.</li>
+<li><b>Lean checks the conclusion.</b> The finding is turned into a formal statement — "this network contains no positive loop, therefore it has no two stable states for any parameter values" — and Lean's kernel verifies it. These particular checks are decidable, which is a technical way of saying the computer can settle them by exhaustive inspection rather than by clever reasoning. This is why the approach is buildable now.</li>
+<li><b>You get a certificate, or a question.</b> If it closes, you get a plain statement of what is proved and, printed beside it, what the model ignores. If it cannot close, you get something better: the single arrow whose sign would decide the matter. That is an experiment, and it is the output that makes a bench scientist care.</li>
+</ol>
+<p class="note">Steps 2 and 3 are standard results in the mathematics of regulatory networks. The project's contribution is not the mathematics; it is making the mathematics apply, correctly and automatically, to the specific published model in front of you, with its own signs, its own conservation laws and its own stated simplifications.</p>
+</div>
+</section>
+
+<section class="band" id="phases">
+<div class="wrap">
+<p class="kicker">The phases</p>
+<h2>What happens, in order, and what you can see at the end of each</h2>
+
+<div class="phase">
+<h3>Phase 0 — Agree what the words mean</h3>
+<p class="meta">Weeks 1–6 · the step everyone skips · costs almost nothing · determines everything</p>
+<p>Before any proving, someone decides how a species, a reaction and a network are represented, what units everything carries, and — the critical one — how context is recorded. Biology's universals all have exceptions: the genetic code has unusual amino acids, splicing varies by organism and tissue. A proof checker treats an exception as a contradiction and refuses to work. The fix is to make the context an explicit part of every statement from the first line, so an exception becomes a second case rather than a crisis.</p>
+<div class="grid2">
+<div><h4>Done by</h4><ul><li>Humans, arguing, in public, with the Lean community watching</li><li>Agents drafting candidate designs to be torn apart</li></ul></div>
+<div><h4>You can see</h4><ul><li>A short design document and a repository of core type definitions</li><li>Nothing that does anything yet</li></ul></div>
+</div>
+</div>
+
+<div class="phase">
+<h3>Phase 1 — Prove the four certificates</h3>
+<p class="meta">Months 2–6 · the pilot · $150k with people, ~$60k AI-heavy</p>
+<p>Four claims get proved and wired to a command-line tool: a dose–response is well posed; a positive loop is present so a switch is not excluded; a negative loop is present or absent so a cycle is or is not possible; and these conservation laws hold exactly. Ten published models are run through it, chosen to include two the team expects to fail. The failures are the interesting part.</p>
+<div class="grid2">
+<div><h4>Done by</h4><ul><li>Agents write most of the proof text</li><li>One Lean engineer reviews every definition</li><li>One computational biologist chooses the models and judges the results</li></ul></div>
+<div><h4>You can see</h4><ul><li><code>biocert check model.sbml</code> printing a real certificate</li><li>Ten certified models, with two disagreements worth writing up</li></ul></div>
+</div>
+<p class="note"><b>Kill gate.</b> If none of the ten certificates sharpens or contradicts something already in print, the premise is wrong and the project should stop here, having cost less than one postdoc-year.</p>
+</div>
+
+<div class="phase">
+<h3>Phase 2 — Put it online and let people in</h3>
+<p class="meta">Months 7–24 · the build · $1.62M with people, ~$570k AI-heavy</p>
+<p>The tool becomes a service: paste a model in a browser, get a certificate back, no account needed. A registry gives every certificate a permanent identifier so papers can cite it. A public dependency graph shows which results are proved and which are still open, which is how a spectator becomes a contributor. Two hundred models get certified. A three-week undergraduate module teaches the thing, because students are the only contributor pipeline that compounds.</p>
+<div class="grid2">
+<div><h4>Done by</h4><ul><li>Agents: proofs, model porting, most of the web service</li><li>Humans: review, the registry's curation rules, teaching, the community</li></ul></div>
+<div><h4>You can see</h4><ul><li>A public website anyone can try in ninety seconds</li><li>A citable corpus of certified models</li><li>Outside contributors sending work in</li></ul></div>
+</div>
+<p class="note"><b>Kill gate.</b> An experimentalist must have changed an experimental plan because of a certificate. Producing more proofs is never evidence that this is working.</p>
+</div>
+
+<div class="phase">
+<h3>Phase 3 — The hard parts, only if earned</h3>
+<p class="meta">Years 3–5 · $4–6M · optional by design</p>
+<p>Now the deferred problems: connecting to the big biological vocabularies like the Gene Ontology, handling randomness and noise properly, spatial models, and journal integration. Each of these is a research programme in its own right. Each is also the thing people instinctively want to start with, which is precisely why it sits here, after the project has users who can say which parts are worth formalizing.</p>
+</div>
+</div>
+</section>
+
+<section class="band dark" id="aicost">
+<div class="wrap">
+<p class="kicker">If agents build it</p>
+<h2>Compute is cheap. The floor underneath it is not.</h2>
+<p>The evidence that agents can do this work is strong and recent. A complete machine-checked proof of Fermat's Last Theorem was produced in about eleven days and roughly thirteen million lines of Lean, using around six billion output tokens. A 39,000-line borrow-checker metatheory landed in 27 working days against a five-to-six-month human estimate. Several of the reaction-network results this project builds on were themselves formalized by agent harnesses and published this autumn.</p>
+<p>Scale that to our target of twenty to thirty thousand lines and the arithmetic is almost embarrassing. Even allowing a thirtyfold penalty over the Fermat work for churn — our definitions are unsettled, our batches are small, and much of the exploration gets thrown away — the proof-writing bill is tens of thousands of dollars, not millions. <strong>Agents collapse the cost of writing proofs to near zero. They do not touch the cost of deciding what should be proved.</strong></p>
+
+<figure>
+<svg viewBox="0 0 960 230" role="img" aria-label="Three bars comparing total cost: human team 1.62 million dollars over 24 months, AI-heavy optimistic 540 thousand over 12 months, AI-heavy realistic 900 thousand over 24 months. In each, the portion that is irreducible human salary and lab validation is marked.">
+<g font-family="Red Hat Display">
+<text x="0" y="16" fill="#9aa7c4" font-size="12" font-family="Red Hat Text">Solid = work agents can take over · outlined = the human floor</text>
+
+<rect x="0" y="34" width="760" height="36" fill="#ff4d87"/>
+<rect x="491" y="34" width="269" height="36" fill="#0d1733" stroke="#dbe3f4"/>
+<text x="12" y="58" fill="#fff" font-size="14" font-weight="700">Human team · $1.62M · 24 months</text>
+<text x="784" y="58" fill="#dbe3f4" font-size="13">floor $572k · 35%</text>
+
+<rect x="0" y="92" width="269" height="36" fill="#ff4d87"/>
+<rect x="104" y="92" width="165" height="36" fill="#0d1733" stroke="#dbe3f4"/>
+<text x="12" y="116" fill="#fff" font-size="14" font-weight="700">AI-heavy · $570k · 12 months</text>
+<text x="285" y="116" fill="#dbe3f4" font-size="13">floor $352k · 62%</text>
+
+<rect x="0" y="150" width="419" height="36" fill="#ff4d87"/>
+<rect x="116" y="150" width="303" height="36" fill="#0d1733" stroke="#dbe3f4"/>
+<text x="12" y="174" fill="#fff" font-size="14" font-weight="700">AI-heavy, slow · $890k · 24 months</text>
+<text x="435" y="174" fill="#dbe3f4" font-size="13">floor $644k · 72%</text>
+
+<line x1="0" y1="206" x2="900" y2="206" stroke="#2a3760"/>
+<text x="0" y="224" fill="#9aa7c4" font-size="11.5" font-family="Red Hat Text">Floor = scientific lead, reviewing architect, community and governance, and paid lab validation.</text>
+</g>
+</svg>
+<figcaption class="fig" style="color:#b9c4de">Agents remove about two thirds of the budget and half the calendar. But the human share of what remains rises from 35% to 62%: what they leave behind is not a residue to be optimised away later, it is the part of the project that makes the output trustworthy.</figcaption>
+</figure>
+
+<div class="scroll"><table class="stack" style="color:#dbe3f4">
+<thead><tr><th style="color:#9aa7c4">Line</th><th style="color:#9aa7c4">What changes with agents</th><th class="n" style="color:#9aa7c4">Human team</th><th class="n" style="color:#9aa7c4">AI-heavy</th></tr></thead>
+<tbody>
+<tr><td>Proof engineering</td><td>Two Lean engineers become one reviewing architect at 0.6 FTE. Agents draft; a human owns every definition.</td><td class="n">$720,000</td><td class="n">$108,000</td></tr>
+<tr><td>Scientific lead</td><td>Unchanged per month; the saving is only that the calendar halves. The shakiest assumption on this page.</td><td class="n">$320,000</td><td class="n">$160,000</td></tr>
+<tr><td>Tooling and devops</td><td>Agents write the service and the parser; a human keeps it running.</td><td class="n">$170,000</td><td class="n">$30,000</td></tr>
+<tr><td>Community and docs</td><td>Barely moves. Trust is not a drafting problem.</td><td class="n">$72,000</td><td class="n">$24,000</td></tr>
+<tr><td>Agent compute</td><td>Rises, and is still the smallest serious line in the budget.</td><td class="n">$80,000</td><td class="n">$90,000</td></tr>
+<tr><td>Hosting and CI</td><td>Rises: agents hammer continuous integration far harder than people do.</td><td class="n">$18,000</td><td class="n">$18,000</td></tr>
+<tr><td>Lab validation</td><td>New line, and the most important one. Paid collaborations to test two certificate-driven predictions at the bench.</td><td class="n">—</td><td class="n">$60,000</td></tr>
+<tr><td>Workshops, students</td><td>Reduced with the shorter calendar.</td><td class="n">$90,000</td><td class="n">$25,000</td></tr>
+<tr><td>Contingency</td><td>11% — and it is the review queue, not the proving, that it covers.</td><td class="n">$147,000</td><td class="n">$57,000</td></tr>
+<tr class="tot" style="color:#fff"><td>Total</td><td></td><td class="n">$1,617,000</td><td class="n">$572,000</td></tr>
+</tbody>
+</table></div>
+<p class="note">The AI-heavy column assumes the calendar compresses from 24 months to 12. If biological judgement rather than proof labour turns out to be the bottleneck — which is the panel's expectation — the calendar does not compress, the three salary lines double, and the total lands near <b>$890,000 over 24 months</b>. Plan for that number and treat $572,000 as the good case. Compute figures are derived from published token counts for comparable formalization work, scaled for churn; they are estimates, not quotes.</p>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft)" id="floor">
+<div class="wrap">
+<p class="kicker">The floor</p>
+<h2>Four jobs that stay human, and why</h2>
+<div class="panels">
+<div class="p"><h4>Deciding what is worth proving</h4><p>An agent will happily prove a thousand true, useless things. Choosing the four certificates that map to claims biologists actually make in print is a judgement about a field's open arguments, and it is the single highest-leverage decision in the project.</p></div>
+<div class="p"><h4>Checking the model against the world</h4><p>Lean verifies that a conclusion follows from a definition. It cannot tell you the definition describes a cell. The genetic-code formalization is candid about this: it ignores splicing, caps and tails, and its authors say the prover checks logic, not biological fidelity. Only a biologist closes that gap, and only a wet lab settles it.</p></div>
+<div class="p"><h4>Earning trust and governing</h4><p>A library is adopted because named people stand behind its definitions and answer for its mistakes. Review queues, deprecation decisions and the authority to say "this certificate was wrong" cannot be delegated to a system that cannot be held responsible.</p></div>
+<div class="p"><h4>Teaching and community</h4><p>Contributors come from a taught course and a conversation, not from a repository. Every recent AI-formalized result in this area carries caveats about unrefereed dependencies and disputed provenance; the answer to that is a human community that reviews, not more generated lines.</p></div>
+</div>
+<div class="verdict"><b>The sharpest way to put it:</b> agents make the proofs cheap, which moves the entire risk of the project onto the definitions — and the definitions are exactly what agents cannot be trusted to own. A large agent-written biology library that nobody understands would be worse than no library at all, because it would be cited.</div>
+<h3>What would make the cheap number real</h3>
+<ul>
+<li><b>Keep the contribution unit small.</b> Nothing enters the library that a human cannot review in a week, no matter who drafted it.</li>
+<li><b>Pay for bench validation from day one.</b> $60,000 of collaboration buys the only evidence that matters at the second kill gate.</li>
+<li><b>Take in-kind compute, create no dependency.</b> An AI lab's free tokens are the easiest money available and the least strategically useful.</li>
+<li><b>Publish the abstraction boundary with every certificate.</b> One overclaiming press release would damage the field's willingness to look at formal methods for years.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="glossary">
+<div class="wrap">
+<p class="kicker">Words you may want</p>
+<h2>Glossary</h2>
+<dl class="gl">
+<div><dt>Lean</dt><dd>A programming language that is also a proof checker. It refuses an argument unless every step follows. Version 4 is current.</dd></div>
+<div><dt>Mathlib</dt><dd>Lean's shared library of mathematics, past 200,000 results. The foundation this project stands on.</dd></div>
+<div><dt>Parameter</dt><dd>One of the numbers in a biological model — a reaction speed, a binding strength. Usually unknown, which is the whole problem.</dd></div>
+<div><dt>Certificate</dt><dd>A machine-checked statement that holds for every parameter value, together with a printed list of what the model ignores.</dd></div>
+<div><dt>SBML</dt><dd>The standard file format biologists use to share models. The tool reads it so that nobody has to learn anything new.</dd></div>
+<div><dt>Positive / negative loop</dt><dd>Follow the arrows in a circle and multiply the signs. Positive loops permit switches; negative loops permit oscillations.</dd></div>
+<div><dt>Decidable</dt><dd>A question a computer can settle by finite inspection. The loop checks are decidable, which is why this is buildable today.</dd></div>
+<div><dt>Abstraction boundary</dt><dd>The list of what a model leaves out. Printed beside every certificate, so the result cannot be read as a claim about real cells.</dd></div>
+<div><dt>Defeasible</dt><dd>True in general, with known exceptions — the normal condition of biological statements, and the reason context is built into every definition.</dd></div>
+<div><dt>Gene Ontology</dt><dd>The field's large curated vocabulary of biological terms. Connected to later, deliberately, because its relations resist formalization.</dd></div>
+</dl>
+<p class="note" style="margin-top:22px">Companion pages: the <a href="index.html">main briefing</a> with the research and the twelve-expert debate, and the <a href="cost.html">human-team costing</a> with the hosting plan and the stakeholder case. Figures on this page that come from outside sources are cited in the briefing; the cost estimates are built from the assumptions shown beside them.</p>
+</div>
+</section>
+
+</body>
+</html>

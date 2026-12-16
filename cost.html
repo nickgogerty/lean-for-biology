@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What BioCert costs</title>
+<meta name="claude:search" content="A costing and hosting plan for BioCert, an open-source Lean 4 library of structural certificates for biological networks. It sizes the project at three phases from a six-month pilot to a two-year build, breaks down people, compute and hosting, lists exactly which services must be online for engagement, and sets out what each stakeholder gives and gets. Reads as a lab poster with budget bars, a hosting topology diagram and a phase timeline.">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e8ecf6);
+--blue:light-dark(#0b1f4b,#0b1f4b);--panel:light-dark(#ffffff,#0d1733);
+--rule:light-dark(#c9d2e4,#2a3760);--mag:light-dark(#e0115f,#ff4d87);
+--mute:light-dark(#4b5a7d,#9aa7c4);--soft:light-dark(#f2f5fa,#101c3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Red Hat Display","Red Hat Text",system-ui,sans-serif}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:900;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.9vw,31px);line-height:1.1;font-weight:700;margin:0 0 8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 6px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--mag)}
+.band{padding-block:clamp(26px,3.6vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--blue);color:#fff}
+.dark p,.dark .lede{color:#dbe3f4}
+.dark h2,.dark h1,.dark h3{color:#fff}
+.lede{font-size:clamp(18px,2.1vw,21px);line-height:1.4;max-width:60ch;color:var(--mute)}
+.kicker{font-size:13px;font-weight:700;color:var(--mag);margin:0 0 10px}
+.dark .kicker{color:#ff7aa6}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:44px}}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:14px}
+html{scroll-padding-top:16px}
+.nav{display:flex;gap:18px;font-size:13.5px;font-weight:700;padding-bottom:4px}
+.nav a{flex:none;color:#dbe3f4;text-decoration:none;border-bottom:2px solid transparent;padding-bottom:3px}
+.nav a:hover{border-color:var(--mag)}
+.fig{font-size:13px;color:var(--mute);margin:8px 0 0;max-width:66ch}
+figure{margin:22px 0}
+svg{max-width:100%;height:auto;display:block}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:"Red Hat Display";font-size:12.5px;color:var(--mute);font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-bottom:3px double var(--rule);font-family:"Red Hat Display"}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:1px;background:var(--rule);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:26px 0}
+.stat div{background:var(--bg);padding:16px 14px}
+.dark .stat{background:#2a3760;border-color:#2a3760}
+.dark .stat div{background:var(--blue)}
+.stat b{font-family:"Red Hat Display";font-size:clamp(25px,3.3vw,35px);font-weight:900;display:block;line-height:1;color:var(--mag)}
+.stat span{font-size:13px;color:var(--mute);display:block;margin-top:7px}
+.dark .stat span{color:#b9c4de}
+.bars{margin:20px 0}
+.bar{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.bar i{font-style:normal;color:var(--mute)}
+.bar u{display:block;height:11px;background:var(--mag);text-decoration:none}
+.bar s{text-decoration:none;display:block;background:var(--soft);height:11px}
+.dark .bar s{background:#16224a}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;margin:22px 0}
+.p{background:var(--panel);border:1px solid var(--rule);padding:16px 17px}
+.p h4{font-size:15px;margin:0 0 7px;font-weight:700}
+.p p{font-size:14.5px;margin:0;color:var(--mute)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--blue);padding:2px 7px;margin-bottom:8px}
+.dark .tag{background:var(--mag)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:1px;background:var(--rule);margin:22px 0}
+.who article{background:var(--bg);padding:16px 17px}
+.who h4{font-size:15px;margin:0 0 3px}
+.who .r{font-size:12px;color:var(--mag);font-weight:700;margin:0 0 9px;font-family:"Red Hat Display"}
+.who dl{margin:0;font-size:14px}
+.who dt{font-family:"Red Hat Display";font-size:12px;color:var(--mute);margin-top:7px}
+.who dd{margin:1px 0 0}
+.note{font-size:13px;color:var(--mute);max-width:70ch}
+.dark .note{color:#b9c4de}
+ul{max-width:68ch}li{margin-bottom:6px}
+.verdict{background:var(--soft);border-left:3px solid var(--mag);padding:13px 16px;margin:18px 0;font-size:15.5px;max-width:70ch}
+.verdict b{font-family:"Red Hat Display"}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.stack td.n{text-align:start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band dark">
+<div class="wrap">
+<div class="scroll"><nav class="nav">
+<a href="#answer">Answer</a><a href="#size">Size</a><a href="#budget">Budget</a><a href="#host">What goes online</a><a href="#engage">Engagement</a><a href="#stake">Stakeholders</a><a href="#gates">Gates</a><a href="guide.html">Plain guide</a><a href="atlas.html">Atlas of 25</a><a href="index.html">Briefing</a>
+</nav></div>
+<div class="hero" style="margin-top:26px">
+<div>
+<p class="kicker">Companion to the briefing · 16 December 2026</p>
+<h1>A $1.6M project whose servers cost $600 a month.</h1>
+<p class="lede">BioCert is small. Four people for two years, preceded by a $150k six-month pilot that can kill it. Hosting is under half a percent of the budget — so what goes online is a design decision about engagement, never a cost decision.</p>
+</div>
+<figure style="margin:0">
+<svg viewBox="0 0 540 272" role="img" aria-label="Stacked bar of the two-year budget: people 78 percent, AI agent compute 5 percent, community and travel 6 percent, hosting and continuous integration 1 percent, contingency 10 percent.">
+<g font-family="Red Hat Display">
+<text x="0" y="14" fill="#ff7aa6" font-size="12">Two-year budget, $1.62M</text>
+<rect x="0" y="26" width="420" height="34" fill="#ff4d87"/>
+<text x="14" y="48" fill="#fff" font-size="14" font-weight="700">People · $1.28M</text>
+<text x="432" y="48" fill="#dbe3f4" font-size="13">79%</text>
+
+<rect x="0" y="66" width="43" height="34" fill="#0d1733" stroke="#dbe3f4"/>
+<text x="55" y="88" fill="#fff" font-size="14">AI agent compute · $80k</text>
+<text x="432" y="88" fill="#dbe3f4" font-size="13">5%</text>
+
+<rect x="0" y="106" width="48" height="34" fill="#0d1733" stroke="#dbe3f4"/>
+<text x="60" y="128" fill="#fff" font-size="14">Workshops, students · $90k</text>
+<text x="432" y="128" fill="#dbe3f4" font-size="13">6%</text>
+
+<rect x="0" y="146" width="10" height="34" fill="#0d1733" stroke="#dbe3f4"/>
+<text x="22" y="168" fill="#fff" font-size="14">Hosting + CI · $18k</text>
+<text x="432" y="168" fill="#dbe3f4" font-size="13">1%</text>
+
+<rect x="0" y="186" width="54" height="34" fill="#2a3760"/>
+<text x="66" y="208" fill="#dbe3f4" font-size="14">Contingency · $160k</text>
+<text x="432" y="208" fill="#dbe3f4" font-size="13">10%</text>
+
+<line x1="0" y1="236" x2="470" y2="236" stroke="#2a3760"/>
+<text x="0" y="258" fill="#9aa7c4" font-size="11.5" font-family="Red Hat Text">Illustrative, built from loaded salary assumptions stated below.</text>
+</g>
+</svg>
+<figcaption class="fig" style="color:#b9c4de">Every serious decision in this project is a hiring decision. The infrastructure line is a rounding error, which is why the hosting section below optimises for reach rather than for price.</figcaption>
+</figure>
+</div>
+<div class="stat">
+<div><b>$150k</b><span>Six-month pilot, 1.3 FTE, with a hard kill gate</span></div>
+<div><b>$1.6M</b><span>Full build: 24 months, ~4.3 FTE</span></div>
+<div><b>~$470</b><span>Monthly hosting at idle, ~$610 in teaching weeks</span></div>
+<div><b>8</b><span>Services that must be online, only three on day one</span></div>
+</div>
+</div>
+</header>
+
+<section class="band" id="answer">
+<div class="wrap">
+<p class="kicker">The answer first</p>
+<h2>Three phases, two kill gates, one thing that must be hosted</h2>
+<p>Size the project against what it is, not against what "formalizing biology" sounds like. The first release is one Lean package, a command-line tool and a web form. An estimate of 20,000–30,000 lines of Lean is consistent with the comparable artifacts: grn-lean does its sensor and switch certificates in a repository of 27 commits, K-Lean reaches 94 contracts, and a formalized mass-action convergence result came in at about 9,300 lines including inherited work. Agents draft most of that now. Humans own the definitions and the review queue, which is where the two years actually go.</p>
+<div class="verdict"><b>The single highest-leverage thing to host is a public certificate service with no install and no account</b> — paste or upload a model, get a certificate, a stated abstraction boundary, and the name of the missing measurement. Everything else in the hosting list exists to convert the people that service attracts into contributors, citers and funders.</div>
+<div class="panels">
+<div class="p"><span class="tag">Phase 1 · 6 months</span><h4>Pilot — $150k</h4><p>One Lean engineer at 0.8 FTE, one computational biologist at 0.5. Four certificates, a CLI, ten published models certified. Gate: at least two certificates must contradict or sharpen a published claim.</p></div>
+<div class="p"><span class="tag">Phase 2 · 24 months</span><h4>Build — $1.6M</h4><p>Four to five people, the hosted services, 200 certified models, a taught course, an external contributor base. Gate: an experimentalist changes a plan because of a certificate.</p></div>
+<div class="p"><span class="tag">Phase 3 · years 3–5</span><h4>Institute — $4–6M</h4><p>Only if Phase 2's gate passes. Ontology bridge, stochastic layer, journal integration. Benchmark: Lean FRO runs ~20 engineers on philanthropic funding of this order.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft)" id="size">
+<div class="wrap">
+<p class="kicker">Part one · How big is it, really</p>
+<h2>Smaller than one wet-lab programme, larger than a side project</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Dimension</th><th>Phase 1 pilot</th><th>Phase 2 build</th><th>For comparison</th></tr></thead>
+<tbody>
+<tr><td><b>Lean code</b></td><td class="n">~6k lines</td><td class="n">20–30k lines</td><td>Mathlib 2.2M; FLT proof ~13M; a mass-action convergence result ~9.3k</td></tr>
+<tr><td><b>Supporting code</b></td><td class="n">~2k lines</td><td class="n">8–12k lines</td><td>SBML parser, CLI, web service, registry — ordinary software</td></tr>
+<tr><td><b>People</b></td><td class="n">1.3 FTE</td><td class="n">4.3 FTE</td><td>Lean FRO ~20 engineers; a typical NIH R01 lab 3–6 people</td></tr>
+<tr><td><b>Certified models</b></td><td class="n">10</td><td class="n">200</td><td>BioModels holds 1,096 curated and 1,666 non-curated models</td></tr>
+<tr><td><b>Elapsed time</b></td><td class="n">6 months</td><td class="n">24 months</td><td>One grant cycle each, deliberately</td></tr>
+<tr><td><b>Cost per certified model</b></td><td class="n">~$15,000</td><td class="n">~$8,000</td><td>Falls below $500 once the pipeline is automated; the early ones buy the method, not the models</td></tr>
+</tbody>
+</table></div>
+<p class="note">Line-count ranges are estimates by analogy with the comparable Lean artifacts, not measurements of an existing codebase. Cost per model divides total phase cost by models certified and is therefore a worst case: most of the spend buys reusable library, not per-model work.</p>
+
+<h3>Why four people and not fourteen</h3>
+<p>Because the bottleneck is specification, and specification does not parallelise. The panel's one split vote was on exactly this: agents can now produce 39,000 lines of mechanized metatheory in 27 working days, but every recent AI-formalized result in this area carries caveats about unrefereed dependencies and disputed provenance. A library whose definitions no human owns is worse than a smaller one that is reviewed. The staffing follows the review queue: two Lean engineers can review what agents draft within a week. Four cannot be kept busy with definitions anyone has agreed on yet.</p>
+</div>
+</section>
+
+<section class="band" id="budget">
+<div class="wrap">
+<p class="kicker">Part two · The money</p>
+<h2>Line by line, with the assumptions showing</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Line</th><th>Basis</th><th class="n">Phase 1</th><th class="n">Phase 2</th></tr></thead>
+<tbody>
+<tr><td>Lean engineers</td><td>$180k/yr fully loaded; 0.8 FTE then 2.0 FTE</td><td class="n">$72,000</td><td class="n">$720,000</td></tr>
+<tr><td>Scientific lead (comp. bio)</td><td>$160k/yr loaded; 0.5 then 1.0 FTE</td><td class="n">$40,000</td><td class="n">$320,000</td></tr>
+<tr><td>Tooling / devops</td><td>$170k/yr loaded; 0 then 0.5 FTE</td><td class="n">—</td><td class="n">$170,000</td></tr>
+<tr><td>Community &amp; docs</td><td>$120k/yr loaded; 0 then 0.3 FTE</td><td class="n">—</td><td class="n">$72,000</td></tr>
+<tr><td>AI agent compute</td><td>Drafting proofs and porting models</td><td class="n">$12,000</td><td class="n">$80,000</td></tr>
+<tr><td>Hosting and CI</td><td>Services below, plus storage, egress, backups and headroom</td><td class="n">$4,000</td><td class="n">$18,000</td></tr>
+<tr><td>Workshops, travel, student stipends</td><td>Two workshops, four summer students</td><td class="n">$7,000</td><td class="n">$90,000</td></tr>
+<tr><td>Contingency</td><td>10% Phase 2, 12% Phase 1</td><td class="n">$16,000</td><td class="n">$147,000</td></tr>
+<tr class="tot"><td>Total</td><td></td><td class="n">$151,000</td><td class="n">$1,617,000</td></tr>
+</tbody>
+</table></div>
+<p class="note">Salaries are illustrative loaded costs for a US or Western European research engineer, including benefits and overhead; a university host will add indirect costs of 25–60% on top, and an independent non-profit will not. Treat the totals as the shape of the ask, not a quote.</p>
+
+<h3>Where the money could come from</h3>
+<div class="bars">
+<div class="bar"><i>Software-infrastructure philanthropy</i><s><u style="width:92%"></u></s><em>best</em></div>
+<div class="bar"><i>Reproducibility / metascience funders</i><s><u style="width:84%"></u></s><em>strong</em></div>
+<div class="bar"><i>National science agency, tooling call</i><s><u style="width:62%"></u></s><em>slow</em></div>
+<div class="bar"><i>Pharma / biotech consortium</i><s><u style="width:48%"></u></s><em>later</em></div>
+<div class="bar"><i>AI lab in-kind compute</i><s><u style="width:70%"></u></s><em>easy</em></div>
+<div class="bar"><i>Classic biology programme grant</i><s><u style="width:18%"></u></s><em>poor</em></div>
+</div>
+<p>The ranking follows one rule: fund it as <em>research infrastructure for an existing community</em>, never as biology. The comparable precedent is instructive — Lean FRO and Mathlib received $10M from one private donor in July 2025, split evenly, and Lean FRO's other named funders are the Sloan Foundation, Simons Foundation International, the Richard Merkin Foundation and Convergent Research. None of them is a life-sciences funder. In-kind compute from an AI lab is the easiest first money and the least strategically useful, so take it for agent drafting and not for anything that creates a dependency.</p>
+</div>
+</section>
+
+<section class="band dark" id="host">
+<div class="wrap">
+<p class="kicker">Part three · What has to be online</p>
+<h2>Eight services, three on day one</h2>
+<p>A Lean library that only runs on a laptop reaches the people who already use Lean. That is roughly the wrong audience entirely. The hosted surface is what turns a library into a tool a biologist can try in ninety seconds, and it costs almost nothing.</p>
+
+<figure>
+<svg viewBox="0 0 980 300" role="img" aria-label="Hosting topology: a browser reaches a certificate web service, which queues work to Lean kernel workers holding a cached Mathlib build; results are written to a certified model registry with permanent identifiers. Alongside, continuous integration shares the same build cache, and a static docs site with a dependency graph is served from a CDN.">
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="#dbe3f4"/></marker></defs>
+<g font-family="Red Hat Display">
+<rect x="4" y="96" width="150" height="76" fill="#0d1733" stroke="#dbe3f4"/>
+<text x="18" y="124" fill="#fff" font-size="14.5" font-weight="700">Browser</text>
+<text x="18" y="145" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">no install, no account</text>
+<text x="18" y="161" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">paste SBML or a link</text>
+
+<rect x="196" y="86" width="178" height="96" fill="#ff4d87" stroke="#ff4d87"/>
+<text x="210" y="114" fill="#fff" font-size="14.5" font-weight="700">Certificate service</text>
+<text x="210" y="135" fill="#fff" font-size="12" font-family="Red Hat Text">parse · sign graph · queue</text>
+<text x="210" y="151" fill="#fff" font-size="12" font-family="Red Hat Text">$120/mo · the whole</text>
+<text x="210" y="167" fill="#fff" font-size="12" font-family="Red Hat Text">adoption funnel</text>
+
+<rect x="416" y="86" width="168" height="96" fill="#0d1733" stroke="#dbe3f4"/>
+<text x="430" y="114" fill="#fff" font-size="14.5" font-weight="700">Kernel workers</text>
+<text x="430" y="135" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">Lean + cached Mathlib</text>
+<text x="430" y="151" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">16 cores, shared with CI</text>
+<text x="430" y="167" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">$220/mo</text>
+
+<rect x="626" y="40" width="190" height="88" fill="#0d1733" stroke="#dbe3f4"/>
+<text x="640" y="68" fill="#fff" font-size="14.5" font-weight="700">Certified registry</text>
+<text x="640" y="89" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">one permanent id per</text>
+<text x="640" y="105" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">certificate · citable · $60/mo</text>
+
+<rect x="626" y="146" width="190" height="88" fill="#0d1733" stroke="#dbe3f4"/>
+<text x="640" y="174" fill="#fff" font-size="14.5" font-weight="700">Docs + blueprint</text>
+<text x="640" y="195" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">dependency graph shows</text>
+<text x="640" y="211" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">what is unproved · $5/mo</text>
+
+<rect x="416" y="212" width="168" height="62" fill="#0d1733" stroke="#dbe3f4" stroke-dasharray="4 3"/>
+<text x="430" y="238" fill="#fff" font-size="14" font-weight="700">CI (same cache)</text>
+<text x="430" y="258" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">free runners, public repo</text>
+
+<line x1="158" y1="134" x2="190" y2="134" stroke="#dbe3f4" marker-end="url(#h)"/>
+<text x="174" y="124" fill="#dbe3f4" font-size="10.5" text-anchor="middle" font-family="Red Hat Text">model</text>
+<line x1="378" y1="134" x2="410" y2="134" stroke="#dbe3f4" marker-end="url(#h)"/>
+<text x="394" y="124" fill="#dbe3f4" font-size="10.5" text-anchor="middle" font-family="Red Hat Text">job</text>
+<line x1="588" y1="120" x2="620" y2="92" stroke="#dbe3f4" marker-end="url(#h)"/>
+<text x="610" y="128" fill="#dbe3f4" font-size="10.5" font-family="Red Hat Text">writes</text>
+<line x1="588" y1="160" x2="620" y2="186" stroke="#dbe3f4" marker-end="url(#h)"/>
+<line x1="500" y1="210" x2="500" y2="186" stroke="#dbe3f4" marker-end="url(#h)" stroke-dasharray="4 3"/>
+<text x="860" y="88" fill="#ff7aa6" font-size="13" font-weight="700">The asset</text>
+<text x="860" y="108" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">that outlives</text>
+<text x="860" y="124" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">the grant.</text>
+</g>
+</svg>
+<figcaption class="fig" style="color:#b9c4de">One compute pool serves both the public service and continuous integration, because both need the same expensive thing: a warm Mathlib build cache. That sharing is most of why the hosting bill is small.</figcaption>
+</figure>
+
+<div class="scroll"><table class="stack" style="color:#dbe3f4">
+<thead><tr><th style="color:#9aa7c4">Service</th><th style="color:#9aa7c4">Why it must be hosted</th><th class="n" style="color:#9aa7c4">$/month</th><th style="color:#9aa7c4">When</th></tr></thead>
+<tbody>
+<tr><td><b>Certificate service</b></td><td>Removes install, Lean knowledge and account friction from first contact. Without it the project reaches only existing Lean users.</td><td class="n">120</td><td>Day one</td></tr>
+<tr><td><b>Kernel worker pool</b></td><td>Holds the warm Mathlib cache; a cold build takes hours, a cached check takes minutes. Shared with CI.</td><td class="n">220</td><td>Day one</td></tr>
+<tr><td><b>Docs + dependency graph</b></td><td>The blueprint-graph mechanic that made large Lean projects recruitable: a public picture of what is proved and what is open.</td><td class="n">5</td><td>Day one</td></tr>
+<tr><td><b>Certified model registry</b></td><td>Permanent identifiers make certificates citable in papers. This is the durable asset and the thing funders renew.</td><td class="n">60</td><td>Month 4</td></tr>
+<tr><td><b>Build-cache storage</b></td><td>Tens of gigabytes of compiled artifacts; cheap, and the difference between a two-minute and a two-hour contributor loop.</td><td class="n">15</td><td>Month 4</td></tr>
+<tr><td><b>Web editor for teaching</b></td><td>A course cannot ask thirty students to install a toolchain in week one. Bursty: idle most of the year.</td><td class="n">40–180</td><td>Month 9</td></tr>
+<tr><td><b>Public chat (Zulip)</b></td><td>Where review and recruitment actually happen. Free for open-source projects, and the Lean community is already there.</td><td class="n">0</td><td>Day one</td></tr>
+<tr><td><b>Domain, DNS, mail, status</b></td><td>Credibility and uptime signalling for a tool people are asked to cite.</td><td class="n">10</td><td>Day one</td></tr>
+<tr class="tot" style="color:#fff"><td>Total</td><td></td><td class="n">~470</td><td>~610 peak</td></tr>
+</tbody>
+</table></div>
+<p class="note">Figures are current commodity cloud rates for small always-on containers plus one 16-core instance; a public repository also gets standard CI runners at no charge, which is why continuous integration appears as shared capacity rather than as its own line. Teaching weeks push the total toward $610; the budget line above carries headroom above that.</p>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft)" id="engage">
+<div class="wrap">
+<p class="kicker">Part four · Engagement per dollar</p>
+<h2>What actually recruits people, ranked</h2>
+<p>These are mechanics with a track record in open formalization projects, scored on how much engagement each buys for what it costs to run. The ranking is this brief's judgement, offered so it can be argued with.</p>
+<div class="bars">
+<div class="bar"><i>Zero-install web service</i><s><u style="width:95%"></u></s><em>95</em></div>
+<div class="bar"><i>Public dependency graph of open problems</i><s><u style="width:88%"></u></s><em>88</em></div>
+<div class="bar"><i>Citable certificate ids</i><s><u style="width:80%"></u></s><em>80</em></div>
+<div class="bar"><i>A taught undergraduate module</i><s><u style="width:74%"></u></s><em>74</em></div>
+<div class="bar"><i>Certified mirror of a known model set</i><s><u style="width:70%"></u></s><em>70</em></div>
+<div class="bar"><i>Open chat with fast review</i><s><u style="width:66%"></u></s><em>66</em></div>
+<div class="bar"><i>AI-prover benchmark on biology tasks</i><s><u style="width:58%"></u></s><em>58</em></div>
+<div class="bar"><i>Conference workshops</i><s><u style="width:34%"></u></s><em>34</em></div>
+<div class="bar"><i>A journal partnership</i><s><u style="width:22%"></u></s><em>22</em></div>
+</div>
+<p>Two entries deserve a note. The <b>dependency graph</b> is the most underrated: a public picture of which lemmas are proved, which are stated and which are open converts a spectator into a contributor in one click, and it is the mechanic that made large community formalization projects work. The <b>journal partnership</b> scores low not because it has little value but because it has none until there is a corpus — pursue it in Phase 3, never in Phase 1, and it will cost a year of meetings if attempted early.</p>
+</div>
+</section>
+
+<section class="band" id="stake">
+<div class="wrap">
+<p class="kicker">Part five · For every stakeholder</p>
+<h2>What each group gives, gets, and walks away over</h2>
+<div class="who">
+<article><h4>Bench experimentalists</h4><p class="r">The audience that decides whether this is real</p>
+<dl><dt>Gets</dt><dd>A named measurement worth doing: the edge whose sign decides between two mechanisms, instead of a figure showing a model fits.</dd>
+<dt>Gives</dt><dd>Nothing but a model file and attention. Never asked to write Lean.</dd>
+<dt>Walks away if</dt><dd>The output reads as a proof about biology rather than about a model.</dd></dl></article>
+
+<article><h4>Computational modellers</h4><p class="r">The first contributors</p>
+<dl><dt>Gets</dt><dd>A claim that quantifies over all parameters, replacing a sweep a reviewer can question; and a shorter methods section.</dd>
+<dt>Gives</dt><dd>Models, bug reports, and eventually certificates of their own.</dd>
+<dt>Walks away if</dt><dd>The tool cannot read SBML, or the loop from edit to answer exceeds a few minutes.</dd></dl></article>
+
+<article><h4>The Lean community</h4><p class="r">The supply of skill</p>
+<dl><dt>Gets</dt><dd>A new domain with real open problems — the oscillator necessity direction is issue #1 — and reusable contributions upstream into Mathlib.</dd>
+<dt>Gives</dt><dd>Review, tactics, mathematical depth, and credibility by association.</dd>
+<dt>Walks away if</dt><dd>Definitions are imposed without discussion, or review takes longer than a week.</dd></dl></article>
+
+<article><h4>Funders</h4><p class="r">$150k, then $1.6M</p>
+<dl><dt>Gets</dt><dd>A reproducibility deliverable in one grant cycle, a kill gate that makes the downside bounded, and a citable registry that survives the grant.</dd>
+<dt>Gives</dt><dd>Money, and the patience for a 24-month build.</dd>
+<dt>Walks away if</dt><dd>It is pitched as biology rather than as research infrastructure.</dd></dl></article>
+
+<article><h4>Standards bodies and databases</h4><p class="r">EBI, COMBINE, the ontology groups</p>
+<dl><dt>Gets</dt><dd>A machine-checkable consistency layer over models they already host, and term identifiers carried with provenance rather than replaced.</dd>
+<dt>Gives</dt><dd>Format stability, identifier resolution, and legitimacy.</dd>
+<dt>Walks away if</dt><dd>The project invents a parallel vocabulary. Keeping GO and SBO ids opaque from version one is the defence.</dd></dl></article>
+
+<article><h4>AI and ML labs</h4><p class="r">Compute, and a benchmark they want</p>
+<dl><dt>Gets</dt><dd>A fresh formalization domain with verifiable rewards, outside saturated competition mathematics.</dd>
+<dt>Gives</dt><dd>In-kind agent compute, prover tooling, occasionally a large formalization push.</dd>
+<dt>Walks away if</dt><dd>Nothing, realistically — which is why their contribution must not become a dependency.</dd></dl></article>
+
+<article><h4>Educators and students</h4><p class="r">The only compounding pipeline</p>
+<dl><dt>Gets</dt><dd>A three-week module where a student certifies a toggle switch and sees why the result holds for every parameter value.</dd>
+<dt>Gives</dt><dd>The next generation of contributors, and free stress-testing of the docs.</dd>
+<dt>Walks away if</dt><dd>Week one requires a local toolchain. Hence the hosted editor.</dd></dl></article>
+
+<article><h4>Industry: pharma and synthetic biology</h4><p class="r">Phase 3, not before</p>
+<dl><dt>Gets</dt><dd>Structural guarantees on designed circuits and pathway models that hold across manufacturing variation, which is a regulatory-adjacent argument.</dd>
+<dt>Gives</dt><dd>Consortium funding and hard test cases.</dd>
+<dt>Walks away if</dt><dd>Approached before a public corpus exists; there is nothing to evaluate.</dd></dl></article>
+
+<article><h4>Journals and reviewers</h4><p class="r">Leverage, eventually</p>
+<dl><dt>Gets</dt><dd>A badge with substance: a reviewer can check a structural claim in a browser instead of trusting a sweep.</dd>
+<dt>Gives</dt><dd>Distribution no amount of outreach can buy.</dd>
+<dt>Walks away if</dt><dd>Coverage is too thin to apply consistently.</dd></dl></article>
+
+<article><h4>The sceptics</h4><p class="r">Kept deliberately inside the tent</p>
+<dl><dt>Gets</dt><dd>A published falsification test and an abstraction boundary printed with every certificate.</dd>
+<dt>Gives</dt><dd>The discipline that stops the project certifying trivialities beautifully.</dd>
+<dt>Walks away if</dt><dd>The first press release overclaims. Then they are right and the project is damaged for years.</dd></dl></article>
+</div>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft)" id="gates">
+<div class="wrap">
+<p class="kicker">Part six · The gates</p>
+<h2>Two moments where this should be allowed to die</h2>
+<figure>
+<svg viewBox="0 0 960 170" role="img" aria-label="Timeline with two gates: after six months of pilot, two certificates must sharpen a published claim; after twenty-four months of build, an experimentalist must have changed a plan because of a certificate. Only then does the institute phase begin.">
+<defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="currentColor"/></marker></defs>
+<g font-family="Red Hat Display">
+<line x1="6" y1="70" x2="930" y2="70" stroke="currentColor" marker-end="url(#g)"/>
+<rect x="6" y="56" width="180" height="28" fill="currentColor" opacity=".12"/>
+<text x="16" y="46" font-size="13.5" font-weight="700">Pilot · 6 mo · $150k</text>
+<text x="16" y="75" font-size="12" font-family="Red Hat Text">4 certificates, CLI, 10 models</text>
+
+<line x1="196" y1="34" x2="196" y2="112" stroke="#e0115f" stroke-width="2"/>
+<text x="206" y="30" fill="#e0115f" font-size="13" font-weight="700">Gate 1</text>
+<text x="206" y="104" font-size="12" font-family="Red Hat Text" fill="#e0115f">2 certificates must sharpen</text>
+<text x="206" y="120" font-size="12" font-family="Red Hat Text" fill="#e0115f">a published claim</text>
+
+<rect x="206" y="56" width="420" height="28" fill="currentColor" opacity=".12"/>
+<text x="400" y="46" font-size="13.5" font-weight="700" text-anchor="middle">Build · 24 mo · $1.6M</text>
+<text x="400" y="75" font-size="12" font-family="Red Hat Text" text-anchor="middle">hosted services, 200 models, a course, outside contributors</text>
+
+<line x1="640" y1="34" x2="640" y2="112" stroke="#e0115f" stroke-width="2"/>
+<text x="650" y="30" fill="#e0115f" font-size="13" font-weight="700">Gate 2</text>
+<text x="650" y="104" font-size="12" font-family="Red Hat Text" fill="#e0115f">an experimentalist changed</text>
+<text x="650" y="120" font-size="12" font-family="Red Hat Text" fill="#e0115f">a plan because of a certificate</text>
+
+<rect x="650" y="56" width="268" height="28" fill="#e0115f" opacity=".85"/>
+<text x="784" y="75" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Institute · $4–6M</text>
+<text x="784" y="46" font-size="12" font-family="Red Hat Text" text-anchor="middle" opacity=".7">ontology bridge · stochastic layer</text>
+</g>
+</svg>
+<figcaption class="fig">Both gates are about biology changing, not about code shipping. A project of this kind can always produce more proofs; that is never evidence that it is working.</figcaption>
+</figure>
+<p>The pilot is deliberately cheap enough that failing it costs less than one postdoc-year. If two certificates out of ten cannot sharpen or contradict something in print, the thesis that structural guarantees matter to working biologists is wrong, and no amount of further formalization will fix it. If the pilot passes and the build's gate then fails, the honest outcome is a well-engineered library with a small, real user base — which is a respectable thing to have funded, and should be handed to a standards body rather than grown.</p>
+<p class="note">Sources for the external figures used here: <a href="https://lean-lang.org/fro/about/">Lean FRO</a> (team, funders, timeline), <a href="https://www.renaissancephilanthropy.org/insights/lean-fro-and-mathlib-receive-10m-from-xtx-markets-founder-alex-gerko-to-further-advance-the-use-of-ai-for-mathematical-research">Renaissance Philanthropy</a> ($10M gift, July 2025), <a href="https://www.ebi.ac.uk/biomodels/">BioModels</a> (model counts), and the artifacts cited in the main briefing for Lean code sizes. All other figures in this companion are estimates built from the assumptions shown beside them.</p>
+</div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean for biology</title>
+<meta name="claude:search" content="A research briefing and structured expert debate on building an open-source Lean 4 ecosystem for biology. It surveys where formal proof has reached by December 2026 across mathematics, software, physics, chemistry and economics, names the four gaps biology adds, and converges on one starting project: parameter-free structural certificates for regulatory and reaction networks. Reads as a lab poster with diagrams, a motion-by-motion debate record and sources.">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e8ecf6);
+--blue:light-dark(#0b1f4b,#0b1f4b);--panel:light-dark(#ffffff,#0d1733);
+--rule:light-dark(#c9d2e4,#2a3760);--mag:light-dark(#e0115f,#ff4d87);
+--mute:light-dark(#4b5a7d,#9aa7c4);--soft:light-dark(#f2f5fa,#101c3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig{font-family:"Red Hat Display","Red Hat Text",system-ui,sans-serif}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:900;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.9vw,31px);line-height:1.1;font-weight:700;margin:0 0 6px}
+h3{font-size:17px;font-weight:700;margin:26px 0 6px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--mag)}
+.band{padding-block:clamp(26px,3.6vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--blue);color:#fff}
+.dark p,.dark .lede{color:#dbe3f4}
+.dark h2,.dark h1{color:#fff}
+.lede{font-size:clamp(18px,2.1vw,21px);line-height:1.4;max-width:60ch;color:var(--mute)}
+.kicker{font-size:13px;font-weight:700;color:var(--mag);margin:0 0 10px}
+.dark .kicker{color:#ff7aa6}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:44px}}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:14px}
+html{scroll-padding-top:16px}
+.nav{display:flex;gap:18px;font-size:13.5px;font-weight:700;padding-bottom:4px}
+.nav a{flex:none;color:#dbe3f4;text-decoration:none;border-bottom:2px solid transparent;padding-bottom:3px}
+.nav a:hover{border-color:var(--mag)}
+.fig{font-size:13px;color:var(--mute);margin:8px 0 0;max-width:66ch}
+figure{margin:22px 0}
+svg{max-width:100%;height:auto;display:block}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:"Red Hat Display";font-size:12.5px;text-transform:none;color:var(--mute);font-weight:700}
+.num{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:26px 0}
+.stat div{background:var(--bg);padding:16px 14px}
+.dark .stat{background:#2a3760;border-color:#2a3760}
+.dark .stat div{background:var(--blue)}
+.stat b{font-family:"Red Hat Display";font-size:clamp(26px,3.4vw,36px);font-weight:900;display:block;line-height:1;color:var(--mag)}
+.stat span{font-size:13px;color:var(--mute);display:block;margin-top:7px}
+.dark .stat span{color:#b9c4de}
+.bars{margin:20px 0}
+.bar{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.bar i{font-style:normal;color:var(--mute)}
+.bar u{display:block;height:11px;background:var(--mag);text-decoration:none}
+.bar s{text-decoration:none;display:block;background:var(--soft);height:11px}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;margin:22px 0}
+.p{background:var(--panel);border:1px solid var(--rule);padding:16px 17px}
+.p h4{font-family:"Red Hat Display";font-size:15px;margin:0 0 7px;font-weight:700}
+.p p{font-size:14.5px;margin:0;color:var(--mute)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--blue);padding:2px 7px;margin-bottom:8px}
+.dark .tag{background:var(--mag)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:1px;background:var(--rule);margin:22px 0}
+.who article{background:var(--bg);padding:15px 16px}
+.who h4{font-family:"Red Hat Display";font-size:14.5px;margin:0 0 4px}
+.who .r{font-size:12px;color:var(--mag);font-weight:700;margin:0 0 7px}
+.who p{font-size:14px;margin:0;color:var(--mute)}
+.motion{border-top:3px solid var(--blue);padding-top:14px;margin:30px 0 0}
+.motion .q{font-family:"Red Hat Display";font-size:19px;font-weight:700;margin:0 0 12px}
+.ex{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:760px){.ex{grid-template-columns:1fr 1fr}}
+.ex div{font-size:14.5px}
+.ex b{display:block;font-family:"Red Hat Display";font-size:12.5px;color:var(--mute);margin-bottom:4px}
+.verdict{background:var(--soft);border-left:3px solid var(--mag);padding:12px 15px;margin:14px 0 0;font-size:15px}
+.verdict b{font-family:"Red Hat Display"}
+ol.plan{counter-reset:s;list-style:none;padding:0;margin:20px 0}
+ol.plan li{border-top:1px solid var(--rule);padding:13px 0 13px 46px;position:relative;font-size:15px;max-width:72ch}
+ol.plan li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:13px;font-family:"Red Hat Display";font-weight:900;font-size:20px;color:var(--mag)}
+ol.plan b{font-family:"Red Hat Display"}
+.src{font-size:13.5px;columns:2;column-gap:34px}
+.src li{break-inside:avoid;margin-bottom:8px}
+@media(max-width:700px){.src{columns:1}}
+ul{max-width:68ch}
+li{margin-bottom:6px}
+.note{font-size:13px;color:var(--mute);max-width:66ch}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band dark">
+<div class="wrap">
+<div class="scroll"><nav class="nav">
+<a href="#verdict">Verdict</a><a href="#state">State of Lean</a><a href="#gaps">Four gaps</a><a href="#panel">The panel</a><a href="#debate">Debate</a><a href="#beachhead">Beachhead</a><a href="#risk">Risks</a><a href="#sources">Sources</a><a href="guide.html">Plain guide</a><a href="atlas.html">Atlas of 25</a><a href="cost.html">Cost &amp; hosting</a>
+</nav></div>
+<div class="hero" style="margin-top:26px">
+<div>
+<p class="kicker">Briefing · 16 December 2026</p>
+<h1>Don't formalize biology. Certify its wiring.</h1>
+<p class="lede">An open-source Lean for biology works only if it starts where biology is already discrete, parameter-free and contested: structural certificates for regulatory and reaction networks. Everything else — ontologies, defeasance, uncertainty — is a later layer that this one earns the right to build.</p>
+</div>
+<figure style="margin:0">
+<svg viewBox="0 0 520 300" role="img" aria-label="A funnel: an unbounded parameter space narrows to a finite set of sign patterns, which a kernel-checked certificate splits into networks that can oscillate, can switch, or can do neither.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="#dbe3f4"/></marker></defs>
+<text x="0" y="14" fill="#9aa7c4" font-size="12" font-family="Red Hat Display">Simulation asks</text>
+<rect x="0" y="24" width="218" height="86" fill="none" stroke="#dbe3f4" stroke-dasharray="4 4"/>
+<text x="12" y="52" fill="#fff" font-size="15" font-family="Red Hat Display" font-weight="700">∞ parameter sets</text>
+<text x="12" y="74" fill="#dbe3f4" font-size="12">rate constants, Hill coefficients,</text>
+<text x="12" y="90" fill="#dbe3f4" font-size="12">initial conditions — one run each</text>
+<text x="302" y="14" fill="#ff7aa6" font-size="12" font-family="Red Hat Display">A certificate asks</text>
+<rect x="302" y="24" width="218" height="86" fill="#0d1733" stroke="#ff4d87"/>
+<text x="314" y="52" fill="#fff" font-size="15" font-family="Red Hat Display" font-weight="700">729 sign patterns</text>
+<text x="314" y="74" fill="#dbe3f4" font-size="12">every 3-node network, all rates,</text>
+<text x="314" y="90" fill="#dbe3f4" font-size="12">decided once in the kernel</text>
+<line x1="226" y1="67" x2="294" y2="67" stroke="#dbe3f4" marker-end="url(#a)"/>
+<text x="260" y="58" fill="#dbe3f4" font-size="11" text-anchor="middle">quotient by</text>
+<text x="260" y="86" fill="#dbe3f4" font-size="11" text-anchor="middle">structure</text>
+<line x1="411" y1="110" x2="411" y2="140" stroke="#ff4d87" marker-end="url(#a)"/>
+<g font-size="12" fill="#dbe3f4">
+<rect x="302" y="146" width="218" height="26" fill="#ff4d87" opacity=".85"/><text x="312" y="164" fill="#fff" font-weight="700">276 admit switch and oscillation</text>
+<rect x="302" y="178" width="140" height="26" fill="#ff4d87" opacity=".5"/><text x="312" y="196" fill="#fff">174 switch only</text>
+<rect x="302" y="210" width="137" height="26" fill="#ff4d87" opacity=".5"/><text x="312" y="228" fill="#fff">170 oscillation only</text>
+<rect x="302" y="242" width="33" height="26" fill="#2a3760"/><text x="345" y="260">109 ruled out of both</text>
+</g>
+<text x="302" y="288" fill="#9aa7c4" font-size="11">Counts computed for this page; self-loops excluded.</text>
+</svg>
+<figcaption class="fig" style="color:#b9c4de">A structural certificate answers for every parameter value at once. For three-node networks it already eliminates 15% of wirings from both bistability and sustained oscillation before a single simulation runs — and tells the other 85% which experiment would distinguish them.</figcaption>
+</figure>
+</div>
+<div class="stat">
+<div><b>13M</b><span>Lines of Lean in Claude's Fermat's Last Theorem proof, ~11 days, Sept 2026</span></div>
+<div><b>200k+</b><span>Theorems in Mathlib, 2.2M+ lines</span></div>
+<div><b>94</b><span>Lean contracts in K-Lean, the largest named computational-biology set</span></div>
+<div><b>0</b><span>Biology libraries in Lean with a named maintainer team and a release</span></div>
+</div>
+</div>
+</header>
+
+<section class="band" id="verdict">
+<div class="wrap">
+<p class="kicker">The answer first</p>
+<h2>Twelve experts, one agreement: the beachhead is the certificate, not the ontology</h2>
+<p>The panel convened for this brief split hard on scope and converged on sequence. Formalizing biological <em>knowledge</em> — ontology terms, pathway databases, published claims — fails on biology's defeasibility: almost every universal statement has a documented exception, and a proof assistant treats an exception as a contradiction. Formalizing biological <em>mathematics</em> works today, because the mathematics is already exact and the exceptions live in the modelling assumptions, where they can be written as hypotheses.</p>
+<p>So the starting product is narrow and useful on day one: <b>a Lean 4 library that reads a network written in a format biologists already use (SBML, SBGN, LOICA JSON), computes a signed interaction graph, and returns a kernel-checked certificate that holds for every parameter value</b> — no positive feedback loop, therefore no bistability; no negative loop, therefore no sustained oscillation; this conservation law holds exactly; this steady state is unique. Each certificate is a claim a modeller currently supports with a parameter sweep and a figure.</p>
+<div class="panels">
+<div class="p"><span class="tag">Why it adopts</span><h4>It replaces a paper figure</h4><p>A sweep over 10⁴ parameter sets is a reviewer's weak point. A one-line certificate that quantifies over all of them is a stronger claim and a shorter methods section.</p></div>
+<div class="p"><span class="tag">Why it is tractable</span><h4>The proofs are decidable</h4><p>Sign-graph conditions are finite checks. Lean's <code>decide</code> closes them in the kernel without any new mathematics, and real libraries already do it.</p></div>
+<div class="p"><span class="tag">Why it reduces model space</span><h4>It kills wirings, not fits</h4><p>Ruling out a mechanism class is the one thing simulation cannot do. That is the "reduced model space" the project is named for.</p></div>
+<div class="p"><span class="tag">Why not ontologies first</span><h4>GO is not a theory</h4><p>Gene Ontology's relations are largely non-functional and exception-laden. Typing it is a research programme; certifying a network is a weekend.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft)" id="state">
+<div class="wrap">
+<p class="kicker">Part one · Where formal proof actually is</p>
+<h2>2026 was the year Lean stopped being a mathematics project</h2>
+<p>Three things changed at once. Mathlib passed 200,000 theorems and 2.2 million lines, giving every other domain a foundation to stand on. Industrial verification moved into production: AWS ships Cedar, SampCert and a 200,000-line Lean compiler for Trainium, and a Move borrow checker's 39,000 lines of metatheory landed in 27 working days with AI assistance, against a 5–6 month human estimate. And AI provers crossed from benchmark to artifact — Harmonic's Aristotle produced formal Lean proofs for 5 of 6 IMO 2025 problems, Claude formalized Fermat's Last Theorem in ~13 million lines of Lean in about eleven days, and OpenAI released a Lean-formalized Navier–Stokes blow-up argument whose provenance is still being disputed publicly.</p>
+<p>The lesson for biology is not that AI will write the library. It is that <em>the cost of formalizing a well-posed domain has collapsed, while the cost of deciding what is well-posed has not moved at all.</em></p>
+
+<h3>Domain maturity, December 2026</h3>
+<div class="bars">
+<div class="bar"><i>Mathematics</i><s><u style="width:96%"></u></s><em>96</em></div>
+<div class="bar"><i>Software / systems</i><s><u style="width:82%"></u></s><em>82</em></div>
+<div class="bar"><i>Physics</i><s><u style="width:54%"></u></s><em>54</em></div>
+<div class="bar"><i>Chemistry</i><s><u style="width:44%"></u></s><em>44</em></div>
+<div class="bar"><i>Economics / game theory</i><s><u style="width:38%"></u></s><em>38</em></div>
+<div class="bar"><i>Reaction-network theory</i><s><u style="width:34%"></u></s><em>34</em></div>
+<div class="bar"><i>Biology</i><s><u style="width:9%"></u></s><em>9</em></div>
+</div>
+<p class="note">Scores are this brief's judgement, not a measured index: they weight library size, whether a maintained library exists, whether results are used by non-formalists, and whether the domain's core objects have agreed definitions.</p>
+
+<div class="scroll"><table class="stack">
+<thead><tr><th>Domain</th><th>What exists</th><th>Evidence</th><th>What it tells biology</th></tr></thead>
+<tbody>
+<tr><td><b>Mathematics</b></td><td>Mathlib: 200k+ theorems. FLT formalized end to end; a community blueprint project running since 2024.</td><td class="num">Lean FRO; Anthropic, Sept 2026</td><td>Scale is no longer the obstacle. Agreed definitions are the asset, not the proofs.</td></tr>
+<tr><td><b>Software</b></td><td>Cedar (model ~10× smaller than Rust, ~100M nightly differential tests), SampCert in AWS Clean Rooms DP, Waimea ~200k lines, Veil: 16/16 protocols.</td><td class="num">AWS; Lean FRO</td><td>The winning pattern is a small verified model beside large unverified code — exactly the shape a biology certificate takes.</td></tr>
+<tr><td><b>Physics</b></td><td>PhysLean (index notation, Wick's theorem); PhysProver and Lean4Physics benchmarks for college-level physics.</td><td class="num">arXiv 2601.15737, 2510.26094</td><td>Units and dimensions must be a typing discipline from line one, or they are never retrofitted.</td></tr>
+<tr><td><b>Chemistry</b></td><td>Formalized chemical physics (Langmuir, BET derivations); LeanLJ checked against NIST reference values.</td><td class="num">Digital Discovery, 2024</td><td>Mechanizing a derivation finds real errors in textbook presentations. Expect the same in pathway papers.</td></tr>
+<tr><td><b>Economics</b></td><td>EconCSLib for game theory, mechanism design, social choice; mechanized AMM and voting results.</td><td class="num">arXiv 2606.16144</td><td>A young library earns adoption by hosting open problems, not by completeness.</td></tr>
+<tr><td><b>Reaction networks</b><br><span class="note">the nearest neighbour</span></td><td>crnt-lean; Ripple (CRN computation, Kurtz mean-field, two Turing-completeness results); machine-checked global convergence for weakly reversible deficiency-zero and detailed-balanced mass-action systems.</td><td class="num">arXiv 2607.13531, 2612.13307, 2610.30808</td><td><b>This is the beachhead's foundation and it is already load-bearing.</b> Formalization found gaps in published proofs.</td></tr>
+<tr><td><b>Biology</b></td><td>Central dogma in Lean 4 (codon redundancy, transcription injectivity); K-Lean's 94 contracts on bio formulas; grn-lean certificates for sensors, switches, oscillators.</td><td class="num">arXiv 2610.36343; K-Lean preprint; grn-lean</td><td>Everything is a single-author demonstrator. No maintained library, no release, no users.</td></tr>
+</tbody>
+</table></div>
+<p class="note">grn-lean's repository showed 27 commits and 4 stars at the time of reading, and its oscillator result is explicitly open. K-Lean is an unrefereed preprint reporting self-measured results. Both are cited here as existence proofs of the approach, not as mature dependencies.</p>
+</div>
+</section>
+
+<section class="band" id="gaps">
+<div class="wrap">
+<p class="kicker">Part two · What biology adds</p>
+<h2>Four gaps, in the order they bite</h2>
+<p>Physics gave Lean hard mathematics with clean semantics. Biology gives it the reverse: easy mathematics with contested semantics. These four are the whole difficulty, and only the first two are solved problems anywhere.</p>
+
+<figure>
+<svg viewBox="0 0 900 330" role="img" aria-label="A four-layer stack. Mathlib and crnt-lean at the base support a certified kernel of parameter-free structural claims. Above it, a defeasible layer of context-tagged exceptions, and above that an ontology bridge to Gene Ontology and SBML. Arrows show that only the lower two layers are buildable today.">
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="currentColor"/></marker></defs>
+<g font-family="Red Hat Display" font-size="13">
+<rect x="10" y="252" width="620" height="58" fill="none" stroke="currentColor"/>
+<text x="26" y="277" font-weight="700" font-size="15">Layer 0 · Mathlib + crnt-lean</text>
+<text x="26" y="297" font-family="Red Hat Text" font-size="12.5">measure theory, Markov kernels, ODEs, mass-action theory — exists</text>
+
+<rect x="10" y="182" width="620" height="58" fill="#e0115f" stroke="#e0115f"/>
+<text x="26" y="207" fill="#fff" font-weight="700" font-size="15">Layer 1 · Structural certificates</text>
+<text x="26" y="227" fill="#fff" font-family="Red Hat Text" font-size="12.5">signed graphs, loops, conservation laws, uniqueness — the beachhead</text>
+
+<rect x="10" y="112" width="620" height="58" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+<text x="26" y="137" font-weight="700" font-size="15">Layer 2 · Defeasible claims</text>
+<text x="26" y="157" font-family="Red Hat Text" font-size="12.5">context-indexed rules, exception registry, provenance — research</text>
+
+<rect x="10" y="42" width="620" height="58" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+<text x="26" y="67" font-weight="700" font-size="15">Layer 3 · Ontology bridge</text>
+<text x="26" y="87" font-family="Red Hat Text" font-size="12.5">GO, SBO, BioPAX terms as types and spans — open problem</text>
+
+<line x1="320" y1="250" x2="320" y2="244" stroke="currentColor" marker-end="url(#b)"/>
+<line x1="320" y1="180" x2="320" y2="174" stroke="currentColor" marker-end="url(#b)" stroke-dasharray="4 3"/>
+<line x1="320" y1="110" x2="320" y2="104" stroke="currentColor" marker-end="url(#b)" stroke-dasharray="4 3"/>
+
+<text x="660" y="212" fill="#e0115f" font-weight="700" font-size="14">Build this in 2027</text>
+<text x="660" y="232" font-family="Red Hat Text" font-size="12" fill="currentColor" opacity=".7">decidable, small, useful alone</text>
+<text x="660" y="95" font-size="14" font-weight="700">Earn these later</text>
+<text x="660" y="115" font-family="Red Hat Text" font-size="12" fill="currentColor" opacity=".7">each needs Layer 1's users</text>
+<text x="660" y="131" font-family="Red Hat Text" font-size="12" fill="currentColor" opacity=".7">to say what to formalize</text>
+</g>
+</svg>
+<figcaption class="fig">The stack, with the dashed layers marked as not-yet-buildable. The common failure mode of "formalize biology" proposals is to start at Layer 3, where the semantics are least settled and the payoff is furthest away.</figcaption>
+</figure>
+
+<h3>Gap 1 · Ontology formalization: GO's relations are not functions</h3>
+<p>OBO-family ontologies are written in OWL, a two-valued description logic with open-world semantics. Moving them into a dependent type theory is not a translation but a re-commitment. The Gene ologs work (Oxford, Nov 2026) shows the specific obstruction: most GO terms become types cleanly, but a GO relation becomes a typed arrow <em>only if it is functional</em> — each instance of the source maps to exactly one target. Regulation between transcription factors and genes is many-to-many, so it must become a span, not an arrow. Annotations become functors into Set, and GO-CAM models become instance data whose integrity constraints are checkable automatically. That is real and promising. It is also an open research programme that no biologist is waiting for.</p>
+
+<h3>Gap 2 · Defeasance: an exception is a contradiction unless you plan for it</h3>
+<p>"Mammals are viviparous" has a platypus. "The genetic code maps AUG to methionine" has selenocysteine and pyrrolysine. "Introns are spliced" has exceptions by organism, tissue and condition. Classical logic cannot hold a universal and its exception; description-logic work on defeasible inclusions (the DL^N family) and the recent ontology-of-exceptions line exist because this is biology's defining structure, not an annoyance at the edges. Only one treatment survives contact with a proof assistant: <b>index every claim by its context and make the context a hypothesis</b>. Not <code>∀ codon, translate codon = aa</code> but <code>∀ (t : GeneticCodeTable) (codon), translate t codon = aa</code>. The exception becomes another inhabitant of a type, not a refutation. The DeFAb dataset, built from GO annotations, now tests whether models can add an exception to a theory and recompute its consequences — and its authors warn that a formally accepted edit may still describe no real mechanism, which is exactly the boundary Lean cannot police.</p>
+
+<figure>
+<svg viewBox="0 0 740 190" role="img" aria-label="Left: a universal claim struck through by one exception, producing a contradiction. Right: the same claim indexed by a context parameter, where the exception becomes a second instance and nothing breaks.">
+<g font-family="Red Hat Display" font-size="13">
+<text x="0" y="14" font-size="12" opacity=".65" font-family="Red Hat Text">Fails in a proof assistant</text>
+<rect x="0" y="26" width="330" height="140" fill="none" stroke="currentColor"/>
+<text x="18" y="56" font-size="14.5" font-family="Red Hat Text">∀ c, translate c = standard c</text>
+<text x="18" y="88" font-size="14.5" font-family="Red Hat Text" fill="#e0115f">UGA ↦ selenocysteine</text>
+<line x1="14" y1="100" x2="300" y2="100" stroke="currentColor" opacity=".3"/>
+<text x="18" y="128" font-size="15" font-weight="700" fill="#e0115f">⊥ contradiction</text>
+<text x="18" y="150" font-size="12" font-family="Red Hat Text" opacity=".7">the library is now unsound</text>
+
+<text x="410" y="14" font-size="12" fill="#e0115f" font-family="Red Hat Text">Survives</text>
+<rect x="410" y="26" width="330" height="140" fill="none" stroke="#e0115f"/>
+<text x="428" y="56" font-size="14.5" font-family="Red Hat Text">∀ (t : Table) c, translate t c = t.map c</text>
+<text x="428" y="88" font-size="14.5" font-family="Red Hat Text">standard : Table</text>
+<text x="428" y="110" font-size="14.5" font-family="Red Hat Text" fill="#e0115f">sec_insertion : Table</text>
+<line x1="424" y1="122" x2="710" y2="122" stroke="#e0115f" opacity=".3"/>
+<text x="428" y="150" font-size="15" font-weight="700">two instances, one theorem</text>
+</g>
+</svg>
+<figcaption class="fig">The whole defeasance strategy in one picture. Context as a parameter costs one argument per definition and buys the ability to add exceptions forever without rewriting the library. Retrofitting it later is a rewrite.</figcaption>
+</figure>
+
+<h3>Gap 3 · Uncertainty: prove over the reals, compute in floating point</h3>
+<p>Mathlib's probability library now carries measure theory and Markov kernels, so stochastic statements are expressible. The practical discipline, borrowed from the science-formalization literature, is to state theorems over ℝ and run code in floating point with certified error bounds or interval arithmetic. The honest limits: PDE-based models have no suitable Mathlib support yet, K-Lean's contracts treat every quantity as a dimensionless real, and statistical inference — the thing biology actually does with its data — remains a frontier. A biology library should therefore certify <em>structure and conservation</em>, and refuse to certify <em>fit</em>.</p>
+
+<h3>Gap 4 · Complexity: the model is never the organism</h3>
+<p>The genetic-code formalization is candid about this: it ignores splicing, poly-A tails and the 5′ cap, treats stop codons as amino acids, and its authors note that a fully faithful model would require all of physics. The prover checks logical consistency, not biological fidelity. This is not a defect to be engineered away; it is the contract. Every certificate must publish its abstraction boundary as explicitly as its conclusion, or the library will be read as claiming more than it does — and one such misreading in a high-profile paper would set the field back further than slow progress would.</p>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft)" id="panel">
+<div class="wrap">
+<p class="kicker">Part three · The panel</p>
+<h2>Twelve perspectives, chosen to overlap as little as possible</h2>
+<p>Each persona owns one axis of the decision and nothing else: foundations, biology, logic, machines, bench, community, tools, philosophy, teaching, money, standards, and the case against. Their positions below are the arguments they brought; the debate that follows is where they collided.</p>
+<div class="who">
+<article><h4>Dr. Irène Kovač</h4><p class="r">Type theorist</p><p>Dependent types can encode biology's invariants, but only if the context parameter is designed in from the first definition. Retrofitting is a rewrite. Wants typed units and a dimension discipline on day one.</p></article>
+<article><h4>Prof. Samuel Adeyemi</h4><p class="r">Systems biologist</p><p>Will adopt anything that strengthens a claim he currently defends with a parameter sweep. Will not learn a new syntax to re-derive what he already believes. "Give me a theorem my reviewer can't ask me to re-run."</p></article>
+<article><h4>Dr. Mei-Ling Chow</h4><p class="r">Biomedical ontologist</p><p>Twenty years of GO, SBO and BioPAX are the field's real knowledge asset. Warns that any Lean biology project that ignores them builds a parallel vocabulary nobody can map back, and dies on arrival.</p></article>
+<article><h4>Prof. Antoni Reix</h4><p class="r">Logician, defeasible reasoning</p><p>Biology's universals all have exceptions. Classical logic plus context indexing is sufficient and honest; non-monotonic logics are expressive but have no proof-assistant ecosystem. Pick the boring option.</p></article>
+<article><h4>Dr. Yuki Tanabe</h4><p class="r">ML / AI prover</p><p>Agents can now write a 39,000-line metatheory in 27 days. The bottleneck is specification, not proof. Every hour spent on definitions is worth ten spent on tactics.</p></article>
+<article><h4>Dr. Ruth Ngata</h4><p class="r">Wet-lab experimentalist</p><p>Cares about one question: does this tell me which experiment to run next? A certificate that rules out a mechanism class is worth a month of pipetting. A formalized textbook is worth nothing.</p></article>
+<article><h4>Jonas Brandt</h4><p class="r">Open-source community builder</p><p>Mathlib won because contributions were small, reviewable and composable. A biology library needs a contribution unit a PhD student can finish in a week, and a review queue that answers within days.</p></article>
+<article><h4>Dr. Priya Raghunathan</h4><p class="r">Bioinformatics tooling</p><p>Adoption runs through file formats. If it doesn't read SBML and emit something a Python notebook can consume, it is a research artifact, not software. Wants a CLI before a tutorial.</p></article>
+<article><h4>Prof. Hélène Mercier</h4><p class="r">Philosophy of science</p><p>Models in biology are instruments, not truth claims. Formalization is valuable precisely because it forces the abstraction boundary into the open — and dangerous precisely when it hides it behind a QED.</p></article>
+<article><h4>Dr. Owen Castellanos</h4><p class="r">Education</p><p>The adoption curve is undergraduates. A course where students certify a toggle switch in week three produces the contributors everyone else is assuming into existence.</p></article>
+<article><h4>Dr. Fatima El-Sayed</h4><p class="r">Funding and adoption</p><p>No funder buys "formalize biology". They buy reproducibility, and they buy it in one grant cycle. Needs a deliverable that reads as infrastructure for an existing community.</p></article>
+<article><h4>Prof. Daniel Oyelaran</h4><p class="r">Critic</p><p>Thinks the premise is near-vacuous. Biology's hard problems are measurement and heterogeneity, not inference. Formal methods will certify trivialities beautifully and claim progress.</p></article>
+</div>
+</div>
+</section>
+
+<section class="band" id="debate">
+<div class="wrap">
+<p class="kicker">Part four · The debate</p>
+<h2>Four motions, four verdicts</h2>
+<p>The panel was given the design question, the limits question and the efficacy question, and asked to converge. It divided on all three before converging on sequence. Verdicts below record the agreement reached and, where it matters, the dissent that remains live.</p>
+
+<div class="motion">
+<p class="q">Motion 1 · "The first deliverable is an ontology bridge: GO and SBO terms as Lean types."</p>
+<div class="ex">
+<div><b>For — Chow, Kovač</b>The field's knowledge is already curated; ignoring it means building a vocabulary nobody can map. Gene ologs show types, spans, pullbacks and functorial annotations do most of the work, with integrity constraints checkable automatically.</div>
+<div><b>Against — Adeyemi, Ngata, Raghunathan, El-Sayed</b>No biologist's week improves. Most GO relations are non-functional, so the faithful encoding is spans everywhere and the type system stops paying for itself. And the terms are revised continuously — the bridge is a maintenance treadmill with no theorem at the end.</div>
+</div>
+<div class="verdict"><b>Rejected, 9–3, with a concession.</b> Not first. But the beachhead must consume SBO and GO <em>identifiers as opaque labels with provenance</em> from version one, so that a later bridge has somewhere to attach. Chow's dissent stands: if the labels stay opaque for three years, the parallel-vocabulary failure happens anyway.</div>
+</div>
+
+<div class="motion">
+<p class="q">Motion 2 · "Defeasible reasoning requires a non-monotonic logic; classical Lean is the wrong tool."</p>
+<div class="ex">
+<div><b>For — Reix (as devil's advocate), Mercier</b>Biology reasons by default and revision. A logic that cannot retract a conclusion is modelling a biology that does not exist, and forcing every exception into a parameter hides the inference that was actually made.</div>
+<div><b>Against — Reix (own view), Kovač, Tanabe</b>Context indexing recovers the behaviour that matters with no new foundations: the universal is relative to a context, the exception inhabits a different context, and the revision is a new instance rather than a retraction. Defeasible description logics exist but have no prover ecosystem, no Mathlib, and no AI tooling.</div>
+</div>
+<div class="verdict"><b>Rejected, 10–2.</b> Classical Lean with mandatory context parameters, plus an explicit exception registry carrying provenance, is sufficient and buildable. Mercier's dissent stands and is the one worth watching: context-indexing records <em>that</em> an exception exists, never <em>why</em>, so the library will accumulate exceptions it cannot explain.</div>
+</div>
+
+<div class="motion">
+<p class="q">Motion 3 · "Certifying structural properties is certifying trivialities."</p>
+<div class="ex">
+<div><b>For — Oyelaran</b>"No positive loop, no bistability" is textbook. Dressing a known graph lemma in a kernel check is theatre. Biology's hard problems are noisy measurement, cell-to-cell heterogeneity and unknown unknowns, none of which a type checker touches.</div>
+<div><b>Against — Ngata, Adeyemi, Tanabe</b>The lemma is textbook; its application to a specific 40-node published network, with that network's exact sign assignments and the conservation laws its authors assumed, is not — and that is where papers are wrong. Formalizing reaction-network results has already exposed gaps in published proofs, including a compilation step that transiently leaves the unit interval. Triviality is an argument for feasibility, not against value.</div>
+</div>
+<div class="verdict"><b>Rejected, 8–4, narrowly, and it is the most important dissent in the brief.</b> The panel accepts the charge's sharpest form: certifying structure cannot resolve a biological controversy by itself. Its value is <em>elimination</em> — cutting the space of mechanisms consistent with data — and the project must be marketed as elimination, never as explanation. Oyelaran's standing test: if by month 12 no experimentalist has changed an experiment because of a certificate, the thesis has failed.</div>
+</div>
+
+<div class="motion">
+<p class="q">Motion 4 · "AI agents can write the library, so scope can be ambitious."</p>
+<div class="ex">
+<div><b>For — Tanabe</b>Thirteen million lines of Lean in eleven days for Fermat. A borrow-checker metatheory in 27 days against a 5–6 month estimate. Reaction-network convergence results formalized by agent harnesses and published this autumn. Labour is no longer the constraint.</div>
+<div><b>Against — Brandt, Mercier, Oyelaran</b>Those were domains with settled definitions. Agents amplify whatever specification you hand them, including a wrong one — and the recent AI-formalized papers come with real caveats: unrefereed dependencies, disputed provenance, authors who state that the prover checked logic, not biology. A large agent-written biology library nobody understands is worse than a small one people review.</div>
+</div>
+<div class="verdict"><b>Split, 6–6; chair's decision for the cautious reading.</b> Agents write the proofs; humans own the definitions and the review queue. The contribution unit stays small enough for a one-week human review regardless of who drafted it, and every certificate ships with its abstraction boundary stated in the docstring.</div>
+</div>
+
+<h3>Where the panel agreed without a vote</h3>
+<ul>
+<li><b>Units and dimensions are typed from line one.</b> Every domain that retrofitted them regretted it; K-Lean's dimensionless reals are the warning.</li>
+<li><b>The library certifies structure and conservation, never fit.</b> Statistical inference and PDEs are out of scope until Mathlib supports them.</li>
+<li><b>Every theorem publishes its abstraction boundary.</b> A docstring that lists what the model ignores is as load-bearing as the proof.</li>
+<li><b>Read the formats biology already uses.</b> SBML in, JSON and a human-readable certificate out.</li>
+</ul>
+</div>
+</section>
+
+<section class="band dark" id="beachhead">
+<div class="wrap">
+<p class="kicker">Part five · The starting point</p>
+<h2>BioCert: one week to a certificate, one grant cycle to a community</h2>
+<p>The beachhead is a single Lean 4 package with a CLI, built on Mathlib and crnt-lean, that turns a network model into a parameter-free guarantee. Its first release should certify exactly four things, because each maps to a claim biologists already make in print: a <b>monotonicity certificate</b> (well-posed dose–response), a <b>switch certificate</b> (positive loop present, bistability not excluded), an <b>oscillation certificate</b> (negative loop present or absent), and a <b>conservation certificate</b> (exact moiety invariants from the stoichiometric matrix). grn-lean has already shown sensor and switch certificates working with <code>decide</code> over exact rationals; the oscillator direction is open, which makes it the first good contribution task.</p>
+
+<figure>
+<svg viewBox="0 0 960 250" role="img" aria-label="A pipeline: an SBML or LOICA model enters, a signed interaction graph is extracted, decidable loop and conservation checks run in the Lean kernel, and a certificate plus a counterexample-guided experiment suggestion comes out.">
+<defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="#dbe3f4"/></marker></defs>
+<g font-family="Red Hat Display">
+<rect x="4" y="60" width="168" height="92" fill="#0d1733" stroke="#dbe3f4"/>
+<text x="20" y="88" fill="#fff" font-size="15" font-weight="700">Model in</text>
+<text x="20" y="110" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">SBML · SBGN · LOICA JSON</text>
+<text x="20" y="128" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">GO / SBO ids kept as labels</text>
+
+<rect x="208" y="60" width="168" height="92" fill="#0d1733" stroke="#dbe3f4"/>
+<text x="224" y="88" fill="#fff" font-size="15" font-weight="700">Signed graph</text>
+<text x="224" y="110" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">∂f_i/∂x_j sign per edge</text>
+<text x="224" y="128" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">exact rationals, no sweep</text>
+
+<rect x="412" y="60" width="168" height="92" fill="#ff4d87" stroke="#ff4d87"/>
+<text x="428" y="88" fill="#fff" font-size="15" font-weight="700">Kernel check</text>
+<text x="428" y="110" fill="#fff" font-size="12" font-family="Red Hat Text">loops · deficiency</text>
+<text x="428" y="128" fill="#fff" font-size="12" font-family="Red Hat Text">conservation · uniqueness</text>
+
+<rect x="616" y="22" width="168" height="78" fill="#0d1733" stroke="#dbe3f4"/>
+<text x="632" y="50" fill="#fff" font-size="15" font-weight="700">Certificate</text>
+<text x="632" y="72" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">holds ∀ parameters</text>
+<text x="632" y="90" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">+ abstraction boundary</text>
+
+<rect x="616" y="116" width="168" height="78" fill="#0d1733" stroke="#dbe3f4"/>
+<text x="632" y="144" fill="#fff" font-size="15" font-weight="700">Or: what's missing</text>
+<text x="632" y="166" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">the edge whose sign</text>
+<text x="632" y="184" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">decides it — go measure it</text>
+
+<line x1="176" y1="106" x2="202" y2="106" stroke="#dbe3f4" marker-end="url(#c)"/>
+<line x1="380" y1="106" x2="406" y2="106" stroke="#dbe3f4" marker-end="url(#c)"/>
+<line x1="584" y1="96" x2="610" y2="70" stroke="#dbe3f4" marker-end="url(#c)"/>
+<line x1="584" y1="116" x2="610" y2="146" stroke="#dbe3f4" marker-end="url(#c)"/>
+<text x="820" y="100" fill="#ff7aa6" font-size="13" font-weight="700">The second output</text>
+<text x="820" y="120" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">is why a wet lab</text>
+<text x="820" y="136" fill="#dbe3f4" font-size="12" font-family="Red Hat Text">cares at all.</text>
+</g>
+</svg>
+<figcaption class="fig" style="color:#b9c4de">The pipeline. The failure branch is the adoption engine: a certificate that cannot close names the one measurement that would close it, which is the only output a bench scientist can act on this week.</figcaption>
+</figure>
+
+<h3 style="color:#fff">First ninety days</h3>
+<ol class="plan">
+<li><b>Fix the core types with context parameters and units.</b> Species, reactions, stoichiometry, a signed interaction graph, and a <code>Context</code> parameter on every biological claim. Dimensional typing is non-negotiable and cheap now, impossible later.</li>
+<li><b>Ship the four certificates with a CLI.</b> <code>biocert check model.sbml</code> prints the certificate, the abstraction boundary, and the decisive missing edge. Nothing requires the user to write Lean.</li>
+<li><b>Certify ten published models from BioModels, including two you expect to fail.</b> The failures are the paper. A repository of certified models is also the benchmark every later contributor is measured against.</li>
+<li><b>Open the oscillator necessity direction as issue #1.</b> A real open problem, bounded, with a Mathlib-shaped answer — the contribution unit that recruits the first ten outside contributors.</li>
+<li><b>Teach it once.</b> A three-week module where students certify a toggle switch. Undergraduates are the only contributor pipeline that compounds.</li>
+</ol>
+<p class="note" style="color:#b9c4de">Deliberately excluded from version one: ontology bridges, statistical inference, PDE models, spatial models, anything requiring a non-monotonic logic, and any claim about biological truth rather than model structure.</p>
+</div>
+</section>
+
+<section class="band" id="risk">
+<div class="wrap">
+<p class="kicker">Part six · How this fails</p>
+<h2>Four failure modes, with their tells</h2>
+<div class="panels">
+<div class="p"><h4>Certified trivialities</h4><p>Twelve months of beautiful proofs about things nobody doubted. <b>Tell:</b> no experimentalist has changed a plan because of a certificate. <b>Guard:</b> the missing-edge output is a first-class deliverable, not a nicety.</p></div>
+<div class="p"><h4>Parallel vocabulary</h4><p>A Lean world that cannot be mapped back to GO, SBO or BioModels. <b>Tell:</b> contributors inventing term names. <b>Guard:</b> opaque identifiers with provenance from version one.</p></div>
+<div class="p"><h4>Overclaim</h4><p>A paper reads "verified" as "biologically true". <b>Tell:</b> the first press release. <b>Guard:</b> abstraction boundary printed with every certificate, in the same type as the conclusion.</p></div>
+<div class="p"><h4>Agent-written sprawl</h4><p>Half a million lines nobody reviews, depending on unrefereed preprints. <b>Tell:</b> review queue longer than a week. <b>Guard:</b> small contribution unit, human-owned definitions.</p></div>
+</div>
+<p style="margin-top:22px">The honest summary is the panel's narrowest verdict, not its widest. Formal methods will not resolve biology's hard questions, because those questions are about measurement and heterogeneity. What a proof assistant can do — and what nothing else does — is quantify over every parameter value at once, and so rule mechanism classes out. That is a real contribution to a field drowning in models that fit, and it is the whole of the near-term case for a Lean for biology.</p>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft)" id="sources">
+<div class="wrap">
+<h2>Sources</h2>
+<p><a href="atlas.html"><b>Companion page: an atlas of twenty-five views covering the ecosystem, actors, motivations, sequence and failure modes →</b></a><br><a href="guide.html"><b>Companion page: how it works in plain English, phase by phase, and what it costs if AI builds it →</b></a><br><a href="cost.html"><b>Companion page: what BioCert costs, what must be hosted, and the case for every stakeholder →</b></a></p>
+<p class="note">All retrieved 16 December 2026. Preprints are marked where they are unrefereed; several key items are self-reported or AI-assisted and are cited as such in the text.</p>
+<ul class="src">
+<li><a href="https://www.anthropic.com/research/formalizing-fermats-last-theorem">Formalizing Fermat's Last Theorem</a> — Anthropic, 4 Sept 2026.</li>
+<li><a href="https://leodemoura.github.io/static/etaps-industry-2026/">Lean: A Unified Platform for Verification, Programming and AI</a> — de Moura, ETAPS Industry 2026 (Mathlib and industry figures).</li>
+<li><a href="https://lean-lang.org/use-cases/cedar/">Lean Powers Secure Software at AWS: Cedar</a> — Lean FRO.</li>
+<li><a href="https://aws.amazon.com/blogs/opensource/lean-into-verified-software-development">Lean into verified software development</a> — AWS Open Source Blog.</li>
+<li><a href="https://arxiv.org/html/2610.36343v1">Reasoning about the Genetic Code in Lean</a> — Jones &amp; Josephson, UMBC, Oct 2026 (preprint).</li>
+<li><a href="https://www.researchgate.net/publication/407438721_K-Lean_Machine-Verified_Formal_Proofs_for_Computational_Biology">K-Lean: Machine-Verified Formal Proofs for Computational Biology</a> — June 2026 (unrefereed preprint, self-reported results).</li>
+<li><a href="https://github.com/marpaia/grn-lean">grn-lean</a> — structural certificates for gene-regulatory circuits (sensor and switch proven; oscillator open).</li>
+<li><a href="https://arxiv.org/abs/2607.13531">Ripple: An Open, AI-Formalized Lean 4 Framework for Computing with CRNs</a> — Chen &amp; Huang, July 2026.</li>
+<li><a href="https://arxiv.org/pdf/2612.13307">Global Convergence of Weakly Reversible Deficiency Zero Mass Action Systems</a> — Liu &amp; Huang, Dec 2026 (Lean 4; AI-assisted; depends on an unrefereed machine-checked preprint).</li>
+<li><a href="https://arxiv.org/pdf/2610.30808">Global Convergence of Detailed Balanced Mass Action Systems</a> — Lv et al., Oct 2026 (~9,300 lines Lean 4).</li>
+<li><a href="https://www.ulam.ai/research/lean-science.pdf">Lean for Science Formalization</a> — Chojecki, Feb 2026 (units, empirical claims, uncertainty).</li>
+<li><a href="https://pubs.rsc.org/en/content/articlehtml/2023/dd/d3dd00077j">Formalizing chemical physics using the Lean theorem prover</a> — Digital Discovery, 2024.</li>
+<li><a href="https://arxiv.org/html/2601.15737v1">PhysProver: Advancing Automatic Theorem Proving for Physics</a> — Jan 2026; and <a href="https://arxiv.org/html/2510.26094v1">Lean4Physics</a>.</li>
+<li><a href="https://arxiv.org/abs/2606.16144">EconCSLib: A Lean Library for Computational Economics</a> — Bei et al., June 2026.</li>
+<li><a href="https://arxiv.org/pdf/1909.11210">Gene ologs: a categorical framework for Gene Ontology</a> — Wu, Oxford, Nov 2026 revision.</li>
+<li><a href="https://arxiv.org/pdf/2009.04978">Defeasible reasoning in Description Logics: an overview on DL^N</a>.</li>
+<li><a href="https://arxiv.org/pdf/2403.00685">Know your exceptions: Towards an Ontology of Exceptions in Knowledge Representation</a> — Sacco &amp; Kutz.</li>
+<li><a href="https://arxiv.org/pdf/2606.18557">DeFAb: A Dataset for Grounded Scientific Discovery through Defeasible Abduction</a> — Cooper et al., Oct 2026 (built from GO annotations).</li>
+<li><a href="https://arxiv.org/html/2510.04070v1">Markov kernels in Mathlib's probability library</a>.</li>
+<li><a href="https://campustechnology.com/articles/2026/09/10/ai-giants-report-advances-in-mathematical-research.aspx">AI Giants Report Advances in Mathematical Research</a> — on OpenAI's Lean-formalized Navier–Stokes work and the provenance dispute.</li>
+</ul>
+</div>
+</section>
+
+</body>
+</html>

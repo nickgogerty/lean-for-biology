@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas of twenty-five views</title>
+<meta name="claude:search" content="Twenty-five non-overlapping diagrams that together explain the BioCert project: the claim gap simulation cannot close, the field's maturity and competitive landscape, how a certificate is produced, every actor with their motivation and win condition, the phase and budget plan, and the failure modes with their falsification tests. Swiss analytical graphics, hand-drawn SVG and bar charts, grouped by the six questions they answer.">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e8ecf6);
+--blue:light-dark(#0b1f4b,#0b1f4b);--panel:light-dark(#ffffff,#0d1733);
+--rule:light-dark(#c9d2e4,#2a3760);--mag:light-dark(#e0115f,#ff4d87);
+--mute:light-dark(#4b5a7d,#9aa7c4);--soft:light-dark(#f2f5fa,#101c3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.fn{font-family:"Red Hat Display","Red Hat Text",system-ui,sans-serif}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.04;font-weight:900;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:clamp(22px,2.7vw,30px);line-height:1.1;font-weight:700;margin:0 0 6px}
+p{margin:0 0 14px;max-width:66ch}
+a{color:var(--mag)}
+.band{padding-block:clamp(24px,3.2vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--blue);color:#fff}
+.dark p,.dark .lede{color:#dbe3f4}
+.dark h1,.dark h2{color:#fff}
+.lede{font-size:clamp(17px,2vw,20px);line-height:1.42;max-width:58ch;color:var(--mute)}
+.kicker{font-size:13px;font-weight:700;color:var(--mag);margin:0 0 10px}
+.dark .kicker{color:#ff7aa6}
+.nav{display:flex;gap:17px;font-size:13.5px;font-weight:700;padding-bottom:4px}
+.nav a{flex:none;color:#dbe3f4;text-decoration:none;border-bottom:2px solid transparent;padding-bottom:3px}
+.nav a:hover{border-color:var(--mag)}
+.scroll{overflow-x:auto}
+svg{max-width:100%;height:auto;display:block}
+figure{margin:0}
+.figs{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;margin-top:24px}
+@media(min-width:880px){.figs.two{grid-template-columns:1fr 1fr;gap:34px}}
+.f{border-top:2px solid var(--ink);padding-top:11px}
+.dark .f{border-color:#dbe3f4}
+.fn{font-size:12px;font-weight:700;color:var(--mag);letter-spacing:.02em;margin:0 0 3px}
+.ft{font-family:"Red Hat Display";font-size:17px;font-weight:700;line-height:1.22;margin:0 0 12px;max-width:46ch}
+.fc{font-size:13px;color:var(--mute);margin:10px 0 0;max-width:58ch;line-height:1.5}
+.dark .fc{color:#b9c4de}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.4em;gap:9px;align-items:center;padding:4px 0;font-size:13.5px}
+.bar i{font-style:normal;color:var(--mute)}
+.bar s{text-decoration:none;display:block;background:var(--soft);height:11px}
+.dark .bar s{background:#16224a}
+.bar u{display:block;height:11px;background:var(--mag);text-decoration:none}
+.bar u.q{background:var(--mute)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);font-size:12.5px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:"Red Hat Display";font-size:11.5px;color:var(--mute);font-weight:700}
+td.c,th.c{text-align:center;width:3.3em}
+.yes{color:var(--mag);font-weight:700}
+.no{color:var(--mute);opacity:.5}
+.key{font-size:12px;color:var(--mute);margin-top:8px}
+.cover{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:#2a3760;border:1px solid #2a3760}
+.cover section{background:var(--blue);padding:13px 13px 15px}
+.cover h4{font-size:13px;margin:0 0 2px;color:#ff7aa6}
+.cover p{font-size:11.5px;color:#9aa7c4;margin:0 0 9px;max-width:none}
+.cover ol{margin:0;padding-left:17px;font-size:12.5px;color:#dbe3f4;line-height:1.45}
+.cover li{margin:0}
+.note{font-size:13px;color:var(--mute);max-width:70ch}
+.dark .note{color:#b9c4de}
+.dotrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:9px;align-items:center;font-size:13.5px;padding:5px 0}
+.dotrow i{font-style:normal;color:var(--mute)}
+.track{position:relative;height:16px;border-bottom:1px solid var(--rule)}
+.track b{position:absolute;top:2px;width:12px;height:12px;border-radius:50%;background:var(--mag);transform:translateX(-6px)}
+.track b.o{background:var(--bg);border:2px solid var(--mute)}
+.ladder div{display:flex;align-items:baseline;gap:10px;padding:5px 0;font-size:13.5px;border-bottom:1px solid var(--rule)}
+.ladder span{font-variant-numeric:tabular-nums;font-family:"Red Hat Display";font-weight:700;color:var(--mag);min-width:4.6em;text-align:right}
+@media(max-width:600px){table{font-size:12.5px}.bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.6em}}
+</style>
+</head>
+<body>
+
+<header class="band dark">
+<div class="wrap">
+<div class="scroll"><nav class="nav">
+<a href="index.html">Briefing</a><a href="guide.html">Plain guide</a><a href="cost.html">Cost</a><a href="#why">Why</a><a href="#where">Where</a><a href="#what">What</a><a href="#who">Who</a><a href="#how">How</a><a href="#ifnot">What if not</a>
+</nav></div>
+<div style="margin-top:26px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)" id="top">
+<div>
+<p class="kicker">Atlas · 16 December 2026</p>
+<h1>Twenty-five views, no two answering the same question.</h1>
+<p class="lede">The whole project in one document: the gap it addresses, the field it enters, the thing it builds, the people it needs, the money and sequence, and the ways it fails. Each figure carries one claim. Together they are meant to leave nothing uncovered and nothing said twice.</p>
+</div>
+<div class="cover">
+<section><h4>Why</h4><p>The gap and its difficulty</p><ol><li>What each method can assert</li><li>Model space eliminated</li><li>Four gaps, by solvedness</li><li>Why exceptions break proofs</li></ol></section>
+<section><h4>Where</h4><p>The field being entered</p><ol start="5"><li>Domain maturity</li><li>Five years of artifacts</li><li>The competitive opening</li><li>What depends on what</li><li>What existing tools do</li></ol></section>
+<section><h4>What</h4><p>The thing being built</p><ol start="10"><li>The pipeline</li><li>Four certificates</li><li>Loop algebra, worked</li><li>The layer stack</li><li>Anatomy of a certificate</li></ol></section>
+<section><h4>Who</h4><p>Actors and their interests</p><ol start="15"><li>Influence against interest</li><li>What each gives and gets</li><li>What each optimises for</li><li>What winning looks like</li><li>What makes each leave</li></ol></section>
+<section><h4>How</h4><p>Sequence and money</p><ol start="20"><li>Phases and gates</li><li>Budget, two ways</li><li>The rising human floor</li><li>What must be hosted</li></ol></section>
+<section><h4>What if not</h4><p>Failure, honestly</p><ol start="24"><li>Failure modes and tells</li><li>The standing tests</li></ol></section>
+</div>
+</div>
+</div>
+</header>
+
+<section class="band" id="why">
+<div class="wrap">
+<p class="kicker">Why · figures 1–4</p>
+<h2>The gap simulation cannot close, and why biology makes it hard</h2>
+<div class="figs two">
+
+<figure class="f">
+<p class="fn">Fig. 1</p>
+<p class="ft">Only one method can say "no parameter value does this", and it is the one nobody uses.</p>
+<div class="scroll"><table>
+<thead><tr><th>Method</th><th class="c">Shows a behaviour exists</th><th class="c">Rules a behaviour out for all parameters</th><th class="c">Machine-checked</th><th class="c">Speaks about real cells</th></tr></thead>
+<tbody>
+<tr><td>Parameter sweep</td><td class="c yes">●</td><td class="c no">○</td><td class="c no">○</td><td class="c no">○</td></tr>
+<tr><td>Numerical bifurcation analysis</td><td class="c yes">●</td><td class="c no">◐</td><td class="c no">○</td><td class="c no">○</td></tr>
+<tr><td>Model checking (finite abstraction)</td><td class="c yes">●</td><td class="c no">◐</td><td class="c yes">●</td><td class="c no">○</td></tr>
+<tr><td><b>Structural certificate</b></td><td class="c no">○</td><td class="c yes">●</td><td class="c yes">●</td><td class="c no">○</td></tr>
+<tr><td>Wet-lab experiment</td><td class="c yes">●</td><td class="c no">○</td><td class="c no">○</td><td class="c yes">●</td></tr>
+</tbody></table></div>
+<p class="key">● yes · ◐ partly, within a discretisation or a bounded region · ○ no</p>
+<p class="fc">The last column is empty for every computational method, which is the honest frame for the whole project: certificates are claims about models. The fourth row is the only one with a filled second column, and the second column is what reviewers keep asking for.</p>
+</figure>
+
+<figure class="f">
+<p class="fn">Fig. 2</p>
+<p class="ft">For three-node networks, structure alone decides 15% of cases outright.</p>
+<div class="ladder">
+<div><span>729</span> all sign patterns on three nodes, self-loops excluded</div>
+<div><span>450</span> contain a positive loop — a switch is not excluded</div>
+<div><span>446</span> contain a negative loop — a cycle is not excluded</div>
+<div><span>276</span> contain both — structure cannot separate them</div>
+<div><span>109</span> contain neither — <b>switch and oscillation both ruled out</b></div>
+</div>
+<figure style="margin-top:14px">
+<svg viewBox="0 0 440 74" role="img" aria-label="A bar of 729 sign patterns divided into 276 that admit both behaviours, 174 switch only, 170 oscillation only, and 109 ruled out of both.">
+<g font-family="Red Hat Display" font-size="11">
+<rect x="0" y="6" width="166" height="26" fill="var(--mag)"/><rect x="166" y="6" width="105" height="26" fill="var(--mag)" opacity=".62"/><rect x="271" y="6" width="103" height="26" fill="var(--mag)" opacity=".38"/><rect x="374" y="6" width="66" height="26" fill="var(--mute)" opacity=".35"/>
+<text x="4" y="24" fill="#fff">276 both</text><text x="170" y="24" fill="#fff">174 switch</text><text x="275" y="24" fill="#fff">170 cycle</text>
+<text x="374" y="52" fill="currentColor">109 neither</text>
+<line x1="407" y1="34" x2="407" y2="42" stroke="currentColor"/>
+</g>
+</svg>
+</figure>
+<p class="fc">Counts computed for this page by enumerating all sign assignments. The eliminated 15% is the part a sweep can never reach; the 38% in the first block is where a certificate hands back a measurement to make instead.</p>
+</figure>
+
+<figure class="f">
+<p class="fn">Fig. 3</p>
+<p class="ft">The two gaps that are solved elsewhere are the two the first release needs.</p>
+<div class="dotrow"><i>Ontology</i><div class="track"><b class="o" style="left:22%"></b><b style="left:8%"></b></div></div>
+<div class="dotrow"><i>Defeasance</i><div class="track"><b class="o" style="left:46%"></b><b style="left:78%"></b></div></div>
+<div class="dotrow"><i>Uncertainty</i><div class="track"><b class="o" style="left:58%"></b><b style="left:30%"></b></div></div>
+<div class="dotrow"><i>Complexity</i><div class="track"><b class="o" style="left:30%"></b><b style="left:92%"></b></div></div>
+<p class="key">Open circle: how well the problem is solved anywhere. Filled circle: how much version one needs it. Left is less, right is more.</p>
+<p class="fc">Defeasance and abstraction-boundary discipline are needed immediately and are cheap, because the answer is a design convention rather than new mathematics. Ontology bridging is needed least and solved least, which is why it is deferred rather than attempted.</p>
+</figure>
+
+<figure class="f">
+<p class="fn">Fig. 4</p>
+<p class="ft">An exception is a contradiction until the context becomes a parameter.</p>
+<svg viewBox="0 0 440 150" role="img" aria-label="Left: a universal claim plus one exception yields a contradiction. Right: the same claim parameterised by a context table, where the exception is a second instance and nothing breaks.">
+<g font-size="12.5" font-family="Red Hat Text">
+<rect x="0" y="8" width="208" height="112" fill="none" stroke="currentColor" opacity=".45"/>
+<text x="12" y="34">∀ c, translate c = std c</text>
+<text x="12" y="58" fill="var(--mag)">UGA ↦ selenocysteine</text>
+<line x1="8" y1="70" x2="200" y2="70" stroke="currentColor" opacity=".25"/>
+<text x="12" y="94" font-family="Red Hat Display" font-weight="700" fill="var(--mag)">⊥</text>
+<text x="30" y="94" font-family="Red Hat Display" font-weight="700">library unsound</text>
+<text x="12" y="113" font-size="11" opacity=".6">one organism breaks everything</text>
+
+<rect x="232" y="8" width="208" height="112" fill="none" stroke="var(--mag)"/>
+<text x="244" y="34">∀ (t : Table) c, tr t c = t.map c</text>
+<text x="244" y="58">standard : Table</text>
+<text x="244" y="78" fill="var(--mag)">sec_insertion : Table</text>
+<line x1="240" y1="90" x2="432" y2="90" stroke="var(--mag)" opacity=".3"/>
+<text x="244" y="110" font-family="Red Hat Display" font-weight="700">two instances, one theorem</text>
+</g>
+</svg>
+<p class="fc">The cost is one extra argument on every definition, paid once at the start. Retrofitting it after a library exists is a rewrite, which is why this convention is a Phase 0 decision and not an optimisation.</p>
+</figure>
+
+</div>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft)" id="where">
+<div class="wrap">
+<p class="kicker">Where · figures 5–9</p>
+<h2>A mature method, an empty biology shelf, and several people reaching for it</h2>
+<div class="figs two">
+
+<figure class="f">
+<p class="fn">Fig. 5</p>
+<p class="ft">Biology is the one domain where formal methods have almost no library.</p>
+<div id="b5" class="bars"></div>
+<p class="key">This brief's judgement, weighting library size, maintenance, outside users, and whether core definitions are agreed.</p>
+<p class="fc">Software verification reached production and mathematics reached completeness on a landmark theorem. Reaction-network theory, the nearest neighbour to biology, has real libraries. Biology itself has demonstrators.</p>
+</figure>
+
+<figure class="f">
+<p class="fn">Fig. 6</p>
+<p class="ft">Everything this project depends on arrived in the last thirty months.</p>
+<svg viewBox="0 0 460 212" role="img" aria-label="Timeline from 2022 to 2026 marking: chemical physics formalized 2022 to 2024, Cedar in production, Mathlib past 200000 theorems, Aristotle IMO gold 2025, then in 2026 EconCSLib, Ripple, genetic code in Lean, Fermat's Last Theorem, grn-lean, and two mass-action convergence results.">
+<g font-family="Red Hat Display" font-size="11.5">
+<line x1="70" y1="12" x2="70" y2="196" stroke="currentColor" opacity=".3"/>
+<g font-family="Red Hat Text" fill="currentColor">
+<text x="0" y="26" font-family="Red Hat Display" font-weight="700" opacity=".55">2022–24</text>
+<circle cx="70" cy="22" r="3.5" fill="currentColor" opacity=".5"/><text x="84" y="26">Chemical physics in Lean · Cedar in production</text>
+<text x="0" y="56" font-family="Red Hat Display" font-weight="700" opacity=".55">2025</text>
+<circle cx="70" cy="52" r="3.5" fill="currentColor" opacity=".5"/><text x="84" y="56">Mathlib past 200k theorems · Aristotle IMO gold</text>
+<circle cx="70" cy="74" r="3.5" fill="currentColor" opacity=".5"/><text x="84" y="78">$10M gift to Lean FRO and Mathlib</text>
+<text x="0" y="108" font-family="Red Hat Display" font-weight="700" fill="var(--mag)">2026</text>
+<circle cx="70" cy="104" r="4" fill="var(--mag)"/><text x="84" y="108">EconCSLib · Ripple · PhysProver</text>
+<circle cx="70" cy="126" r="4" fill="var(--mag)"/><text x="84" y="130">Fermat's Last Theorem formalized (Sept)</text>
+<circle cx="70" cy="148" r="4" fill="var(--mag)"/><text x="84" y="152">Genetic code in Lean · grn-lean (Oct)</text>
+<circle cx="70" cy="170" r="4" fill="var(--mag)"/><text x="84" y="174">Mass-action convergence, twice (Oct, Dec)</text>
+<circle cx="70" cy="192" r="4" fill="none" stroke="var(--mag)" stroke-width="2"/><text x="84" y="196" fill="var(--mag)">This decision point</text>
+</g>
+</g>
+</svg>
+<p class="fc">The density at the bottom is the argument for acting now rather than later: the foundations landed this year, and the biology-adjacent results landed in the last quarter.</p>
+</figure>
+
+<figure class="f">
+<p class="fn">Fig. 7</p>
+<p class="ft">The opening is not a gap in capability. It is a gap in maintenance.</p>
+<svg viewBox="0 0 460 290" role="img" aria-label="Scatter of projects by biological scope against maintenance. Mathlib, crnt-lean and PhysLean sit high on maintenance but outside biology. Genetic code in Lean, K-Lean, grn-lean and Ripple sit at varying biological scope with low maintenance. The target position, a maintained shared home, is high on both.">
+<g font-family="Red Hat Display" font-size="11">
+<line x1="52" y1="248" x2="446" y2="248" stroke="currentColor" opacity=".35"/>
+<line x1="52" y1="18" x2="52" y2="248" stroke="currentColor" opacity=".35"/>
+<text x="52" y="268" fill="currentColor" opacity=".6" font-family="Red Hat Text">none</text>
+<text x="446" y="268" text-anchor="end" fill="currentColor" opacity=".6" font-family="Red Hat Text">biology-specific →</text>
+<text x="46" y="24" text-anchor="end" fill="currentColor" opacity=".6" font-family="Red Hat Text">team</text>
+<text x="46" y="244" text-anchor="end" fill="currentColor" opacity=".6" font-family="Red Hat Text">one author</text>
+<g fill="currentColor" opacity=".75">
+<circle cx="78" cy="34" r="5"/><text x="90" y="38">Mathlib</text>
+<circle cx="120" cy="66" r="5"/><text x="132" y="70">PhysLean</text>
+<circle cx="168" cy="92" r="5"/><text x="180" y="96">crnt-lean</text>
+<circle cx="214" cy="178" r="5"/><text x="226" y="182">Ripple</text>
+<circle cx="330" cy="222" r="5"/><text x="342" y="226">K-Lean</text>
+<circle cx="372" cy="208" r="5"/><text x="258" y="212" text-anchor="end">genetic code in Lean</text>
+<circle cx="398" cy="196" r="5"/><text x="300" y="186" text-anchor="end">grn-lean</text>
+</g>
+<rect x="330" y="30" width="112" height="46" fill="none" stroke="var(--mag)" stroke-dasharray="4 3"/>
+<text x="386" y="50" text-anchor="middle" fill="var(--mag)" font-weight="700">the opening</text>
+<text x="386" y="66" text-anchor="middle" fill="var(--mag)" font-size="10" font-family="Red Hat Text">maintained shared home</text>
+<circle cx="386" cy="98" r="6" fill="var(--mag)"/><text x="398" y="102" fill="var(--mag)" font-weight="700">BioCert</text>
+</g>
+</svg>
+<p class="fc">Four credible single-author efforts already occupy the biology corner, none with a maintainer team or a release. The strategy is therefore not to compete on capability but to be the maintained home those efforts join — which means governance, review and attribution are product features, not overhead.</p>
+</figure>
+
+<figure class="f">
+<p class="fn">Fig. 8</p>
+<p class="ft">The dependency chain is short, and every link above Mathlib is less than a year old.</p>
+<svg viewBox="0 0 460 212" role="img" aria-label="Dependency graph: Mathlib supports crnt-lean and Mathlib's probability library; crnt-lean supports Ripple, grn-lean and the mass-action convergence results; all of these would support BioCert, which also reads SBML and LOICA model files.">
+<defs><marker id="d8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="currentColor"/></marker></defs>
+<g font-family="Red Hat Display" font-size="11.5">
+<rect x="148" y="4" width="150" height="28" fill="currentColor" opacity=".1" stroke="currentColor"/><text x="223" y="23" text-anchor="middle">Mathlib · 200k theorems</text>
+<rect x="36" y="62" width="128" height="28" fill="none" stroke="currentColor"/><text x="100" y="81" text-anchor="middle">crnt-lean</text>
+<rect x="286" y="62" width="150" height="28" fill="none" stroke="currentColor"/><text x="361" y="81" text-anchor="middle">probability / kernels</text>
+<rect x="4" y="120" width="92" height="28" fill="none" stroke="currentColor"/><text x="50" y="139" text-anchor="middle">Ripple</text>
+<rect x="108" y="120" width="92" height="28" fill="none" stroke="currentColor"/><text x="154" y="139" text-anchor="middle">grn-lean</text>
+<rect x="212" y="120" width="140" height="28" fill="none" stroke="currentColor"/><text x="282" y="139" text-anchor="middle">convergence results</text>
+<rect x="108" y="176" width="160" height="30" fill="var(--mag)"/><text x="188" y="196" text-anchor="middle" fill="#fff" font-weight="700">BioCert</text>
+<rect x="292" y="176" width="144" height="30" fill="none" stroke="currentColor" stroke-dasharray="4 3"/><text x="364" y="196" text-anchor="middle">SBML · LOICA files</text>
+<g stroke="currentColor" fill="none">
+<line x1="190" y1="34" x2="110" y2="58" marker-end="url(#d8)"/>
+<line x1="258" y1="34" x2="340" y2="58" marker-end="url(#d8)"/>
+<line x1="86" y1="92" x2="58" y2="116" marker-end="url(#d8)"/>
+<line x1="106" y1="92" x2="148" y2="116" marker-end="url(#d8)"/>
+<line x1="134" y1="92" x2="250" y2="116" marker-end="url(#d8)"/>
+<line x1="60" y1="150" x2="130" y2="172" marker-end="url(#d8)"/>
+<line x1="156" y1="150" x2="170" y2="172" marker-end="url(#d8)"/>
+<line x1="268" y1="150" x2="215" y2="172" marker-end="url(#d8)"/>
+<line x1="330" y1="92" x2="200" y2="174" marker-end="url(#d8)" opacity=".4" stroke-dasharray="4 3"/>
+<line x1="300" y1="191" x2="274" y2="191" marker-end="url(#d8)" stroke-dasharray="4 3"/>
+</g>
+</g>
+</svg>
+<p class="fc">Short chains are fragile chains. Two of the upstream results depend on machine-checked preprints that have not been refereed, which is a real risk to record rather than a reason to wait: the mitigation is pinning versions and re-auditing axioms on every build.</p>
+</figure>
+
+<figure class="f" style="grid-column:1/-1">
+<p class="fn">Fig. 9</p>
+<p class="ft">Biologists already have six tools. None of them makes a claim about all parameters at once.</p>
+<div class="scroll"><table>
+<thead><tr><th>Tool</th><th class="c">Reads SBML</th><th class="c">Simulates</th><th class="c">Fits data</th><th class="c">Sweeps parameters</th><th class="c">Claim over all parameters</th><th class="c">Machine-checked</th><th class="c">In biologists' hands today</th></tr></thead>
+<tbody>
+<tr><td>COPASI, Tellurium and similar</td><td class="c yes">●</td><td class="c yes">●</td><td class="c yes">●</td><td class="c yes">●</td><td class="c no">○</td><td class="c no">○</td><td class="c yes">●</td></tr>
+<tr><td>Rule-based engines (BioNetGen-style)</td><td class="c no">◐</td><td class="c yes">●</td><td class="c no">◐</td><td class="c yes">●</td><td class="c no">○</td><td class="c no">○</td><td class="c yes">●</td></tr>
+<tr><td>CRNT analysis toolboxes</td><td class="c no">◐</td><td class="c no">○</td><td class="c no">○</td><td class="c no">○</td><td class="c yes">●</td><td class="c no">○</td><td class="c no">◐</td></tr>
+<tr><td>Probabilistic model checkers</td><td class="c no">○</td><td class="c no">◐</td><td class="c no">○</td><td class="c no">◐</td><td class="c no">◐</td><td class="c yes">●</td><td class="c no">○</td></tr>
+<tr><td>Proof assistants, used directly</td><td class="c no">○</td><td class="c no">○</td><td class="c no">○</td><td class="c no">○</td><td class="c yes">●</td><td class="c yes">●</td><td class="c no">○</td></tr>
+<tr><td><b>BioCert</b></td><td class="c yes">●</td><td class="c no">○</td><td class="c no">○</td><td class="c no">○</td><td class="c yes">●</td><td class="c yes">●</td><td class="c yes">●</td></tr>
+</tbody></table></div>
+<p class="fc">The last row deliberately leaves three columns empty: this tool does not simulate, fit or sweep, and should not try. Its only defensible position is the combination of the last three columns — a guarantee over all parameters, machine-checked, reachable by someone who has never written a proof. The existing CRNT toolboxes are the real incumbent, and the honest difference is checking and reach, not mathematics.</p>
+</figure>
+
+</div>
+</div>
+</section>
+
+<section class="band" id="what">
+<div class="wrap">
+<p class="kicker">What · figures 10–14</p>
+<h2>The object being built, from input file to citable certificate</h2>
+<div class="figs two">
+
+<figure class="f" style="grid-column:1/-1">
+<p class="fn">Fig. 10</p>
+<p class="ft">Two outputs, and the failure branch is the one that recruits users.</p>
+<svg viewBox="0 0 960 212" role="img" aria-label="Pipeline: a model file is parsed, signs are extracted, decidable checks run in the Lean kernel, and the result is either a certificate with its abstraction boundary or the name of the single measurement that would decide the question.">
+<defs><marker id="d10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="currentColor"/></marker></defs>
+<g font-family="Red Hat Display" font-size="12.5">
+<rect x="2" y="62" width="150" height="76" fill="none" stroke="currentColor"/>
+<text x="16" y="88" font-weight="700" font-size="14">Model file</text><text x="16" y="108" font-family="Red Hat Text" font-size="11.5">SBML · SBGN · LOICA</text><text x="16" y="125" font-family="Red Hat Text" font-size="11.5">GO and SBO ids kept</text>
+<rect x="182" y="62" width="150" height="76" fill="none" stroke="currentColor"/>
+<text x="196" y="88" font-weight="700" font-size="14">Signs</text><text x="196" y="108" font-family="Red Hat Text" font-size="11.5">∂f_i/∂x_j per edge</text><text x="196" y="125" font-family="Red Hat Text" font-size="11.5">exact rationals</text>
+<rect x="362" y="62" width="150" height="76" fill="none" stroke="currentColor"/>
+<text x="376" y="88" font-weight="700" font-size="14">Loops found</text><text x="376" y="108" font-family="Red Hat Text" font-size="11.5">sign products on cycles</text><text x="376" y="125" font-family="Red Hat Text" font-size="11.5">deficiency, invariants</text>
+<rect x="542" y="62" width="150" height="76" fill="var(--mag)"/>
+<text x="556" y="88" font-weight="700" font-size="14" fill="#fff">Kernel check</text><text x="556" y="108" font-family="Red Hat Text" font-size="11.5" fill="#fff">decidable · no sorry</text><text x="556" y="125" font-family="Red Hat Text" font-size="11.5" fill="#fff">axiom audit</text>
+<rect x="736" y="14" width="222" height="68" fill="none" stroke="currentColor"/>
+<text x="750" y="40" font-weight="700" font-size="14">Certificate</text><text x="750" y="60" font-family="Red Hat Text" font-size="11.5">holds for all parameters</text><text x="750" y="76" font-family="Red Hat Text" font-size="11.5">+ abstraction boundary + id</text>
+<rect x="736" y="118" width="222" height="68" fill="none" stroke="var(--mag)" stroke-width="2"/>
+<text x="750" y="144" font-weight="700" font-size="14" fill="var(--mag)">The deciding measurement</text><text x="750" y="164" font-family="Red Hat Text" font-size="11.5">one edge sign, unknown</text><text x="750" y="180" font-family="Red Hat Text" font-size="11.5">— go and measure it</text>
+<g stroke="currentColor" fill="none">
+<line x1="156" y1="100" x2="176" y2="100" marker-end="url(#d10)"/>
+<line x1="336" y1="100" x2="356" y2="100" marker-end="url(#d10)"/>
+<line x1="516" y1="100" x2="536" y2="100" marker-end="url(#d10)"/>
+<line x1="696" y1="88" x2="730" y2="60" marker-end="url(#d10)"/>
+<line x1="696" y1="112" x2="730" y2="146" marker-end="url(#d10)"/>
+</g>
+<text x="710" y="40" font-family="Red Hat Text" font-size="10.5" fill="currentColor" opacity=".6">closes</text>
+<text x="700" y="178" font-family="Red Hat Text" font-size="10.5" fill="currentColor" opacity=".6">cannot close</text>
+</g>
+</svg>
+<p class="fc">A certificate that cannot close is usually treated as a failure. Here it is the product: a named, finite experiment, which is the only output a bench scientist can act on this week. Both branches write to the registry, so negative results are citable too.</p>
+</figure>
+
+<figure class="f">
+<p class="fn">Fig. 11</p>
+<p class="ft">Four certificates, each matching a claim biologists already put in print.</p>
+<svg viewBox="0 0 460 250" role="img" aria-label="Four small panels: monotonicity makes dose response well posed; a positive loop permits bistability; a negative loop permits oscillation; conservation gives exact moiety invariants.">
+<defs><marker id="r11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><line x1="2" y1="1" x2="2" y2="9" stroke="var(--mag)" stroke-width="2.4"/></marker>
+<marker id="p11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="var(--mag)"/></marker></defs>
+<g font-family="Red Hat Display" font-size="11.5">
+<g>
+<text x="0" y="12" font-weight="700">Monotone</text>
+<circle cx="24" cy="46" r="13" fill="none" stroke="currentColor"/><circle cx="104" cy="46" r="13" fill="none" stroke="currentColor"/>
+<line x1="38" y1="46" x2="89" y2="46" stroke="var(--mag)" marker-end="url(#p11)"/>
+<text x="0" y="82" font-family="Red Hat Text" font-size="11" opacity=".75">dose–response well posed,</text>
+<text x="0" y="97" font-family="Red Hat Text" font-size="11" opacity=".75">unique steady state and EC50</text>
+</g>
+<g transform="translate(240,0)">
+<text x="0" y="12" font-weight="700">Positive loop</text>
+<circle cx="24" cy="46" r="13" fill="none" stroke="currentColor"/><circle cx="104" cy="46" r="13" fill="none" stroke="currentColor"/>
+<path d="M36 36 Q64 20 92 36" fill="none" stroke="var(--mag)" marker-end="url(#r11)"/>
+<path d="M92 56 Q64 72 36 56" fill="none" stroke="var(--mag)" marker-end="url(#r11)"/>
+<text x="0" y="82" font-family="Red Hat Text" font-size="11" opacity=".75">bistability not excluded;</text>
+<text x="0" y="97" font-family="Red Hat Text" font-size="11" opacity=".75">absence excludes it entirely</text>
+</g>
+<g transform="translate(0,130)">
+<text x="0" y="12" font-weight="700">Negative loop</text>
+<circle cx="24" cy="46" r="13" fill="none" stroke="currentColor"/><circle cx="74" cy="46" r="13" fill="none" stroke="currentColor"/><circle cx="124" cy="46" r="13" fill="none" stroke="currentColor"/>
+<line x1="38" y1="46" x2="59" y2="46" stroke="var(--mag)" marker-end="url(#p11)"/>
+<line x1="88" y1="46" x2="109" y2="46" stroke="var(--mag)" marker-end="url(#p11)"/>
+<path d="M124 60 Q74 86 24 60" fill="none" stroke="var(--mag)" marker-end="url(#r11)"/>
+<text x="0" y="96" font-family="Red Hat Text" font-size="11" opacity=".75">sustained oscillation possible;</text>
+<text x="0" y="111" font-family="Red Hat Text" font-size="11" opacity=".75">necessity direction still open</text>
+</g>
+<g transform="translate(240,130)">
+<text x="0" y="12" font-weight="700">Conservation</text>
+<rect x="18" y="34" width="24" height="24" fill="none" stroke="currentColor"/><rect x="56" y="34" width="24" height="24" fill="none" stroke="currentColor"/><rect x="94" y="34" width="24" height="24" fill="none" stroke="currentColor"/>
+<line x1="18" y1="68" x2="118" y2="68" stroke="var(--mag)" stroke-width="2"/>
+<text x="0" y="96" font-family="Red Hat Text" font-size="11" opacity=".75">total moiety exactly constant,</text>
+<text x="0" y="111" font-family="Red Hat Text" font-size="11" opacity=".75">from the stoichiometric matrix</text>
+</g>
+</g>
+</svg>
+<p class="fc">Only four, and that is the point: each one maps to a sentence that appears in published papers supported by a parameter sweep. The oscillation certificate is deliberately incomplete, because its open direction is the recruiting task for outside contributors.</p>
+</figure>
+
+<figure class="f">
+<p class="fn">Fig. 12</p>
+<p class="ft">The arithmetic a non-specialist needs: multiply the signs around the circle.</p>
+<svg viewBox="0 0 460 214" role="img" aria-label="Worked example. Two genes repressing each other: minus times minus is plus, a positive loop, a switch is possible. One gene repressing itself: a single minus, a negative loop, no switch at any parameter value.">
+<defs><marker id="r12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><line x1="2" y1="0" x2="2" y2="10" stroke="var(--mag)" stroke-width="2.6"/></marker></defs>
+<g font-family="Red Hat Display" font-size="12">
+<circle cx="56" cy="70" r="22" fill="none" stroke="currentColor"/><text x="56" y="75" text-anchor="middle">A</text>
+<circle cx="166" cy="70" r="22" fill="none" stroke="currentColor"/><text x="166" y="75" text-anchor="middle">B</text>
+<path d="M75 58 Q111 36 147 58" fill="none" stroke="var(--mag)" stroke-width="1.8" marker-end="url(#r12)"/>
+<path d="M147 82 Q111 104 75 82" fill="none" stroke="var(--mag)" stroke-width="1.8" marker-end="url(#r12)"/>
+<text x="111" y="132" text-anchor="middle" font-family="Red Hat Text" font-size="12">(−1) × (−1) = +1</text>
+<text x="111" y="156" text-anchor="middle" fill="var(--mag)" font-weight="700">positive loop</text>
+<text x="111" y="180" text-anchor="middle" font-family="Red Hat Text" font-size="11.5">a switch is possible —</text>
+<text x="111" y="196" text-anchor="middle" font-family="Red Hat Text" font-size="11.5">worth testing</text>
+
+<line x1="230" y1="20" x2="230" y2="200" stroke="currentColor" opacity=".25"/>
+
+<circle cx="330" cy="70" r="22" fill="none" stroke="currentColor"/><text x="330" y="75" text-anchor="middle">A</text>
+<path d="M347 56 Q392 30 382 72 Q374 104 347 90" fill="none" stroke="var(--mag)" stroke-width="1.8" marker-end="url(#r12)"/>
+<text x="345" y="132" text-anchor="middle" font-family="Red Hat Text" font-size="12">(−1) = −1</text>
+<text x="345" y="156" text-anchor="middle" fill="var(--mag)" font-weight="700">negative loop</text>
+<text x="345" y="180" text-anchor="middle" font-family="Red Hat Text" font-size="11.5">no switch, for every</text>
+<text x="345" y="196" text-anchor="middle" font-family="Red Hat Text" font-size="11.5">parameter value</text>
+</g>
+</svg>
+<p class="fc">A flat-headed arrow means "switches off". This is the entire conceptual load the tool asks of a first-time user, and the reason the pilot can be explained to a funder in two minutes.</p>
+</figure>
+
+<figure class="f">
+<p class="fn">Fig. 13</p>
+<p class="ft">Four layers, and only the bottom two can be built today.</p>
+<svg viewBox="0 0 460 236" role="img" aria-label="Four stacked layers: Mathlib and crnt-lean at the base, structural certificates above it marked as the beachhead, then defeasible claims and an ontology bridge, both marked as research.">
+<g font-family="Red Hat Display" font-size="12">
+<rect x="2" y="184" width="330" height="46" fill="currentColor" opacity=".1" stroke="currentColor"/>
+<text x="16" y="206" font-weight="700">Layer 0 · Mathlib + crnt-lean</text><text x="16" y="223" font-family="Red Hat Text" font-size="11">exists today</text>
+<rect x="2" y="128" width="330" height="46" fill="var(--mag)"/>
+<text x="16" y="150" font-weight="700" fill="#fff">Layer 1 · Structural certificates</text><text x="16" y="167" font-family="Red Hat Text" font-size="11" fill="#fff">the beachhead · decidable · useful alone</text>
+<rect x="2" y="72" width="330" height="46" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+<text x="16" y="94" font-weight="700">Layer 2 · Defeasible claims</text><text x="16" y="111" font-family="Red Hat Text" font-size="11">research · needs Layer 1's users</text>
+<rect x="2" y="16" width="330" height="46" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+<text x="16" y="38" font-weight="700">Layer 3 · Ontology bridge</text><text x="16" y="55" font-family="Red Hat Text" font-size="11">open problem · GO relations resist typing</text>
+<text x="344" y="152" fill="var(--mag)" font-weight="700" font-size="11.5">build</text>
+<text x="344" y="96" font-size="11.5" opacity=".6">earn</text>
+<text x="344" y="40" font-size="11.5" opacity=".6">earn</text>
+</g>
+</svg>
+<p class="fc">The common failure of "formalize biology" proposals is to start at Layer 3, where semantics are least settled and payoff is furthest away. Each dashed layer needs the one below it to have users who can say what is worth formalizing.</p>
+</figure>
+
+<figure class="f" style="grid-column:1/-1">
+<p class="fn">Fig. 14</p>
+<p class="ft">What a certificate contains — and the field that stops it being misread.</p>
+<svg viewBox="0 0 960 230" role="img" aria-label="An annotated certificate document showing six fields: a permanent identifier, the model and its source, the formal statement, the abstraction boundary listing what the model ignores, the axiom audit, and the provenance of who drafted and who reviewed it.">
+<g font-family="Red Hat Display" font-size="12">
+<rect x="2" y="16" width="520" height="200" fill="none" stroke="currentColor"/>
+<line x1="2" y1="52" x2="522" y2="52" stroke="currentColor" opacity=".35"/>
+<text x="18" y="40" font-weight="700" font-size="14">BIOCERT-2027-00142</text>
+<text x="420" y="40" font-family="Red Hat Text" font-size="11" opacity=".6">v1 · citable</text>
+<text x="18" y="76" font-family="Red Hat Text" font-size="12">Model: BIOMD0000000012 · as published, unmodified</text>
+<text x="18" y="100" font-family="Red Hat Text" font-size="12" fill="var(--mag)">Proved: no positive loop ⇒ no two stable states,</text>
+<text x="18" y="117" font-family="Red Hat Text" font-size="12" fill="var(--mag)">for every positive rate assignment.</text>
+<line x1="18" y1="132" x2="504" y2="132" stroke="var(--mag)" opacity=".4"/>
+<text x="18" y="152" font-family="Red Hat Text" font-size="12">Ignores: spatial structure, delays, cell-to-cell variation,</text>
+<text x="18" y="169" font-family="Red Hat Text" font-size="12">any species absent from the published model.</text>
+<text x="18" y="193" font-family="Red Hat Text" font-size="11.5" opacity=".7">Axioms: the three standard · no sorry · Lean 4.x, Mathlib pinned</text>
+<text x="18" y="210" font-family="Red Hat Text" font-size="11.5" opacity=".7">Drafted by agent · reviewed by a named maintainer</text>
+<g stroke="var(--mag)" fill="none"><line x1="528" y1="160" x2="560" y2="160"/></g>
+<text x="572" y="150" fill="var(--mag)" font-weight="700" font-size="13">The line that keeps it honest</text>
+<text x="572" y="172" font-family="Red Hat Text" font-size="12" opacity=".8">Without the abstraction boundary a reader</text>
+<text x="572" y="189" font-family="Red Hat Text" font-size="12" opacity=".8">takes "proved" to mean "true of cells".</text>
+<text x="572" y="206" font-family="Red Hat Text" font-size="12" opacity=".8">One such misreading in a prominent paper</text>
+<text x="572" y="223" font-family="Red Hat Text" font-size="12" opacity=".8">sets the field back years.</text>
+<text x="572" y="44" font-weight="700" font-size="13">Why each field exists</text>
+<text x="572" y="66" font-family="Red Hat Text" font-size="12" opacity=".8">The identifier makes it citable, which is what</text>
+<text x="572" y="83" font-family="Red Hat Text" font-size="12" opacity=".8">turns a tool into infrastructure. The axiom</text>
+<text x="572" y="100" font-family="Red Hat Text" font-size="12" opacity=".8">audit makes the check re-runnable by anyone.</text>
+<text x="572" y="117" font-family="Red Hat Text" font-size="12" opacity=".8">Provenance names a human who is answerable.</text>
+</g>
+</svg>
+<p class="fc">Sample content, shown to make the format concrete. The identifier, the axiom audit and the named reviewer are what distinguish infrastructure from a script; the abstraction boundary is what distinguishes a careful project from an overclaiming one.</p>
+</figure>
+
+</div>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft)" id="who">
+<div class="wrap">
+<p class="kicker">Who · figures 15–19</p>
+<h2>Ten actors, what each is really optimising for, and what makes each one leave</h2>
+<div class="figs two">
+
+<figure class="f" style="grid-column:1/-1">
+<p class="fn">Fig. 15</p>
+<p class="ft">The people who decide whether this is real are the least interested in it today.</p>
+<svg viewBox="0 0 960 330" role="img" aria-label="Scatter of actors by influence over success against current interest. Bench experimentalists and journals sit high on influence and low on interest. The Lean community and AI labs sit high on interest. Funders sit high on influence and middling interest.">
+<g font-family="Red Hat Display" font-size="12">
+<line x1="60" y1="286" x2="940" y2="286" stroke="currentColor" opacity=".35"/>
+<line x1="60" y1="16" x2="60" y2="286" stroke="currentColor" opacity=".35"/>
+<text x="60" y="308" font-family="Red Hat Text" font-size="11.5" opacity=".6">indifferent today</text>
+<text x="940" y="308" text-anchor="end" font-family="Red Hat Text" font-size="11.5" opacity=".6">already enthusiastic →</text>
+<text x="54" y="24" text-anchor="end" font-family="Red Hat Text" font-size="11.5" opacity=".6">decisive</text>
+<text x="54" y="282" text-anchor="end" font-family="Red Hat Text" font-size="11.5" opacity=".6">marginal</text>
+<line x1="60" y1="120" x2="940" y2="120" stroke="var(--mag)" opacity=".25" stroke-dasharray="5 4"/>
+<text x="936" y="112" text-anchor="end" fill="var(--mag)" font-size="11" font-family="Red Hat Text">above this line, their verdict decides the project</text>
+<g>
+<circle cx="150" cy="44" r="6" fill="var(--mag)"/><text x="164" y="48">Bench experimentalists</text>
+<circle cx="196" cy="96" r="6" fill="var(--mag)"/><text x="210" y="100">Journals and reviewers</text>
+<circle cx="430" cy="62" r="6" fill="var(--mag)"/><text x="444" y="66">Funders</text>
+<circle cx="520" cy="110" r="6" fill="var(--mag)"/><text x="534" y="114">Computational modellers</text>
+<circle cx="300" cy="150" r="5" fill="currentColor" opacity=".7"/><text x="314" y="154" opacity=".8">Standards bodies, databases</text>
+<circle cx="760" cy="158" r="5" fill="currentColor" opacity=".7"/><text x="774" y="162" opacity=".8">Lean community</text>
+<circle cx="860" cy="206" r="5" fill="currentColor" opacity=".7"/><text x="700" y="210" text-anchor="end" opacity=".8">AI and ML labs</text>
+<circle cx="600" cy="228" r="5" fill="currentColor" opacity=".7"/><text x="614" y="232" opacity=".8">Educators and students</text>
+<circle cx="240" cy="252" r="5" fill="currentColor" opacity=".7"/><text x="254" y="256" opacity=".8">Pharma and synthetic biology</text>
+<circle cx="520" cy="268" r="5" fill="currentColor" opacity=".7"/><text x="534" y="272" opacity=".8">Sceptics</text>
+</g>
+</g>
+</svg>
+<p class="fc">The diagonal is the whole strategic problem. Enthusiasm sits bottom-right among people who cannot validate the thesis; the verdict sits top-left among people who are not yet paying attention. Every design decision in this project — the web service, the missing-measurement output, the paid bench collaborations — exists to move effort toward the top-left.</p>
+</figure>
+
+<figure class="f" style="grid-column:1/-1">
+<p class="fn">Fig. 16</p>
+<p class="ft">The exchange is balanced only if each actor's column is filled in both directions.</p>
+<div class="scroll"><table>
+<thead><tr><th>Actor</th><th>Gives</th><th>Gets</th><th class="c">Needed from</th></tr></thead>
+<tbody>
+<tr><td><b>Bench experimentalists</b></td><td>Attention, a model file, eventually a measurement</td><td>A named experiment worth doing</td><td class="c">Phase 1</td></tr>
+<tr><td><b>Computational modellers</b></td><td>Models, bug reports, later certificates of their own</td><td>A claim no reviewer can ask them to re-run</td><td class="c">Phase 1</td></tr>
+<tr><td><b>Lean community</b></td><td>Review, tactics, mathematical depth, credibility</td><td>A new domain with genuine open problems</td><td class="c">Phase 0</td></tr>
+<tr><td><b>Funders</b></td><td>Money and patience</td><td>A reproducibility deliverable with a kill gate</td><td class="c">Phase 0</td></tr>
+<tr><td><b>Standards bodies</b></td><td>Format stability, identifier resolution, legitimacy</td><td>A consistency layer over models they host</td><td class="c">Phase 2</td></tr>
+<tr><td><b>AI and ML labs</b></td><td>In-kind compute, prover tooling</td><td>A fresh domain with verifiable rewards</td><td class="c">Phase 1</td></tr>
+<tr><td><b>Educators and students</b></td><td>The only compounding contributor pipeline</td><td>A teachable three-week module</td><td class="c">Phase 2</td></tr>
+<tr><td><b>Journals and reviewers</b></td><td>Distribution no outreach can buy</td><td>A badge a reviewer can actually check</td><td class="c">Phase 3</td></tr>
+<tr><td><b>Pharma, synthetic biology</b></td><td>Consortium funding, hard test cases</td><td>Guarantees that survive manufacturing variation</td><td class="c">Phase 3</td></tr>
+<tr><td><b>Sceptics</b></td><td>The discipline that prevents overclaiming</td><td>A published falsification test</td><td class="c">Phase 0</td></tr>
+</tbody></table></div>
+<p class="fc">Three actors are needed before any code exists, and they are the three that cost nothing: the Lean community, the funders, and the sceptics. Industry and journals are last because there is nothing for them to evaluate until a corpus exists.</p>
+</figure>
+
+<figure class="f">
+<p class="fn">Fig. 17</p>
+<p class="ft">Nobody is optimising for formal verification. They are optimising for nine other things.</p>
+<div class="scroll"><table>
+<thead><tr><th>Actor</th><th>Actually maximising</th></tr></thead>
+<tbody>
+<tr><td>Bench experimentalists</td><td>Information per month of bench time</td></tr>
+<tr><td>Computational modellers</td><td>Claims that survive peer review</td></tr>
+<tr><td>Lean community</td><td>Interesting mathematics, reusable upstream</td></tr>
+<tr><td>Funders</td><td>Visible return inside one grant cycle</td></tr>
+<tr><td>Standards bodies</td><td>Continuity and uptake of their vocabulary</td></tr>
+<tr><td>AI and ML labs</td><td>Benchmarks with verifiable rewards</td></tr>
+<tr><td>Educators</td><td>A module that works with thirty students</td></tr>
+<tr><td>Journals</td><td>Reviewer load reduced, trust increased</td></tr>
+<tr><td>Industry</td><td>Arguments that hold up with a regulator</td></tr>
+<tr><td>Sceptics</td><td>Being right about the hype</td></tr>
+</tbody></table></div>
+<p class="fc">Read this column as the design brief. A project that asks anyone to value proof for its own sake is asking for something nobody in the table wants; every certificate has to be expressible as a gain in the right-hand column.</p>
+</figure>
+
+<figure class="f">
+<p class="fn">Fig. 18</p>
+<p class="ft">Ten definitions of success, of which only two are about proofs.</p>
+<div class="scroll"><table>
+<thead><tr><th>Actor</th><th>Has won when</th></tr></thead>
+<tbody>
+<tr><td>Bench experimentalists</td><td>A certificate changed an experiment and saved a month</td></tr>
+<tr><td>Computational modellers</td><td>A certificate replaced a sweep figure in a published paper</td></tr>
+<tr><td>Lean community</td><td>Work from the project landed upstream in Mathlib</td></tr>
+<tr><td>Funders</td><td>A citable corpus exists that outlives the grant</td></tr>
+<tr><td>Standards bodies</td><td>Certificates resolve against their identifiers, unaltered</td></tr>
+<tr><td>AI and ML labs</td><td>A biology formalization benchmark others compete on</td></tr>
+<tr><td>Educators</td><td>A student contributed a certificate in week three</td></tr>
+<tr><td>Journals</td><td>A badge applied consistently across a subject area</td></tr>
+<tr><td>Industry</td><td>A design decision defended with a structural guarantee</td></tr>
+<tr><td>Sceptics</td><td>Either the gates pass honestly, or the project stops</td></tr>
+</tbody></table></div>
+<p class="fc">The last row is a real win condition, not a rhetorical one. A project with a published kill gate that it honours gains more credibility from stopping than from continuing badly.</p>
+</figure>
+
+<figure class="f" style="grid-column:1/-1">
+<p class="fn">Fig. 19</p>
+<p class="ft">Each actor has one specific trigger that loses them, and most are avoidable by design.</p>
+<div id="b19" class="bars"></div>
+<p class="key">Bar length: how much damage losing that actor does. Label: the trigger.</p>
+<p class="fc">Four of the ten triggers are prevented by decisions already fixed in Phase 0 — opaque identifiers with provenance, the abstraction boundary on every certificate, a week-long review ceiling, and hosted tooling so no course needs a local install. The remaining six need continuous attention, and the costliest of them is an overclaiming press release.</p>
+</figure>
+
+</div>
+</div>
+</section>
+
+<section class="band" id="how">
+<div class="wrap">
+<p class="kicker">How · figures 20–23</p>
+<h2>Sequence, money, and the small amount that has to be online</h2>
+<div class="figs two">
+
+<figure class="f" style="grid-column:1/-1">
+<p class="fn">Fig. 20</p>
+<p class="ft">Two gates, both about biology changing — never about code shipping.</p>
+<svg viewBox="0 0 960 180" role="img" aria-label="Timeline of four phases with two gates: design weeks one to six, pilot six months, build twenty-four months, institute years three to five. Gate one requires two certificates to sharpen a published claim. Gate two requires an experimentalist to change a plan.">
+<defs><marker id="d20" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="currentColor"/></marker></defs>
+<g font-family="Red Hat Display" font-size="12.5">
+<line x1="4" y1="78" x2="938" y2="78" stroke="currentColor" marker-end="url(#d20)"/>
+<rect x="4" y="64" width="96" height="28" fill="currentColor" opacity=".12"/>
+<text x="8" y="54" font-weight="700" font-size="12">Design</text><text x="8" y="112" font-family="Red Hat Text" font-size="11" opacity=".7">6 weeks · types, units, context</text>
+<rect x="108" y="64" width="188" height="28" fill="currentColor" opacity=".12"/>
+<text x="112" y="54" font-weight="700" font-size="12">Pilot · $150k</text><text x="112" y="112" font-family="Red Hat Text" font-size="11" opacity=".7">6 months · 4 certificates, 10 models</text>
+<line x1="306" y1="38" x2="306" y2="130" stroke="var(--mag)" stroke-width="2"/>
+<text x="314" y="34" fill="var(--mag)" font-weight="700" font-size="12">Gate 1</text>
+<text x="314" y="146" fill="var(--mag)" font-family="Red Hat Text" font-size="11">2 of 10 certificates must sharpen a published claim</text>
+<rect x="316" y="64" width="330" height="28" fill="currentColor" opacity=".12"/>
+<text x="320" y="54" font-weight="700" font-size="12">Build · $1.62M, or $570k–$890k AI-heavy</text>
+<text x="320" y="112" font-family="Red Hat Text" font-size="11" opacity=".7">12–24 months · hosted service, 200 models, a course</text>
+<line x1="656" y1="38" x2="656" y2="130" stroke="var(--mag)" stroke-width="2"/>
+<text x="664" y="34" fill="var(--mag)" font-weight="700" font-size="12">Gate 2</text>
+<text x="664" y="164" fill="var(--mag)" font-family="Red Hat Text" font-size="11">an experimentalist changed a plan because of a certificate</text>
+<rect x="666" y="64" width="268" height="28" fill="var(--mag)"/>
+<text x="670" y="54" font-weight="700" font-size="12">Institute · $4–6M</text>
+<text x="670" y="112" font-family="Red Hat Text" font-size="11" opacity=".7">years 3–5 · ontology, stochastics, journals</text>
+</g>
+</svg>
+<p class="fc">The design phase costs almost nothing and determines everything, because the context convention in Fig. 4 cannot be retrofitted. The two gates are placed where stopping is still cheap: the pilot costs less than one postdoc-year.</p>
+</figure>
+
+<figure class="f">
+<p class="fn">Fig. 21</p>
+<p class="ft">People are 79% of the human-team budget; hosting is 1%.</p>
+<div id="b21" class="bars"></div>
+<p class="key">Two-year human-team plan, $1.617M. Illustrative loaded salaries; assumptions on the cost page.</p>
+<p class="fc">Because infrastructure is a rounding error, what goes online is a decision about reach rather than price. That is why Fig. 23 optimises for first contact instead of for cost.</p>
+</figure>
+
+<figure class="f">
+<p class="fn">Fig. 22</p>
+<p class="ft">As agents take the labour, the project becomes proportionally more human.</p>
+<svg viewBox="0 0 460 250" role="img" aria-label="Slope chart showing the human floor as a share of budget rising from 35 percent for a human team to 62 percent for a twelve-month AI-heavy build and 72 percent for a twenty-four-month one, while total cost falls from 1.62 million to 570 thousand and 890 thousand.">
+<g font-family="Red Hat Display" font-size="11.5">
+<text x="0" y="14" opacity=".6" font-family="Red Hat Text">Human floor as a share of total cost</text>
+<line x1="40" y1="30" x2="40" y2="200" stroke="currentColor" opacity=".3"/>
+<line x1="40" y1="200" x2="440" y2="200" stroke="currentColor" opacity=".3"/>
+<text x="34" y="36" text-anchor="end" font-family="Red Hat Text" font-size="11" opacity=".6">80%</text>
+<text x="34" y="204" text-anchor="end" font-family="Red Hat Text" font-size="11" opacity=".6">0</text>
+<polyline points="90,113 250,70 410,49" fill="none" stroke="var(--mag)" stroke-width="2.5"/>
+<circle cx="90" cy="113" r="5.5" fill="var(--mag)"/><circle cx="250" cy="70" r="5.5" fill="var(--mag)"/><circle cx="410" cy="49" r="5.5" fill="var(--mag)"/>
+<text x="90" y="102" text-anchor="middle" fill="var(--mag)" font-weight="700">35%</text>
+<text x="250" y="59" text-anchor="middle" fill="var(--mag)" font-weight="700">62%</text>
+<text x="410" y="38" text-anchor="middle" fill="var(--mag)" font-weight="700">72%</text>
+<g font-family="Red Hat Text" font-size="11" opacity=".75">
+<text x="90" y="220" text-anchor="middle">Human team</text><text x="90" y="235" text-anchor="middle">$1.62M · 24mo</text>
+<text x="250" y="220" text-anchor="middle">AI-heavy, fast</text><text x="250" y="235" text-anchor="middle">$570k · 12mo</text>
+<text x="410" y="220" text-anchor="middle">AI-heavy, slow</text><text x="410" y="235" text-anchor="middle">$890k · 24mo</text>
+</g>
+</g>
+</svg>
+<p class="fc">Floor means the scientific lead, the reviewing architect, community and governance, and paid bench validation. Agents remove about two thirds of the money and half the calendar, and leave behind precisely the part that makes the output trustworthy.</p>
+</figure>
+
+<figure class="f" style="grid-column:1/-1">
+<p class="fn">Fig. 23</p>
+<p class="ft">Eight services, three on day one, about $470 a month.</p>
+<div id="b23" class="bars"></div>
+<p class="key">Monthly cost at commodity cloud rates. Blue bars are day-one services; grey arrive later.</p>
+<p class="fc">The kernel workers and continuous integration share one pool because both need the same expensive thing, a warm Mathlib build cache. The highest-leverage item is the cheapest to run: a public form that needs no install and no account, which is the only way the project reaches anyone who is not already a Lean user.</p>
+</figure>
+
+</div>
+</div>
+</section>
+
+<section class="band dark" id="ifnot">
+<div class="wrap">
+<p class="kicker">What if not · figures 24–25</p>
+<h2>How this fails, and the evidence that would show it</h2>
+<div class="figs two">
+
+<figure class="f" style="grid-column:1/-1">
+<p class="fn">Fig. 24</p>
+<p class="ft">Four failure modes, each with a tell that shows up before the damage.</p>
+<svg viewBox="0 0 960 250" role="img" aria-label="Four failure branches from a central node: certified trivialities, parallel vocabulary, overclaim, and agent-written sprawl. Each shows its early warning sign and the design guard against it.">
+<defs><marker id="d24" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="#dbe3f4"/></marker></defs>
+<g font-family="Red Hat Display" font-size="12">
+<rect x="372" y="8" width="216" height="32" fill="#ff4d87"/><text x="480" y="29" text-anchor="middle" fill="#fff" font-weight="700">Ways this dies</text>
+<g stroke="#dbe3f4" fill="none">
+<line x1="420" y1="40" x2="120" y2="76" marker-end="url(#d24)"/>
+<line x1="456" y1="40" x2="360" y2="76" marker-end="url(#d24)"/>
+<line x1="504" y1="40" x2="600" y2="76" marker-end="url(#d24)"/>
+<line x1="540" y1="40" x2="840" y2="76" marker-end="url(#d24)"/>
+</g>
+<g fill="#fff">
+<text x="4" y="96" font-weight="700">Certified trivialities</text>
+<text x="244" y="96" font-weight="700">Parallel vocabulary</text>
+<text x="486" y="96" font-weight="700">Overclaim</text>
+<text x="728" y="96" font-weight="700">Agent sprawl</text>
+</g>
+<g fill="#ff7aa6" font-size="11" font-family="Red Hat Text">
+<text x="4" y="122">Tell: no experiment changed</text>
+<text x="244" y="122">Tell: invented term names</text>
+<text x="486" y="122">Tell: the first press release</text>
+<text x="728" y="122">Tell: review queue over a week</text>
+</g>
+<g fill="#dbe3f4" font-size="11" font-family="Red Hat Text">
+<text x="4" y="150">Guard: the missing-measurement</text><text x="4" y="165">output is a first-class deliverable</text>
+<text x="244" y="150">Guard: GO and SBO ids stay</text><text x="244" y="165">opaque, with provenance</text>
+<text x="486" y="150">Guard: abstraction boundary</text><text x="486" y="165">printed on every certificate</text>
+<text x="728" y="150">Guard: contribution unit a human</text><text x="728" y="165">can review in a week</text>
+</g>
+<line x1="4" y1="186" x2="938" y2="186" stroke="#2a3760"/>
+<g fill="#9aa7c4" font-size="11" font-family="Red Hat Text">
+<text x="4" y="208">Recoverable with</text><text x="4" y="223">a change of emphasis</text>
+<text x="244" y="208">Recoverable, expensively,</text><text x="244" y="223">by re-mapping</text>
+<text x="486" y="208">Not recoverable: sets the</text><text x="486" y="223">whole field back years</text>
+<text x="728" y="208">Recoverable only by</text><text x="728" y="223">deleting work</text>
+</g>
+</g>
+</svg>
+<p class="fc">The third branch is the only one with no recovery path, which is why a single sentence — what the model ignores — is treated as a structural requirement rather than a documentation nicety.</p>
+</figure>
+
+<figure class="f" style="grid-column:1/-1">
+<p class="fn">Fig. 25</p>
+<p class="ft">Five standing tests. Today, none of them has passed — and that is the accurate status.</p>
+<div class="scroll"><table style="color:#dbe3f4">
+<thead><tr><th style="color:#9aa7c4">Standing test</th><th style="color:#9aa7c4">Due</th><th style="color:#9aa7c4">Evidence today</th><th class="c" style="color:#9aa7c4">Status</th></tr></thead>
+<tbody>
+<tr><td>Two of ten certificates sharpen or contradict a published claim</td><td>Month 6</td><td>Formalization has exposed gaps in published reaction-network proofs, but not yet in a biological model</td><td class="c no">○</td></tr>
+<tr><td>An experimentalist changes a plan because of a certificate</td><td>Month 24</td><td>None. This is the thesis, and it is untested</td><td class="c no">○</td></tr>
+<tr><td>An outside contributor lands a certificate unprompted</td><td>Month 12</td><td>The oscillator necessity direction is open and unclaimed</td><td class="c no">○</td></tr>
+<tr><td>Work from the project lands upstream in Mathlib</td><td>Month 18</td><td>No candidate lemmas yet identified</td><td class="c no">○</td></tr>
+<tr><td>A standards body resolves certificate identifiers</td><td>Month 24</td><td>No contact made</td><td class="c no">○</td></tr>
+</tbody></table></div>
+<p class="fc">A project this early should show an empty status column, and any page that showed otherwise would be selling something. The value of writing the tests down now is that they cannot be quietly rewritten later, when the first of them is about to be missed.</p>
+</figure>
+
+</div>
+<p class="note" style="margin-top:34px">Companion pages: the <a href="index.html">main briefing</a> with the research and the twelve-expert debate, the <a href="guide.html">plain-English guide</a> with the AI-built costing, and the <a href="cost.html">human-team costing</a> with the hosting plan. Figures combining outside facts are sourced in the briefing; enumerations and cost figures are computed or estimated here from the assumptions shown beside them.</p>
+</div>
+</section>
+
+<script>
+{
+const bars=(id,rows,max)=>{const el=document.getElementById(id);if(!el)return;
+const m=max||Math.max(...rows.map(r=>r[1]));
+el.innerHTML=rows.map(r=>'<div class="bar"><i>'+r[0]+'</i><s><u'+(r[3]?' class="q"':'')+' style="width:'+Math.max(1.5,100*r[1]/m).toFixed(1)+'%"></u></s><em>'+r[2]+'</em></div>').join('')};
+
+bars('b5',[['Mathematics',96,'96'],['Software, systems',82,'82'],['Physics',54,'54'],['Chemistry',44,'44'],['Economics',38,'38'],['Reaction networks',34,'34'],['Biology',9,'9']],100);
+
+bars('b19',[
+['Overclaiming release',100,'fatal'],
+['Review slower than a week',72,'severe'],
+['Parallel vocabulary',70,'severe'],
+['No experiment changed',88,'fatal'],
+['Pitched as biology, not infrastructure',64,'severe'],
+['Cannot read SBML',58,'serious'],
+['Local install required to teach',40,'moderate'],
+['Definitions imposed without debate',52,'serious'],
+['Approached before a corpus exists',30,'moderate'],
+['Dependence on donated compute',34,'moderate']],100);
+
+bars('b21',[['People',1282,'$1.28M'],['Contingency',147,'$147k'],['Workshops, students',90,'$90k'],['Agent compute',80,'$80k'],['Hosting and CI',18,'$18k']],1282);
+
+bars('b23',[
+['Kernel workers',220,'$220'],
+['Certificate service',120,'$120'],
+['Certified registry',60,'$60',1],
+['Web editor, teaching',40,'$40–180',1],
+['Build-cache storage',15,'$15',1],
+['Domain, DNS, status',10,'$10'],
+['Docs, dependency graph',5,'$5'],
+['Public chat',0,'free']],220);
+}
+</script>
+
+</body>
+</html>
