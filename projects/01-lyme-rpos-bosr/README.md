@@ -5,6 +5,18 @@ programme (OspC) is routinely described as a switch. Can the published regulator
 at *any* parameter values? And if it can, is the one edge whose mechanism nobody has identified the
 edge the switch depends on?
 
+**Status: certified (structure only).** The signed graph below is now checked by the Lean kernel.
+What is *not* done: no domain expert has reviewed the graph against its source, which is review
+question 1 in [CONTRIBUTING.md](../../CONTRIBUTING.md) and comes before anything here is citable.
+
+Certificates: [`biocert/Projects/P01LymeRposBosr.lean`](../../biocert/Projects/P01LymeRposBosr.lean)
+- *as listed in network.json*: positive circuit present; **no negative circuit** — sustained oscillation excluded for every parameter value; every positive circuit uses `rpoS_mRNA → rpoS_protein`, `rpoS_protein → bosR`, `bosR → rpoS_mRNA`.
+- *rpoS_protein → bosR absent (reported 2025; MECHANISM UNKNOWN)*: **no positive circuit** — switching excluded for every parameter value; **no negative circuit** — sustained oscillation excluded for every parameter value.
+- *rpoS_protein → bosR with the opposite sign (reported 2025; MECHANISM UNKNOWN)*: **no positive circuit** — switching excluded for every parameter value; negative circuit present; every negative circuit uses `rpoS_mRNA → rpoS_protein`, `rpoS_protein → bosR`, `bosR → rpoS_mRNA`.
+- *rpoS_protein → ospA absent (CONTESTED: attributed to BosR in some reports)*: positive circuit present; **no negative circuit** — sustained oscillation excluded for every parameter value; every positive circuit uses `rpoS_mRNA → rpoS_protein`, `rpoS_protein → bosR`, `bosR → rpoS_mRNA`.
+- *rpoS_protein → ospA with the opposite sign (CONTESTED: attributed to BosR in some reports)*: positive circuit present; **no negative circuit** — sustained oscillation excluded for every parameter value; every positive circuit uses `rpoS_mRNA → rpoS_protein`, `rpoS_protein → bosR`, `bosR → rpoS_mRNA`.
+
+Regenerate with `python3 tools/biocert.py generate`, then `cd biocert && lake build`.
 **Files**
 
 | File | What it is |

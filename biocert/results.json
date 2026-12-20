@@ -1,0 +1,699 @@
+{
+  "networks": [
+    {
+      "id": "01-lyme-rpos-bosr",
+      "title": "Borrelia burgdorferi RpoS-BosR regulatory loop",
+      "species": [
+        "rrp2_rpoN",
+        "rpoS_mRNA",
+        "rpoS_protein",
+        "bosR",
+        "ospA",
+        "ospC"
+      ],
+      "file": "biocert/Projects/P01LymeRposBosr.lean",
+      "variants": [
+        {
+          "key": "base",
+          "label": "as listed in network.json",
+          "circuits": [
+            "rpoS_mRNA → rpoS_protein → bosR → rpoS_mRNA  (+)"
+          ],
+          "positive": true,
+          "negative": false,
+          "loadBearingPositive": [
+            "rpoS_mRNA → rpoS_protein",
+            "rpoS_protein → bosR",
+            "bosR → rpoS_mRNA"
+          ],
+          "loadBearingNegative": []
+        },
+        {
+          "key": "v1_absent",
+          "label": "rpoS_protein → bosR absent (reported 2025; MECHANISM UNKNOWN)",
+          "circuits": [],
+          "positive": false,
+          "negative": false,
+          "loadBearingPositive": [],
+          "loadBearingNegative": []
+        },
+        {
+          "key": "v1_flipped",
+          "label": "rpoS_protein → bosR with the opposite sign (reported 2025; MECHANISM UNKNOWN)",
+          "circuits": [
+            "rpoS_mRNA → rpoS_protein → bosR → rpoS_mRNA  (−)"
+          ],
+          "positive": false,
+          "negative": true,
+          "loadBearingPositive": [],
+          "loadBearingNegative": [
+            "rpoS_mRNA → rpoS_protein",
+            "rpoS_protein → bosR",
+            "bosR → rpoS_mRNA"
+          ]
+        },
+        {
+          "key": "v2_absent",
+          "label": "rpoS_protein → ospA absent (CONTESTED: attributed to BosR in some reports)",
+          "circuits": [
+            "rpoS_mRNA → rpoS_protein → bosR → rpoS_mRNA  (+)"
+          ],
+          "positive": true,
+          "negative": false,
+          "loadBearingPositive": [
+            "rpoS_mRNA → rpoS_protein",
+            "rpoS_protein → bosR",
+            "bosR → rpoS_mRNA"
+          ],
+          "loadBearingNegative": []
+        },
+        {
+          "key": "v2_flipped",
+          "label": "rpoS_protein → ospA with the opposite sign (CONTESTED: attributed to BosR in some reports)",
+          "circuits": [
+            "rpoS_mRNA → rpoS_protein → bosR → rpoS_mRNA  (+)"
+          ],
+          "positive": true,
+          "negative": false,
+          "loadBearingPositive": [
+            "rpoS_mRNA → rpoS_protein",
+            "rpoS_protein → bosR",
+            "bosR → rpoS_mRNA"
+          ],
+          "loadBearingNegative": []
+        }
+      ],
+      "certificates": [
+        {
+          "id": "switch",
+          "modality": "notExcluded",
+          "prose": "A positive circuit exists, so multistationarity is not excluded."
+        },
+        {
+          "id": "oscillation",
+          "modality": "excluded",
+          "prose": "No negative circuit: sustained oscillation is excluded for every parameter value."
+        },
+        {
+          "id": "requires_1_2",
+          "modality": "required",
+          "prose": "Every positive circuit uses rpoS_mRNA → rpoS_protein: the switch capacity of this model depends on that edge."
+        },
+        {
+          "id": "requires_2_3",
+          "modality": "required",
+          "prose": "Every positive circuit uses rpoS_protein → bosR: the switch capacity of this model depends on that edge."
+        },
+        {
+          "id": "requires_3_1",
+          "modality": "required",
+          "prose": "Every positive circuit uses bosR → rpoS_mRNA: the switch capacity of this model depends on that edge."
+        }
+      ],
+      "boundary": [
+        "no spatial structure",
+        "ppGpp, Rrp1, PlzA, BadR and BmtA inputs omitted",
+        "transcriptional regulation of bosR itself omitted",
+        "host immune pressure omitted",
+        "population heterogeneity omitted",
+        "claims concern this model only, never the organism"
+      ]
+    },
+    {
+      "id": "02-lyme-enzootic",
+      "title": "Lyme enzootic cycle: tick-host transmission",
+      "species": [
+        "larvae_S",
+        "larvae_I",
+        "nymph_S",
+        "nymph_I",
+        "adult_S",
+        "adult_I",
+        "host_S",
+        "host_I"
+      ],
+      "file": "biocert/Projects/P02LymeEnzootic.lean",
+      "variants": [
+        {
+          "key": "base",
+          "label": "as listed in network.json",
+          "circuits": [
+            "larvae_I → nymph_I → host_I → larvae_I  (+)"
+          ],
+          "positive": true,
+          "negative": false,
+          "loadBearingPositive": [
+            "larvae_I → nymph_I",
+            "nymph_I → host_I",
+            "host_I → larvae_I"
+          ],
+          "loadBearingNegative": []
+        },
+        {
+          "key": "v1_present",
+          "label": "adult_I → larvae_I present and activating (CONTESTED: assumed negligible in most variants, nonzero in some)",
+          "circuits": [
+            "larvae_I → nymph_I → adult_I → larvae_I  (+)",
+            "larvae_I → nymph_I → host_I → larvae_I  (+)"
+          ],
+          "positive": true,
+          "negative": false,
+          "loadBearingPositive": [
+            "larvae_I → nymph_I"
+          ],
+          "loadBearingNegative": []
+        }
+      ],
+      "certificates": [
+        {
+          "id": "switch",
+          "modality": "notExcluded",
+          "prose": "A positive circuit exists, so multistationarity is not excluded."
+        },
+        {
+          "id": "oscillation",
+          "modality": "excluded",
+          "prose": "No negative circuit: sustained oscillation is excluded for every parameter value."
+        },
+        {
+          "id": "requires_1_3",
+          "modality": "required",
+          "prose": "Every positive circuit uses larvae_I → nymph_I: the switch capacity of this model depends on that edge."
+        },
+        {
+          "id": "requires_3_7",
+          "modality": "required",
+          "prose": "Every positive circuit uses nymph_I → host_I: the switch capacity of this model depends on that edge."
+        },
+        {
+          "id": "requires_7_1",
+          "modality": "required",
+          "prose": "Every positive circuit uses host_I → larvae_I: the switch capacity of this model depends on that edge."
+        }
+      ],
+      "boundary": [
+        "seasonal forcing treated as a parameter, not a driver",
+        "no spatial structure or host movement",
+        "single pathogen genotype",
+        "no co-feeding transmission",
+        "no host immunity dynamics",
+        "claims concern this model only, never any real ecosystem"
+      ]
+    },
+    {
+      "id": "03-p53-mdm2",
+      "title": "p53-Mdm2 oscillation",
+      "species": [
+        "damage",
+        "p53",
+        "mdm2_mRNA",
+        "Mdm2"
+      ],
+      "file": "biocert/Projects/P03P53Mdm2.lean",
+      "variants": [
+        {
+          "key": "base",
+          "label": "as listed in network.json",
+          "circuits": [
+            "p53 → mdm2_mRNA → Mdm2 → p53  (−)"
+          ],
+          "positive": false,
+          "negative": true,
+          "loadBearingPositive": [],
+          "loadBearingNegative": [
+            "p53 → mdm2_mRNA",
+            "mdm2_mRNA → Mdm2",
+            "Mdm2 → p53"
+          ]
+        }
+      ],
+      "certificates": [
+        {
+          "id": "switch",
+          "modality": "excluded",
+          "prose": "No positive circuit: multistationarity is excluded for every parameter value."
+        },
+        {
+          "id": "oscillation",
+          "modality": "notExcluded",
+          "prose": "A negative circuit exists, so sustained oscillation is not excluded."
+        }
+      ],
+      "boundary": [
+        "single-cell, no population averaging",
+        "no spatial or nuclear-cytoplasmic separation",
+        "ATM/ATR upstream signalling collapsed into one damage input",
+        "no transcriptional bursting",
+        "claims concern this model only"
+      ]
+    },
+    {
+      "id": "04-lac-operon",
+      "title": "lac operon bistability (regression test)",
+      "species": [
+        "lactose_ext",
+        "lactose_int",
+        "allolactose",
+        "LacI_active",
+        "LacY"
+      ],
+      "file": "biocert/Projects/P04LacOperon.lean",
+      "variants": [
+        {
+          "key": "base",
+          "label": "as listed in network.json",
+          "circuits": [
+            "lactose_int → allolactose → LacI_active → LacY → lactose_int  (+)"
+          ],
+          "positive": true,
+          "negative": false,
+          "loadBearingPositive": [
+            "lactose_int → allolactose",
+            "allolactose → LacI_active",
+            "LacI_active → LacY",
+            "LacY → lactose_int"
+          ],
+          "loadBearingNegative": []
+        }
+      ],
+      "certificates": [
+        {
+          "id": "switch",
+          "modality": "notExcluded",
+          "prose": "A positive circuit exists, so multistationarity is not excluded."
+        },
+        {
+          "id": "oscillation",
+          "modality": "excluded",
+          "prose": "No negative circuit: sustained oscillation is excluded for every parameter value."
+        },
+        {
+          "id": "requires_1_2",
+          "modality": "required",
+          "prose": "Every positive circuit uses lactose_int → allolactose: the switch capacity of this model depends on that edge."
+        },
+        {
+          "id": "requires_2_3",
+          "modality": "required",
+          "prose": "Every positive circuit uses allolactose → LacI_active: the switch capacity of this model depends on that edge."
+        },
+        {
+          "id": "requires_3_4",
+          "modality": "required",
+          "prose": "Every positive circuit uses LacI_active → LacY: the switch capacity of this model depends on that edge."
+        },
+        {
+          "id": "requires_4_1",
+          "modality": "required",
+          "prose": "Every positive circuit uses LacY → lactose_int: the switch capacity of this model depends on that edge."
+        }
+      ],
+      "boundary": [
+        "no catabolite repression or cAMP-CRP input",
+        "no growth dilution",
+        "no cell-to-cell variability",
+        "beta-galactosidase and permease treated as co-regulated",
+        "claims concern this model only"
+      ]
+    },
+    {
+      "id": "05-synthetic-circuits/repressilator",
+      "title": "Repressilator (negative control for switching)",
+      "species": [
+        "A",
+        "B",
+        "C"
+      ],
+      "file": "biocert/Projects/P05SyntheticCircuitsRepressilator.lean",
+      "variants": [
+        {
+          "key": "base",
+          "label": "as listed in network.json",
+          "circuits": [
+            "A → B → C → A  (−)"
+          ],
+          "positive": false,
+          "negative": true,
+          "loadBearingPositive": [],
+          "loadBearingNegative": [
+            "A → B",
+            "B → C",
+            "C → A"
+          ]
+        }
+      ],
+      "certificates": [
+        {
+          "id": "switch",
+          "modality": "excluded",
+          "prose": "No positive circuit: multistationarity is excluded for every parameter value."
+        },
+        {
+          "id": "oscillation",
+          "modality": "notExcluded",
+          "prose": "A negative circuit exists, so sustained oscillation is not excluded."
+        }
+      ],
+      "boundary": [
+        "deterministic, no molecular noise",
+        "no plasmid copy-number variation",
+        "no growth dilution",
+        "no resource competition between circuits",
+        "claims concern these models only"
+      ]
+    },
+    {
+      "id": "05-synthetic-circuits",
+      "title": "Synthetic toggle switch (negative control for oscillation)",
+      "species": [
+        "A",
+        "B"
+      ],
+      "file": "biocert/Projects/P05SyntheticCircuits.lean",
+      "variants": [
+        {
+          "key": "base",
+          "label": "as listed in network.json",
+          "circuits": [
+            "A → B → A  (+)"
+          ],
+          "positive": true,
+          "negative": false,
+          "loadBearingPositive": [
+            "A → B",
+            "B → A"
+          ],
+          "loadBearingNegative": []
+        }
+      ],
+      "certificates": [
+        {
+          "id": "switch",
+          "modality": "notExcluded",
+          "prose": "A positive circuit exists, so multistationarity is not excluded."
+        },
+        {
+          "id": "oscillation",
+          "modality": "excluded",
+          "prose": "No negative circuit: sustained oscillation is excluded for every parameter value."
+        },
+        {
+          "id": "requires_0_1",
+          "modality": "required",
+          "prose": "Every positive circuit uses A → B: the switch capacity of this model depends on that edge."
+        },
+        {
+          "id": "requires_1_0",
+          "modality": "required",
+          "prose": "Every positive circuit uses B → A: the switch capacity of this model depends on that edge."
+        }
+      ],
+      "boundary": [
+        "deterministic, no molecular noise",
+        "no plasmid copy-number variation",
+        "no growth dilution",
+        "no resource competition between circuits",
+        "claims concern these models only"
+      ]
+    },
+    {
+      "id": "06-mapk-cascade",
+      "title": "MAPK cascade: where does bistability come from?",
+      "species": [
+        "Raf",
+        "MEK",
+        "ERK"
+      ],
+      "file": "biocert/Projects/P06MapkCascade.lean",
+      "variants": [
+        {
+          "key": "base",
+          "label": "as listed in network.json",
+          "circuits": [
+            "Raf → MEK → ERK → Raf  (+)"
+          ],
+          "positive": true,
+          "negative": false,
+          "loadBearingPositive": [
+            "Raf → MEK",
+            "MEK → ERK",
+            "ERK → Raf"
+          ],
+          "loadBearingNegative": []
+        },
+        {
+          "key": "v1_absent",
+          "label": "ERK → Raf absent (CONTESTED: sign and existence vary by variant; some report negative)",
+          "circuits": [],
+          "positive": false,
+          "negative": false,
+          "loadBearingPositive": [],
+          "loadBearingNegative": []
+        },
+        {
+          "key": "v1_flipped",
+          "label": "ERK → Raf with the opposite sign (CONTESTED: sign and existence vary by variant; some report negative)",
+          "circuits": [
+            "Raf → MEK → ERK → Raf  (−)"
+          ],
+          "positive": false,
+          "negative": true,
+          "loadBearingPositive": [],
+          "loadBearingNegative": [
+            "Raf → MEK",
+            "MEK → ERK",
+            "ERK → Raf"
+          ]
+        }
+      ],
+      "certificates": [
+        {
+          "id": "switch",
+          "modality": "notExcluded",
+          "prose": "A positive circuit exists, so multistationarity is not excluded."
+        },
+        {
+          "id": "oscillation",
+          "modality": "excluded",
+          "prose": "No negative circuit: sustained oscillation is excluded for every parameter value."
+        },
+        {
+          "id": "requires_0_1",
+          "modality": "required",
+          "prose": "Every positive circuit uses Raf → MEK: the switch capacity of this model depends on that edge."
+        },
+        {
+          "id": "requires_1_2",
+          "modality": "required",
+          "prose": "Every positive circuit uses MEK → ERK: the switch capacity of this model depends on that edge."
+        },
+        {
+          "id": "requires_2_0",
+          "modality": "required",
+          "prose": "Every positive circuit uses ERK → Raf: the switch capacity of this model depends on that edge."
+        }
+      ],
+      "boundary": [
+        "distributive versus processive phosphorylation not distinguished",
+        "no scaffold proteins",
+        "no phosphatase saturation",
+        "no spatial gradients",
+        "claims concern these models only"
+      ]
+    },
+    {
+      "id": "07-nfkb-ikb",
+      "title": "NF-kB / IkB oscillation and compartmental conservation",
+      "species": [
+        "NFkB_nuc",
+        "NFkB_cyt",
+        "ikb_mRNA",
+        "IkB"
+      ],
+      "file": "biocert/Projects/P07NfkbIkb.lean",
+      "variants": [
+        {
+          "key": "base",
+          "label": "as listed in network.json",
+          "circuits": [
+            "NFkB_nuc → NFkB_cyt → NFkB_nuc  (−)",
+            "NFkB_nuc → ikb_mRNA → IkB → NFkB_nuc  (−)"
+          ],
+          "positive": false,
+          "negative": true,
+          "loadBearingPositive": [],
+          "loadBearingNegative": []
+        }
+      ],
+      "certificates": [
+        {
+          "id": "switch",
+          "modality": "excluded",
+          "prose": "No positive circuit: multistationarity is excluded for every parameter value."
+        },
+        {
+          "id": "oscillation",
+          "modality": "notExcluded",
+          "prose": "A negative circuit exists, so sustained oscillation is not excluded."
+        }
+      ],
+      "boundary": [
+        "two compartments only",
+        "no IKK upstream dynamics",
+        "no A20 or other feedback arms",
+        "no receptor-level signalling",
+        "claims concern this model only"
+      ]
+    },
+    {
+      "id": "09-rb-e2f",
+      "title": "Rb-E2F restriction point: which positive loop?",
+      "species": [
+        "E2F",
+        "Rb",
+        "CycE"
+      ],
+      "file": "biocert/Projects/P09RbE2f.lean",
+      "variants": [
+        {
+          "key": "base",
+          "label": "as listed in network.json",
+          "circuits": [
+            "E2F → E2F  (+)",
+            "E2F → CycE → Rb → E2F  (+)"
+          ],
+          "positive": true,
+          "negative": false,
+          "loadBearingPositive": [],
+          "loadBearingNegative": []
+        }
+      ],
+      "certificates": [
+        {
+          "id": "switch",
+          "modality": "notExcluded",
+          "prose": "A positive circuit exists, so multistationarity is not excluded."
+        },
+        {
+          "id": "oscillation",
+          "modality": "excluded",
+          "prose": "No negative circuit: sustained oscillation is excluded for every parameter value."
+        }
+      ],
+      "boundary": [
+        "no cyclin D or mitogen input dynamics",
+        "no Cdk inhibitors (p21, p27)",
+        "no DNA-damage checkpoint",
+        "single cell, no proliferation heterogeneity",
+        "claims concern this model only"
+      ]
+    },
+    {
+      "id": "10-circadian",
+      "title": "Circadian clocks: four models, one structural comparison",
+      "species": [
+        "per_mRNA",
+        "PER_cyt",
+        "PER_nuc"
+      ],
+      "file": "biocert/Projects/P10Circadian.lean",
+      "variants": [
+        {
+          "key": "base",
+          "label": "as listed in network.json",
+          "circuits": [
+            "per_mRNA → PER_cyt → PER_nuc → per_mRNA  (−)"
+          ],
+          "positive": false,
+          "negative": true,
+          "loadBearingPositive": [],
+          "loadBearingNegative": [
+            "per_mRNA → PER_cyt",
+            "PER_cyt → PER_nuc",
+            "PER_nuc → per_mRNA"
+          ]
+        }
+      ],
+      "certificates": [
+        {
+          "id": "switch",
+          "modality": "excluded",
+          "prose": "No positive circuit: multistationarity is excluded for every parameter value."
+        },
+        {
+          "id": "oscillation",
+          "modality": "notExcluded",
+          "prose": "A negative circuit exists, so sustained oscillation is not excluded."
+        }
+      ],
+      "boundary": [
+        "no light input or entrainment",
+        "no temperature compensation",
+        "single cell, no coupling across cells",
+        "phosphorylation cascade collapsed into one import step",
+        "claims concern these models only"
+      ]
+    }
+  ],
+  "conservation": [
+    {
+      "model": "michaelis_menten",
+      "file": "projects/08-biomodels-conservation-audit/fixtures/michaelis_menten.xml",
+      "species": [
+        "E",
+        "S",
+        "ES",
+        "P"
+      ],
+      "reactions": [
+        "bind",
+        "cat"
+      ],
+      "implied_basis": [
+        "E + ES",
+        "S + ES + P"
+      ],
+      "asserted": [
+        {
+          "name": "total enzyme",
+          "implied": true
+        },
+        {
+          "name": "total substrate",
+          "implied": true
+        }
+      ]
+    },
+    {
+      "model": "nfkb_shuttle",
+      "file": "projects/08-biomodels-conservation-audit/fixtures/nfkb_shuttle.xml",
+      "species": [
+        "NFkB_cyt",
+        "NFkB_nuc",
+        "IkB",
+        "NFkB_IkB"
+      ],
+      "reactions": [
+        "import",
+        "bind",
+        "ikb_syn",
+        "ikb_deg",
+        "complex_deg"
+      ],
+      "implied_basis": [
+        "NFkB_cyt + NFkB_nuc + NFkB_IkB"
+      ],
+      "asserted": [
+        {
+          "name": "total NF-kB",
+          "implied": true
+        },
+        {
+          "name": "total IkB (wrong on purpose)",
+          "implied": false,
+          "broken_by": "ikb_syn"
+        }
+      ]
+    }
+  ]
+}

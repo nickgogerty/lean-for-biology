@@ -2,9 +2,15 @@
 
 **Tracking issue:** [#10](../../../../issues/10) · **Certificates:** conservation, monotonicity, non-negativity · **Estimate:** 2 weeks
 
-**Status: not started.** `network.json` is a skeleton read from the cited literature; `Certificate.lean`
-is a sketch that **does not build**, because the library it imports does not exist. No certificate has
-been computed.
+**Status: certified (structure only).** The signed graph below is now checked by the Lean kernel.
+What is *not* done: no domain expert has reviewed the graph against its source, which is review
+question 1 in [CONTRIBUTING.md](../../CONTRIBUTING.md) and comes before anything here is citable.
+
+Certificates: [`biocert/Projects/P02LymeEnzootic.lean`](../../biocert/Projects/P02LymeEnzootic.lean)
+- *as listed in network.json*: positive circuit present; **no negative circuit** — sustained oscillation excluded for every parameter value; every positive circuit uses `larvae_I → nymph_I`, `nymph_I → host_I`, `host_I → larvae_I`.
+- *adult_I → larvae_I present and activating (CONTESTED: assumed negligible in most variants, nonzero in some)*: positive circuit present; **no negative circuit** — sustained oscillation excluded for every parameter value; every positive circuit uses `larvae_I → nymph_I`.
+
+Regenerate with `python3 tools/biocert.py generate`, then `cd biocert && lake build`.
 
 ## Source
 

@@ -5,7 +5,19 @@
 **Start here.** This is the most automatable project in the set and the only one that produces a measured,
 field-level number rather than a result about one model.
 
-**Status: not started.** No model has been audited. `audit.lean` is a sketch that does not build.
+**Status: method built and checked; the sweep has not run.** `tools/conservation.py` reads SBML
+stoichiometry, computes an exact integer basis of the left null space, classifies every asserted invariant,
+and emits Lean that the kernel re-checks. It runs end to end on two fixtures in `fixtures/`, one of which
+asserts an invariant its own stoichiometry does not keep — the audit's deliverable category — and the
+refutation ships with an explicit flux vector that breaks it. See [`../../RESULTS.md`](../../RESULTS.md).
+
+What is *not* done: accessions and versions are not pinned (issue #2), so no BioModels entry has been
+audited. `audit.lean` is the original sketch, kept for comparison.
+
+```
+python3 tools/conservation.py audit projects/08-biomodels-conservation-audit/fixtures/nfkb_shuttle.xml \
+    projects/08-biomodels-conservation-audit/fixtures/asserted.json
+```
 
 ## The question
 

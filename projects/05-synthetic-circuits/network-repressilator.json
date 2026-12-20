@@ -1,0 +1,49 @@
+{
+  "id": "05-synthetic-circuits/repressilator",
+  "title": "Repressilator (negative control for switching)",
+  "status": "skeleton; answers known by construction",
+  "source": {
+    "citation": "The two-gene mutual-repression toggle and the three-gene ring oscillator, as designed in the synthetic biology literature and represented in curated model repositories and circuit design tools.",
+    "note": "These are the discrimination tests: a tool that certifies everything certifies nothing."
+  },
+  "species": [
+    "A",
+    "B",
+    "C"
+  ],
+  "edges": [
+    {
+      "from": "A",
+      "to": "B",
+      "sign": -1,
+      "basis": "repressilator: A represses B",
+      "confidence": "by construction"
+    },
+    {
+      "from": "B",
+      "to": "C",
+      "sign": -1,
+      "basis": "repressilator: B represses C",
+      "confidence": "by construction"
+    },
+    {
+      "from": "C",
+      "to": "A",
+      "sign": -1,
+      "basis": "repressilator: C represses A",
+      "confidence": "by construction"
+    }
+  ],
+  "questions": [
+    "Does the toggle certify as a switch, and fail the oscillation certificate?",
+    "Does the repressilator certify as an oscillator, and fail the switch certificate?",
+    "Are both failures reported as 'not excluded' versus 'excluded' correctly, rather than as errors?"
+  ],
+  "abstraction_boundary": [
+    "deterministic, no molecular noise",
+    "no plasmid copy-number variation",
+    "no growth dilution",
+    "no resource competition between circuits",
+    "claims concern these models only"
+  ]
+}

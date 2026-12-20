@@ -1,6 +1,6 @@
 {
-  "id": "05-synthetic-circuits",
-  "title": "Synthetic toggle switch and repressilator (negative controls)",
+  "id": "05-synthetic-circuits/toggle",
+  "title": "Synthetic toggle switch (negative control for oscillation)",
   "status": "skeleton; answers known by construction",
   "source": {
     "citation": "The two-gene mutual-repression toggle and the three-gene ring oscillator, as designed in the synthetic biology literature and represented in curated model repositories and circuit design tools.",
@@ -8,8 +8,7 @@
   },
   "species": [
     "A",
-    "B",
-    "C"
+    "B"
   ],
   "edges": [
     {

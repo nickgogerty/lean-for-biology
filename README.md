@@ -1,7 +1,9 @@
 # Lean for biology
 
-A research briefing, an expert debate, a costing, and an atlas of twenty-five diagrams on whether an
-open-source **Lean 4 ecosystem for biology** is worth building — and, if so, where it should start.
+A working Lean 4 library, kernel-checked certificates for ten biological networks, and the research
+briefing, expert debate, costing and atlas that argued for building them.
+
+[![certificates](https://github.com/nickgogerty/lean-for-biology/actions/workflows/ci.yml/badge.svg)](https://github.com/nickgogerty/lean-for-biology/actions/workflows/ci.yml)
 
 **The short version.** Don't formalize biological *knowledge*. Certify biological *wiring*. The proposed
 starting project, "BioCert", reads a network model in a format biologists already use (SBML, SBGN, LOICA JSON),
@@ -10,8 +12,37 @@ value at once**: no positive feedback loop so no bistability, no negative loop s
 these conservation laws hold exactly. When a certificate cannot close, it names the single edge whose sign
 would decide the question — which is an experiment, and the only output a bench scientist can act on this week.
 
-> Status: a proposal with an empty evidence column. Nothing here has been built. The five standing
-> falsification tests are written down in the atlas precisely so they cannot be quietly rewritten later.
+> **Status: the core exists and builds.** `biocert/` is a Lean 4 library with no `sorry`, no Mathlib
+> dependency and a cold build of about three seconds. All ten starter projects now carry generated,
+> kernel-checked certificates, with every contested edge certified both ways. See
+> [`RESULTS.md`](RESULTS.md).
+>
+> **What is still not done, and matters more:** no domain expert has reviewed any signed graph against its
+> source. A certificate about a misread graph is worse than no certificate, because it is citable. The five
+> standing falsification tests in the atlas are unchanged, and the day-ninety gate in
+> [`ROADMAP.md`](ROADMAP.md) still has one unmet row.
+
+## What the kernel now checks
+
+| | |
+|---|---|
+| **Switching** | A positive circuit exists, or **no positive circuit exists for any parameter value**. Thomas's first rule (Soulé 2003) then excludes multistationarity. |
+| **Oscillation** | A negative circuit exists, or **none does**. Certified in O(edges) by a sign potential over strongly connected components, at any network size — the decidable half of [issue #1](CONTRIBUTING.md). |
+| **Load-bearing edges** | Circuits of a given sign exist *and every one of them uses this edge*. Remove it and the capacity is gone. This is what names an experiment. |
+| **Conservation** | yᵀN = 0 over exact integers, **proved in Lean to imply** that y·x is constant for every flux vector and every kinetics. A claimed invariant the stoichiometry does not keep is refuted with an explicit flux. |
+| **Vacuity** | A "may" claim is an existential over interpretations and is proved by choosing one. [`BioCert/Vacuity.lean`](biocert/BioCert/Vacuity.lean) shows this in five lines, and the certificate type refuses to present possibility as a finding. |
+
+The headline result, for the flagship: **the only positive circuit in the published *Borrelia* RpoS–BosR
+wiring runs through `rpoS_protein → bosR`, the one edge whose mechanism its authors could not identify.**
+Remove it and switching is excluded for every parameter value. Flip its sign and the loop oscillates but
+cannot switch. The contested ospA attribution changes nothing. That is a measurement, not a conclusion —
+and it is what the whole proposal said the tool should produce.
+
+```sh
+cd biocert && lake build          # ~3 s, no Mathlib
+python3 tools/axiom_audit.py      # no sorry, no native_decide, no new axioms
+tools/mutation_test.sh            # a knowingly false claim must fail the build
+```
 
 ## Contents
 
@@ -28,7 +59,11 @@ The HTML files are a microsite. `index.html` is the landing page and links to ev
 | [`ROADMAP.md`](ROADMAP.md) | **The first ninety days**, week by week, with the day-ninety gate. |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute, the three non-negotiable conventions, and issue #1 — the oscillator necessity direction. |
 | [`NOTES.md`](NOTES.md) | Research notes with every source, the debate record, and the reproducible enumeration. |
-| [`projects/`](projects) | Starter folders for all ten projects: a signed interaction graph with per-edge provenance and confidence, the questions to certify, an abstraction boundary, and a Lean sketch that does **not** build. |
+| [`FRONTIER.md`](FRONTIER.md) | **What changed in the field this autumn** — the 17-million-line Riemann proof, Navier–Stokes, Claude Conjectures and the Lean "proof" of Conjecture 01 — and what this repository did in response. |
+| [`RESULTS.md`](RESULTS.md) · [`results.html`](results.html) | **Every certificate, generated from the build.** Ten graphs, seventeen variants, two conservation fixtures. |
+| [`biocert/`](biocert) | **The library.** `BioCert/` is the trusted core (definitions, verified decision procedures, the conservation theorem); `Projects/` is generated. |
+| [`tools/`](tools) | `biocert.py` (networks → Lean), `conservation.py` (SBML → exact invariants → Lean), `report.py`, `axiom_audit.py`, `bench.py`, `mutation_test.sh`. |
+| [`projects/`](projects) | Starter folders for all ten projects: a signed interaction graph with per-edge provenance and confidence, the questions to certify, an abstraction boundary, the generated certificates, and the original Lean sketches kept for comparison. |
 
 The pages are self-contained HTML. Open any of them in a browser, or serve the folder:
 
@@ -38,6 +73,18 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 To publish them as a website, enable GitHub Pages on this repository (Settings → Pages → deploy from the
 `main` branch, root folder). No build step is needed.
+
+## How to check it yourself
+
+Everything a certificate *means* is in one short file, [`biocert/BioCert/SignGraph.lean`](biocert/BioCert/SignGraph.lean):
+signed graphs, paths, simple circuits, circuit sign, load-bearing edges. Read those definitions and you have
+read the trusted base. The rest of `BioCert/` is proofs about them, and `Projects/` is generated from the
+`network.json` files by an **untrusted** Python finder — the same split SAT solvers use with LRAT proofs. If
+the finder is wrong, the build fails.
+
+The remaining trust, which no amount of Lean removes: **the signed graph must be a faithful reading of the
+paper.** That is a domain question, it is unanswered here, and it is review question 1 in
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## The argument in five lines
 

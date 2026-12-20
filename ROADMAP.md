@@ -1,6 +1,19 @@
 # Roadmap — the first ninety days
 
-**Nothing has been built.** This is the plan, not a progress report. Every line below is unstarted.
+**Partly built, as of 20 December 2026.** The core library, the decision procedures, the conservation
+theorem and certificates for all ten starter networks now exist and build ([`RESULTS.md`](RESULTS.md)). The
+week-by-week plan below is unchanged, because what was built is the cheap half. Progress against it:
+
+| Block | State |
+|---|---|
+| Weeks 1–2 · decide what the words mean | **Partly done.** Core types, the certificate document type, the abstraction boundary enforced by construction, the toolchain pinned. *Not done:* units are not yet typed (convention 2), and the design note has not been argued with in public. |
+| Weeks 3–6 · make one certificate real | **Done, and then some.** Decidable circuit checks over all ten networks; O(edges) balance certificates at any size; moiety invariants from stoichiometry with an exactness proof. *Not done:* a general SBML reader (fixtures only), and a `biocert check` command line. |
+| Weeks 5–9 · run the audit | **Method built, sweep not run.** Blocked on pinning accessions (issue #2). |
+| Weeks 7–12 · the flagship | **Structure certified; review outstanding.** The certificate says the switch depends entirely on the edge whose mechanism is unknown. A *Borrelia* biologist has not checked the graph (issue #7), so it is not publishable. |
+
+Convention 2 (typed units) is the one piece of weeks 1–2 that cannot be retrofitted cheaply and has not been
+done. It is now the most expensive open debt in the repository.
+
 
 The ninety days exist to answer one question: **can a structural certificate sharpen or contradict something
 already in print?** If two of the first ten cannot, the premise is wrong and the project should stop, having

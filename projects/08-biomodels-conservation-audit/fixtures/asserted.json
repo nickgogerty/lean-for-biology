@@ -1,0 +1,42 @@
+{
+  "michaelis_menten.xml": {
+    "note": "Two textbook invariants, both asserted, both implied.",
+    "asserted": [
+      {
+        "name": "total enzyme",
+        "coefficients": {
+          "E": 1,
+          "ES": 1
+        }
+      },
+      {
+        "name": "total substrate",
+        "coefficients": {
+          "S": 1,
+          "ES": 1,
+          "P": 1
+        }
+      }
+    ]
+  },
+  "nfkb_shuttle.xml": {
+    "note": "Negative control. Total NF-kB is implied; 'total IkB' is a plausible-sounding assertion the stoichiometry does not keep (synthesis and degradation).",
+    "asserted": [
+      {
+        "name": "total NF-kB",
+        "coefficients": {
+          "NFkB_cyt": 1,
+          "NFkB_nuc": 1,
+          "NFkB_IkB": 1
+        }
+      },
+      {
+        "name": "total IkB (wrong on purpose)",
+        "coefficients": {
+          "IkB": 1,
+          "NFkB_IkB": 1
+        }
+      }
+    ]
+  }
+}
