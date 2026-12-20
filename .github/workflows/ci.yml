@@ -1,0 +1,42 @@
+# Every push rebuilds the certificates from the networks, checks them with the Lean kernel,
+# and audits the axioms. A wrong structural claim, a `sorry`, or a generated file that no longer
+# matches its `network.json` all fail here.
+name: certificates
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean (version pinned by biocert/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain "$(cat biocert/lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build every certificate
+        working-directory: biocert
+        run: lake build
+
+      - name: Axiom audit — no sorry, no native_decide, no new axioms
+        run: python3 tools/axiom_audit.py
+
+      - name: Generated Lean matches the networks
+        run: |
+          python3 tools/biocert.py generate
+          python3 tools/report.py
+          git diff --exit-code -- biocert/Projects biocert/Projects.lean biocert/results.json RESULTS.md results.html \
+            || { echo "::error::Generated files are stale. Run tools/biocert.py generate and tools/report.py, then commit."; exit 1; }
+
+      - name: Rebuild after regeneration
+        working-directory: biocert
+        run: lake build
+
+      - name: Mutation test — a false claim must fail the build
+        run: tools/mutation_test.sh

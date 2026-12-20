@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lean for biology</title>
-<meta name="claude:search" content="Landing page for a proposal to build an open-source Lean 4 ecosystem for biology: machine-checked structural certificates that hold for every parameter value of a biological network model. Links to the research briefing and twelve-expert debate, a plain-English guide, an atlas of twenty-five diagrams, the costing and hosting plan, and ten starter projects beginning with the Lyme disease RpoS–BosR switch. Swiss lab-poster styling.">
+<meta name="claude:search" content="Landing page for an open-source Lean 4 ecosystem for biology: machine-checked structural certificates that hold for every parameter value of a biological network model. Links to the research briefing and twelve-expert debate, a plain-English guide, an atlas of twenty-five diagrams, the costing and hosting plan, and ten starter projects beginning with the Lyme disease RpoS–BosR switch. Swiss lab-poster styling.">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
@@ -68,10 +68,10 @@ footer a{font-weight:700}
 <div class="wrap">
 <div class="hero">
 <div>
-<p class="kicker">A proposal · December 2026 · nothing built yet</p>
+<p class="kicker">December 2026 · the core is built and the first certificates are in</p>
 <h1>Lean for biology</h1>
-<p class="lede">A parameter sweep can show a behaviour exists. It can never show that no parameter value produces one. This is a proposal for the tool that can — machine-checked structural certificates for biological networks, open source, built on Lean 4 and Mathlib.</p>
-<p class="note" style="margin-top:18px">Research briefing, a twelve-expert debate, a full costing, twenty-five diagrams, and ten starter projects. Start anywhere below.</p>
+<p class="lede">A parameter sweep can show a behaviour exists. It can never show that no parameter value produces one. This is the tool that can — machine-checked structural certificates for biological networks, holding for every parameter value at once. The core is built, open source, on Lean 4.</p>
+<p class="note" style="margin-top:18px">Ten certified networks, a research briefing, a twelve-expert debate, a full costing, twenty-five diagrams. Start anywhere below.</p>
 </div>
 <figure>
 <svg viewBox="0 0 520 268" role="img" aria-label="Two gene networks. Two genes repressing each other form a positive loop and can act as a switch. One gene repressing itself forms a negative loop and cannot be a switch at any parameter value.">
@@ -100,10 +100,13 @@ footer a{font-weight:700}
 </figure>
 </div>
 <div class="stat">
-<div><b>4</b><span>Certificates in the first release</span></div>
-<div><b>$150k</b><span>Six-month pilot with a hard kill gate</span></div>
-<div><b>10</b><span>Starter projects, beginning with a Lyme disease switch</span></div>
-<div><b>0</b><span>Lines of it written. This is a proposal</span></div>
+<div><b>10</b><span>Networks now certified by the Lean kernel</span></div>
+<div><b>0</b><span>sorry · only Lean's three standard axioms</span></div>
+<div><b>~3 s</b><span>Cold build. No Mathlib dependency</span></div>
+<div><b>1</b><span>Edge the Lyme switch depends on. Nobody has its mechanism</span></div>
+</div>
+<div class="verdict" style="background:#0d1733;border-left-color:#ff4d87;color:#dbe3f4;margin-top:26px">
+<b style="color:#fff">What is built, and what is not.</b> <a href="results.html" style="color:#ff7aa6">BioCert exists</a>: signed-graph certificates, load-bearing edges and exact conservation laws, with every contested edge certified both ways. <b style="color:#fff">No domain expert has reviewed any of the signed graphs against its source</b> — and a certificate about a misread graph is worse than none, because it is citable.
 </div>
 </div>
 </header>
@@ -126,8 +129,9 @@ footer a{font-weight:700}
 <section class="band" style="background:var(--soft)">
 <div class="wrap">
 <p class="kicker">Read it</p>
-<h2>Five documents, in the order that suits you</h2>
+<h2>Six documents, in the order that suits you</h2>
 <div class="cards">
+<a href="results.html"><p class="t">New · what the kernel checked</p><h3>Results</h3><p>Ten networks, seventeen variants, every certificate generated from the build. Which behaviours are excluded for every parameter value, and which single edges carry them.</p><span class="go">See the certificates →</span></a>
 <a href="guide.html"><p class="t">Start here if biology is not your field</p><h3>Plain-English guide</h3><p>No background assumed. What the tool does, a worked two-gene example, the phases, a glossary, and what it costs if AI agents build most of it.</p><span class="go">Read the guide →</span></a>
 <a href="briefing.html"><p class="t">The research and the argument</p><h3>Main briefing</h3><p>Where formal proof has reached across mathematics, software, physics, chemistry and economics; the four gaps biology adds; and a structured debate among twelve expert personas with four motions and recorded votes.</p><span class="go">Read the briefing →</span></a>
 <a href="projects.html"><p class="t">What would actually get done</p><h3>Value and ten projects</h3><p>What this is worth to each group, with the arithmetic shown, then ten scoped starter projects — the first being a Lyme disease switch that nobody has checked is a switch.</p><span class="go">See the projects →</span></a>

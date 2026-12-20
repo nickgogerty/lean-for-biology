@@ -2,9 +2,17 @@
 
 **Tracking issue:** [#13](../../../../issues/13) · **Certificates:** switch, oscillation, negative controls · **Estimate:** 1 week
 
-**Status: not started.** `network.json` is a skeleton read from the cited literature; `Certificate.lean`
-is a sketch that **does not build**, because the library it imports does not exist. No certificate has
-been computed.
+**Status: certified (structure only).** The signed graph below is now checked by the Lean kernel.
+What is *not* done: no domain expert has reviewed the graph against its source, which is review
+question 1 in [CONTRIBUTING.md](../../CONTRIBUTING.md) and comes before anything here is citable.
+
+Certificates: [`biocert/Projects/P05SyntheticCircuits.lean`](../../biocert/Projects/P05SyntheticCircuits.lean)
+- *as listed in network.json*: positive circuit present; **no negative circuit** — sustained oscillation excluded for every parameter value; every positive circuit uses `A → B`, `B → A`.
+
+Certificates: [`biocert/Projects/P05SyntheticCircuitsRepressilator.lean`](../../biocert/Projects/P05SyntheticCircuitsRepressilator.lean) — repressilator
+- *as listed in network.json*: **no positive circuit** — switching excluded for every parameter value; negative circuit present; every negative circuit uses `A → B`, `B → C`, `C → A`.
+
+Regenerate with `python3 tools/biocert.py generate`, then `cd biocert && lake build`.
 
 ## Source
 

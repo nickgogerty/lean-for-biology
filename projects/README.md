@@ -1,9 +1,15 @@
 # Starter projects
 
 Ten projects, each with a signed interaction graph read from the literature, the questions to certify, an
-abstraction boundary, and a Lean sketch that **does not build** — the library it imports does not exist yet.
+abstraction boundary, and **kernel-checked certificates generated from the graph**.
 
-**Nothing in here has been run. No certificate has been computed.**
+**All ten now certify.** Results are in [`../RESULTS.md`](../RESULTS.md) and
+[`results.html`](../results.html); the Lean is in [`../biocert/Projects/`](../biocert/Projects). Every
+contested or unknown edge is certified both ways, so each table says whether the disagreement changes any
+structural conclusion.
+
+**What has not happened: no domain expert has reviewed any signed graph against its source.** That is review
+question 1 in [../CONTRIBUTING.md](../CONTRIBUTING.md) and it comes before any of this is citable.
 
 Start with project 8. It is the most automatable, needs no per-model domain judgement, and is the only one
 whose deliverable is a measured number rather than a result about one network.
@@ -26,7 +32,8 @@ whose deliverable is a measured number rather than a result about one network.
 - `network.json` — species, signed edges with a **provenance note and a confidence level per edge**, the
   questions to certify, and the abstraction boundary.
 - `README.md` — the source, the edge table, what to certify, and what the model ignores.
-- `Certificate.lean` — a sketch of the intended output. Marked as not building, at the top of the file.
+- `Certificate.lean` — the original hand-written sketch, kept for comparison with the generated file.
+- the generated certificates in `../biocert/Projects/`, written by `tools/biocert.py` and checked by `lake build`.
 
 ## The edges that matter are the uncertain ones
 

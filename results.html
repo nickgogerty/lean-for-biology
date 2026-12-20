@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results — Lean for biology</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e8ecf6);
+--blue:light-dark(#0b1f4b,#0b1f4b);--panel:light-dark(#ffffff,#0d1733);
+--rule:light-dark(#c9d2e4,#2a3760);--mag:light-dark(#e0115f,#ff4d87);
+--mute:light-dark(#4b5a7d,#9aa7c4);--soft:light-dark(#f2f5fa,#101c3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.56 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Red Hat Display","Red Hat Text",system-ui,sans-serif}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.02;font-weight:900;margin:0 0 16px;letter-spacing:-.015em}
+h2{font-size:clamp(23px,2.8vw,31px);line-height:1.1;font-weight:700;margin:0 0 8px}
+p{margin:0 0 14px;max-width:66ch}
+a{color:var(--mag)}
+.band{padding-block:clamp(26px,3.6vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--blue);color:#fff}
+.dark p,.dark .lede{color:#dbe3f4}
+.dark h1,.dark h2{color:#fff}
+.lede{font-size:clamp(18px,2.2vw,22px);line-height:1.4;max-width:56ch;color:var(--mute)}
+.kicker{font-size:13px;font-weight:700;color:var(--mag);margin:0 0 12px}
+.dark .kicker{color:#ff7aa6}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:46px}}
+svg{max-width:100%;height:auto;display:block}
+figure{margin:0}
+.fig{font-size:13px;color:#b9c4de;margin:10px 0 0;max-width:60ch}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:#2a3760;border-top:1px solid #2a3760;border-bottom:1px solid #2a3760;margin:30px 0 0}
+.stat div{background:var(--blue);padding:16px 14px}
+.stat b{font-family:"Red Hat Display";font-size:clamp(25px,3.3vw,35px);font-weight:900;display:block;line-height:1;color:var(--mag)}
+.stat span{font-size:13px;color:#b9c4de;display:block;margin-top:7px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:26px 0}
+.cards a{background:var(--bg);padding:20px 20px 22px;text-decoration:none;color:inherit;display:block}
+.cards a:hover{background:var(--soft)}
+.cards h3{font-size:19px;margin:0 0 6px;color:var(--mag)}
+.cards .t{font-family:"Red Hat Display";font-size:11.5px;font-weight:700;color:var(--mute);margin:0 0 9px}
+.cards p{font-size:14.5px;margin:0;color:var(--mute);max-width:none}
+.cards .go{font-family:"Red Hat Display";font-size:13px;font-weight:700;color:var(--mag);margin-top:12px;display:block}
+ol.pl{list-style:none;counter-reset:p;padding:0;margin:22px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media(min-width:800px){ol.pl{grid-template-columns:1fr 1fr;column-gap:34px}}
+ol.pl li{counter-increment:p;border-top:1px solid var(--rule);padding:11px 0 11px 40px;position:relative;font-size:15px}
+ol.pl li::before{content:counter(p);position:absolute;left:0;top:11px;font-family:"Red Hat Display";font-weight:900;font-size:17px;color:var(--mag);width:28px}
+ol.pl b{font-family:"Red Hat Display";font-weight:700;display:block;font-size:15.5px}
+ol.pl span{color:var(--mute);font-size:13.5px}
+.note{font-size:13.5px;color:var(--mute);max-width:72ch}
+.dark .note{color:#b9c4de}
+.verdict{background:var(--soft);border-left:3px solid var(--mag);padding:14px 17px;margin:20px 0;font-size:15.5px;max-width:70ch}
+.verdict b{font-family:"Red Hat Display"}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px;margin:24px 0 0}
+.steps div h4{font-size:15px;margin:0 0 5px}
+.steps div p{font-size:14.5px;color:var(--mute);margin:0}
+.steps div b{font-family:"Red Hat Display";color:var(--mag);font-size:12px;display:block;margin-bottom:5px}
+footer{font-size:14px}
+footer a{font-weight:700}
+
+table.m{border-collapse:collapse;width:100%;font-size:14.5px;margin:18px 0 8px}
+table.m th{font-family:"Red Hat Display",system-ui,sans-serif;text-align:left;font-size:12px;color:var(--mute);font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px 6px 0}
+table.m td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+table.m td.c{text-align:center;width:72px}
+table.m tr.var td{color:var(--mute);font-size:13.5px}
+table.m code{font-size:12.5px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px}
+.y{background:var(--mag)}.n{border:2px solid var(--mute)}
+.key{font-size:13px;color:var(--mute);margin:0 0 4px}
+.lb{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700;color:var(--mag)}
+.wide{max-width:none}
+</style>
+</head>
+<body>
+<header class="band dark"><div class="wrap"><div class="hero"><div>
+<p class="kicker">Results · generated from the Lean build · December 2026</p>
+<h1>The first certificates</h1>
+<p class="lede">BioCert now exists and builds. Every result below was decided by the Lean kernel, for every parameter value at once, on the signed graphs in this repository.</p>
+<p class="note" style="margin-top:18px">The graphs themselves are unreviewed. A certificate about a misread graph is worse than none, because it is citable. Read each row as "this model, as drawn here".</p>
+</div>
+<figure><svg viewBox="0 0 620 250" role="img" aria-label="The RpoS-BosR loop. Three edges form the only positive circuit. The rpoS_protein to bosR edge, whose mechanism is unknown, is highlighted: removing it excludes switching; flipping it turns the loop into an oscillator.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9d2e4"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff4d87"/></marker></defs>
+<g font-family="Red Hat Display, Red Hat Text, system-ui, sans-serif" font-size="14" fill="#fff">
+<rect x="20" y="20" width="150" height="44" fill="none" stroke="#c9d2e4"/><text x="95" y="47" text-anchor="middle">rpoS mRNA</text>
+<rect x="390" y="20" width="150" height="44" fill="none" stroke="#c9d2e4"/><text x="465" y="47" text-anchor="middle">RpoS protein</text>
+<rect x="205" y="176" width="150" height="44" fill="none" stroke="#c9d2e4"/><text x="280" y="203" text-anchor="middle">BosR</text>
+<line x1="172" y1="42" x2="386" y2="42" stroke="#c9d2e4" stroke-width="2" marker-end="url(#a)"/>
+<text x="279" y="34" text-anchor="middle" font-size="12" fill="#b9c4de">translation · established</text>
+<line x1="455" y1="66" x2="340" y2="173" stroke="#ff4d87" stroke-width="3.5" marker-end="url(#am)"/>
+<text x="430" y="132" font-size="12.5" fill="#ff7aa6">slows BosR turnover</text>
+<text x="430" y="149" font-size="12.5" fill="#ff7aa6" font-weight="900">MECHANISM UNKNOWN</text>
+<line x1="222" y1="173" x2="108" y2="68" stroke="#c9d2e4" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="128" font-size="12" fill="#b9c4de">stabilises transcript</text>
+<text x="20" y="144" font-size="12" fill="#b9c4de">reported 2025</text>
+<text x="280" y="118" text-anchor="middle" font-size="30" font-weight="900" fill="#ff4d87">+</text>
+</g></svg><figcaption class="fig">Flagship, project 1. The only positive circuit runs through the edge nobody has a mechanism for. Remove it and switching is excluded; flip it and the loop can oscillate but not switch. The contested ospA attribution changes nothing.</figcaption></figure>
+</div>
+<div class="stat">
+<div><b>10</b><span>signed graphs certified</span></div>
+<div><b>17</b><span>model variants, incl. every contested edge</span></div>
+<div><b>81</b><span>theorems in generated project files</span></div>
+<div><b>0</b><span>sorry · only Lean's three standard axioms</span></div>
+<div><b>~3 s</b><span>cold build, no Mathlib</span></div>
+</div></div></header>
+
+<section class="band"><div class="wrap">
+<h2>Structural certificates, project by project</h2>
+<p class="key"><span class="dot y" aria-label="yes"></span> circuit present: behaviour not excluded &nbsp; <span class="dot n" aria-label="none"></span> no circuit: behaviour excluded for every parameter value &nbsp; <i>requires</i>: every circuit of that sign uses these edges</p>
+<table class="m"><thead><tr><th>Model</th><th>Variant</th><th>+ circuit<br>(switch)</th><th>− circuit<br>(oscillation)</th><th>Switch requires</th><th>Oscillation requires</th></tr></thead>
+<tbody><tr class=""><td><b>Borrelia burgdorferi RpoS-BosR regulatory loop</b><br><code>biocert/Projects/P01LymeRposBosr.lean</code></td><td>as listed in network.json</td><td class="c"><span class="dot y" aria-label="yes"></span></td><td class="c"><span class="dot n" aria-label="none"></span></td><td>rpoS_mRNA → rpoS_protein, rpoS_protein → bosR, bosR → rpoS_mRNA</td><td>—</td></tr><tr class="var"><td></td><td>rpoS_protein → bosR absent (reported 2025; MECHANISM UNKNOWN)</td><td class="c"><span class="dot n" aria-label="none"></span></td><td class="c"><span class="dot n" aria-label="none"></span></td><td>—</td><td>—</td></tr><tr class="var"><td></td><td>rpoS_protein → bosR with the opposite sign (reported 2025; MECHANISM UNKNOWN)</td><td class="c"><span class="dot n" aria-label="none"></span></td><td class="c"><span class="dot y" aria-label="yes"></span></td><td>—</td><td>rpoS_mRNA → rpoS_protein, rpoS_protein → bosR, bosR → rpoS_mRNA</td></tr><tr class="var"><td></td><td>rpoS_protein → ospA absent (CONTESTED: attributed to BosR in some reports)</td><td class="c"><span class="dot y" aria-label="yes"></span></td><td class="c"><span class="dot n" aria-label="none"></span></td><td>rpoS_mRNA → rpoS_protein, rpoS_protein → bosR, bosR → rpoS_mRNA</td><td>—</td></tr><tr class="var"><td></td><td>rpoS_protein → ospA with the opposite sign (CONTESTED: attributed to BosR in some reports)</td><td class="c"><span class="dot y" aria-label="yes"></span></td><td class="c"><span class="dot n" aria-label="none"></span></td><td>rpoS_mRNA → rpoS_protein, rpoS_protein → bosR, bosR → rpoS_mRNA</td><td>—</td></tr><tr class=""><td><b>Lyme enzootic cycle: tick-host transmission</b><br><code>biocert/Projects/P02LymeEnzootic.lean</code></td><td>as listed in network.json</td><td class="c"><span class="dot y" aria-label="yes"></span></td><td class="c"><span class="dot n" aria-label="none"></span></td><td>larvae_I → nymph_I, nymph_I → host_I, host_I → larvae_I</td><td>—</td></tr><tr class="var"><td></td><td>adult_I → larvae_I present and activating (CONTESTED: assumed negligible in most variants, nonzero in some)</td><td class="c"><span class="dot y" aria-label="yes"></span></td><td class="c"><span class="dot n" aria-label="none"></span></td><td>larvae_I → nymph_I</td><td>—</td></tr><tr class=""><td><b>p53-Mdm2 oscillation</b><br><code>biocert/Projects/P03P53Mdm2.lean</code></td><td>as listed in network.json</td><td class="c"><span class="dot n" aria-label="none"></span></td><td class="c"><span class="dot y" aria-label="yes"></span></td><td>—</td><td>p53 → mdm2_mRNA, mdm2_mRNA → Mdm2, Mdm2 → p53</td></tr><tr class=""><td><b>lac operon bistability (regression test)</b><br><code>biocert/Projects/P04LacOperon.lean</code></td><td>as listed in network.json</td><td class="c"><span class="dot y" aria-label="yes"></span></td><td class="c"><span class="dot n" aria-label="none"></span></td><td>lactose_int → allolactose, allolactose → LacI_active, LacI_active → LacY, LacY → lactose_int</td><td>—</td></tr><tr class=""><td><b>Repressilator (negative control for switching)</b><br><code>biocert/Projects/P05SyntheticCircuitsRepressilator.lean</code></td><td>as listed in network.json</td><td class="c"><span class="dot n" aria-label="none"></span></td><td class="c"><span class="dot y" aria-label="yes"></span></td><td>—</td><td>A → B, B → C, C → A</td></tr><tr class=""><td><b>Synthetic toggle switch (negative control for oscillation)</b><br><code>biocert/Projects/P05SyntheticCircuits.lean</code></td><td>as listed in network.json</td><td class="c"><span class="dot y" aria-label="yes"></span></td><td class="c"><span class="dot n" aria-label="none"></span></td><td>A → B, B → A</td><td>—</td></tr><tr class=""><td><b>MAPK cascade: where does bistability come from?</b><br><code>biocert/Projects/P06MapkCascade.lean</code></td><td>as listed in network.json</td><td class="c"><span class="dot y" aria-label="yes"></span></td><td class="c"><span class="dot n" aria-label="none"></span></td><td>Raf → MEK, MEK → ERK, ERK → Raf</td><td>—</td></tr><tr class="var"><td></td><td>ERK → Raf absent (CONTESTED: sign and existence vary by variant; some report negative)</td><td class="c"><span class="dot n" aria-label="none"></span></td><td class="c"><span class="dot n" aria-label="none"></span></td><td>—</td><td>—</td></tr><tr class="var"><td></td><td>ERK → Raf with the opposite sign (CONTESTED: sign and existence vary by variant; some report negative)</td><td class="c"><span class="dot n" aria-label="none"></span></td><td class="c"><span class="dot y" aria-label="yes"></span></td><td>—</td><td>Raf → MEK, MEK → ERK, ERK → Raf</td></tr><tr class=""><td><b>NF-kB / IkB oscillation and compartmental conservation</b><br><code>biocert/Projects/P07NfkbIkb.lean</code></td><td>as listed in network.json</td><td class="c"><span class="dot n" aria-label="none"></span></td><td class="c"><span class="dot y" aria-label="yes"></span></td><td>—</td><td>—</td></tr><tr class=""><td><b>Rb-E2F restriction point: which positive loop?</b><br><code>biocert/Projects/P09RbE2f.lean</code></td><td>as listed in network.json</td><td class="c"><span class="dot y" aria-label="yes"></span></td><td class="c"><span class="dot n" aria-label="none"></span></td><td>—</td><td>—</td></tr><tr class=""><td><b>Circadian clocks: four models, one structural comparison</b><br><code>biocert/Projects/P10Circadian.lean</code></td><td>as listed in network.json</td><td class="c"><span class="dot n" aria-label="none"></span></td><td class="c"><span class="dot y" aria-label="yes"></span></td><td>—</td><td>per_mRNA → PER_cyt, PER_cyt → PER_nuc, PER_nuc → per_mRNA</td></tr></tbody></table>
+<p class="note">The dynamical reading of each column uses Thomas's rules (Soulé 2003 for switching, Gouzé 1998 and Snoussi 1998 for oscillation). They are cited in every certificate as <i>bridges</i>, not proved in Lean. Proving the oscillation bridge is issue #1.</p>
+
+<div class="verdict"><b>What the controls show.</b> The tool discriminates. The toggle certifies as a switch and fails as an oscillator; the repressilator does the reverse. The lac operon reproduces the textbook account: the transport edge is load-bearing. In Rb–E2F neither positive loop is load-bearing alone, so the structure cannot say which one carries irreversibility: that is a rate question, now stated precisely.</div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+<h2>Conservation laws, checked exactly</h2>
+<p>yᵀN = 0 is checked over the integers, and Lean proves it implies y·x is constant for every flux vector. A claimed invariant that the stoichiometry does not keep is refuted by an explicit flux. These are test fixtures; the BioModels sweep (project 8) runs the same code once accessions are pinned.</p>
+<table class="m"><thead><tr><th>Model</th><th>Implied invariants</th><th>Asserted</th><th>Verdict</th></tr></thead><tbody><tr><td>michaelis_menten</td><td>E + ES; S + ES + P</td><td>total enzyme</td><td>implied</td></tr><tr><td></td><td></td><td>total substrate</td><td>implied</td></tr><tr><td>nfkb_shuttle</td><td>NFkB_cyt + NFkB_nuc + NFkB_IkB</td><td>total NF-kB</td><td>implied</td></tr><tr><td></td><td></td><td>total IkB (wrong on purpose)</td><td><span class="lb">asserted, not implied</span> — reaction <code>ikb_syn</code> changes it</td></tr></tbody></table>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>How to check any of this</h2>
+<div class="steps">
+<div><b>01</b><h4>Build</h4><p><code>cd biocert && lake build</code>: about three seconds. Any wrong claim fails the build.</p></div>
+<div><b>02</b><h4>Audit axioms</h4><p><code>python3 tools/axiom_audit.py</code> rejects <code>sorry</code>, <code>native_decide</code> and any new axiom.</p></div>
+<div><b>03</b><h4>Regenerate</h4><p><code>python3 tools/biocert.py generate</code> after editing any <code>network.json</code>.</p></div>
+<div><b>04</b><h4>Read the trusted part</h4><p><code>BioCert/SignGraph.lean</code> holds every definition a certificate depends on. The rest is proof.</p></div>
+</div>
+<p class="note" style="margin-top:26px"><a href="index.html">Home</a> · <a href="https://github.com/nickgogerty/lean-for-biology/blob/main/FRONTIER.md">What changed in the field this autumn</a> · <a href="https://github.com/nickgogerty/lean-for-biology/blob/main/RESULTS.md">RESULTS.md</a></p>
+</div></section>
+</body></html>

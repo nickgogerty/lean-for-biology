@@ -1,0 +1,4 @@
+# Lean build artifacts
+biocert/.lake/
+biocert/.axiom_probe.lean
+biocert/.bench_*.lean

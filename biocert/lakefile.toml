@@ -1,0 +1,12 @@
+name = "biocert"
+version = "0.1.0"
+defaultTargets = ["BioCert", "Projects"]
+
+# Deliberately no Mathlib dependency: the trusted base is Lean core plus the
+# few hundred lines in BioCert/, and a cold build takes seconds, not hours.
+
+[[lean_lib]]
+name = "BioCert"
+
+[[lean_lib]]
+name = "Projects"

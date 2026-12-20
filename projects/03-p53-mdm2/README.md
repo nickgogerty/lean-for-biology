@@ -2,9 +2,14 @@
 
 **Tracking issue:** [#11](../../../../issues/11) · **Certificates:** oscillation, conservation · **Estimate:** 2 weeks
 
-**Status: not started.** `network.json` is a skeleton read from the cited literature; `Certificate.lean`
-is a sketch that **does not build**, because the library it imports does not exist. No certificate has
-been computed.
+**Status: certified (structure only).** The signed graph below is now checked by the Lean kernel.
+What is *not* done: no domain expert has reviewed the graph against its source, which is review
+question 1 in [CONTRIBUTING.md](../../CONTRIBUTING.md) and comes before anything here is citable.
+
+Certificates: [`biocert/Projects/P03P53Mdm2.lean`](../../biocert/Projects/P03P53Mdm2.lean)
+- *as listed in network.json*: **no positive circuit** — switching excluded for every parameter value; negative circuit present; every negative circuit uses `p53 → mdm2_mRNA`, `mdm2_mRNA → Mdm2`, `Mdm2 → p53`.
+
+Regenerate with `python3 tools/biocert.py generate`, then `cd biocert && lake build`.
 
 ## Source
 
